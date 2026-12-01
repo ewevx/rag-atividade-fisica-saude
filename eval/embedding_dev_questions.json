@@ -1,0 +1,18 @@
+{
+  "purpose": "Development set used only to choose the embedding model (step 2.3). Kept separate from the 30 evaluation questions (step 4) so the final evaluation is not tuned on its own questions.",
+  "hit_rule": "A retrieved chunk is a hit when its chapter starts with `chapter` and its text matches the regex `text`.",
+  "questions": [
+    {"id": "d01", "question": "Quantos minutos por semana um adulto deve fazer de atividade física?", "chapter": "Capítulo 4", "text": "150 minutos"},
+    {"id": "d02", "question": "Quanto tempo de atividade física uma criança de 4 anos precisa por dia?", "chapter": "Capítulo 2", "text": "3 a 5 anos: pelo menos 3 horas"},
+    {"id": "d03", "question": "Quanto tempo um adolescente de 15 anos deve se exercitar por dia?", "chapter": "Capítulo 3", "text": "60 minutos"},
+    {"id": "d04", "question": "Como eu sei se a atividade que estou fazendo é moderada?", "chapter": "Capítulo 1", "text": "percepção de esforço é 5"},
+    {"id": "d05", "question": "O que é comportamento sedentário?", "chapter": "Capítulo 1", "text": "comportamento sedentário"},
+    {"id": "d06", "question": "Quantas vezes por semana o idoso deve fazer exercícios de equilíbrio e fortalecimento?", "chapter": "Capítulo 5", "text": "equilíbrio devem ser realizadas"},
+    {"id": "d07", "question": "Que cuidados um adulto com asma deve ter ao praticar atividade física?", "chapter": "Capítulo 4", "text": "asma"},
+    {"id": "d08", "question": "Quanto tempo de atividade física a gestante deve fazer por semana?", "chapter": "Capítulo 7", "text": "150 minutos"},
+    {"id": "d09", "question": "Em quais situações a gestante não deve fazer exercício físico?", "chapter": "Capítulo 7", "text": "Descolamento de placenta"},
+    {"id": "d10", "question": "Como um idoso pode evitar tontura e queda ao se levantar?", "chapter": "Capítulo 5", "text": "levante-se devagar"},
+    {"id": "d11", "question": "Como ajudar meu filho adolescente a passar menos tempo sentado?", "chapter": "Capítulo 3", "text": "reduzir o tempo em que permanece em comportamento sedentário"},
+    {"id": "d12", "question": "Que atividade física quem usa cadeira de rodas pode fazer no deslocamento?", "chapter": "Capítulo 8", "text": "cadeira de rodas"}
+  ]
+}

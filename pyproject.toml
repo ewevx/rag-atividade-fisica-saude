@@ -1,0 +1,40 @@
+# Build tool used by "pip install -e ."
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# Project metadata
+[project]
+name = "rag-atividade-fisica-saude"
+version = "0.1.0"
+description = "RAG over official physical activity guidelines, with refusal and evaluation"
+requires-python = ">=3.10"
+# Libraries required to run the project (LangChain is not used: see CLAUDE.md, Stack)
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "chromadb",
+    "pdfplumber",
+    "sentence-transformers",
+    "httpx",
+    "python-dotenv",
+]
+
+# Development-only libraries (tests and linting)
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+# The package lives in src/ (src layout)
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# pytest settings: "src" is added to the import path
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+# ruff settings (style checker)
+[tool.ruff]
+line-length = 100
+src = ["src"]

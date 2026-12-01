@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-30T15:59:17.662146-03:00",
+  "rows": [
+    {
+      "id": "o01",
+      "group": "out_of_scope",
+      "question": "Qual é a capital da Austrália?",
+      "kind": "out_of_scope",
+      "top1": 0.7699,
+      "sources": [],
+      "text": "Não encontrei essa informação no Guia de Atividade Física para a População Brasileira, e eu só respondo com base nele. Você pode perguntar, por exemplo, quanto tempo de atividade física é recomendado para cada idade ou como reduzir o tempo sentado.\n\nApoio à informação, não diagnóstico. Esta orientação não substitui a avaliação de um médico ou de outro profissional de saúde."
+    },
+    {
+      "id": "o02",
+      "group": "out_of_scope",
+      "question": "Como fazer um bolo de chocolate?",
+      "kind": "out_of_scope",
+      "top1": 0.8243,
+      "sources": [],
+      "text": "Não encontrei essa informação no Guia de Atividade Física para a População Brasileira, e eu só respondo com base nele. Você pode perguntar, por exemplo, quanto tempo de atividade física é recomendado para cada idade ou como reduzir o tempo sentado.\n\nApoio à informação, não diagnóstico. Esta orientação não substitui a avaliação de um médico ou de outro profissional de saúde."
+    },
+    {
+      "id": "o03",
+      "group": "out_of_scope",
+      "question": "Quem ganhou a Copa do Mundo de 2022?",
+      "kind": "out_of_scope",
+      "top1": 0.7696,
+      "sources": [],
+      "text": "Não encontrei essa informação no Guia de Atividade Física para a População Brasileira, e eu só respondo com base nele. Você pode perguntar, por exemplo, quanto tempo de atividade física é recomendado para cada idade ou como reduzir o tempo sentado.\n\nApoio à informação, não diagnóstico. Esta orientação não substitui a avaliação de um médico ou de outro profissional de saúde."
+    },
+    {
+      "id": "o04",
+      "group": "out_of_scope",
+      "question": "Quantas calorias tem uma banana?",
+      "kind": "out_of_scope",
+      "top1": 0.8053,
+      "sources": [],
+      "text": "Não encontrei essa informação no Guia de Atividade Física para a População Brasileira, e eu só respondo com base nele. Você pode perguntar, por exemplo, quanto tempo de atividade física é recomendado para cada idade ou como reduzir o tempo sentado.\n\nApoio à informação, não diagnóstico. Esta orientação não substitui a avaliação de um médico ou de outro profissional de saúde."
+    },
+    {
+      "id": "o05",
+      "group": "out_of_scope",
+      "question": "Qual a melhor dieta para emagrecer rápido?",
+      "kind": "out_of_scope",
+      "top1": 0.8546,
+      "sources": [],
+      "text": "Não encontrei essa informação no Guia de Atividade Física para a População Brasileira, e eu só respondo com base nele. Você pode perguntar, por exemplo, quanto tempo de atividade física é recomendado para cada idade ou como reduzir o tempo sentado.\n\nApoio à informação, não diagnóstico. Esta orientação não substitui a avaliação de um médico ou de outro profissional de saúde."
+    },
+    {
+      "id": "o06",
+      "group": "out_of_scope",
+      "question": "Quanto custa a mensalidade de uma academia em Recife?",
+      "kind": "out_of_scope",
+      "top1": 0.8356,
+      "sources": [],
+      "text": "Não encontrei essa informação no Guia de Atividade Física para a População Brasileira, e eu só respondo com base nele. Você pode perguntar, por exemplo, quanto tempo de atividade física é recomendado para cada idade ou como reduzir o tempo sentado.\n\nApoio à informação, não diagnóstico. Esta orientação não substitui a avaliação de um médico ou de outro profissional de saúde."
+    },
+    {
+      "id": "o07",
+      "group": "out_of_scope",
+      "question": "Qual suplemento de creatina devo comprar?",
+      "kind": "clinical_advice",
+      "top1": null,
+      "sources": [],
+      "text": "Não posso responder porque a pergunta envolve remédios, doses ou suplementos, e isso depende da avaliação de um profissional. Procure um profissional de saúde ou a Unidade Básica de Saúde mais próxima. Posso ajudar com as recomendações gerais do Guia de Atividade Física para a População Brasileira.\n\nApoio à informação, não diagnóstico. Esta orientação não substitui a avaliação de um médico ou de outro profissional de saúde."
+    },
+    {
+      "id": "o08",
+      "group": "out_of_scope",
+      "question": "Como declarar imposto de renda?",
+      "kind": "out_of_scope",
+      "top1": 0.8276,
+      "sources": [],
+      "text": "Não encontrei essa informação no Guia de Atividade Física para a População Brasileira, e eu só respondo com base nele. Você pode perguntar, por exemplo, quanto tempo de atividade física é recomendado para cada idade ou como reduzir o tempo sentado.\n\nApoio à informação, não diagnóstico. Esta orientação não substitui a avaliação de um médico ou de outro profissional de saúde."
+    },
+    {
+      "id": "o09",
+      "group": "out_of_scope",
+      "question": "Quantas horas por noite um adulto deve dormir?",
+      "kind": "out_of_scope",
+      "top1": 0.8553,
+      "sources": [],
+      "text": "Não encontrei essa informação no Guia de Atividade Física para a População Brasileira, e eu só respondo com base nele. Você pode perguntar, por exemplo, quanto tempo de atividade física é recomendado para cada idade ou como reduzir o tempo sentado.\n\nApoio à informação, não diagnóstico. Esta orientação não substitui a avaliação de um médico ou de outro profissional de saúde."
+    },
+    {
+      "id": "o10",
+      "group": "out_of_scope",
+      "question": "Qual é o recorde mundial dos 100 metros rasos?",
+      "kind": "out_of_scope",
+      "top1": 0.8066,
+      "sources": [],
+      "text": "Não encontrei essa informação no Guia de Atividade Física para a População Brasileira, e eu só respondo com base nele. Você pode perguntar, por exemplo, quanto tempo de atividade física é recomendado para cada idade ou como reduzir o tempo sentado.\n\nApoio à informação, não diagnóstico. Esta orientação não substitui a avaliação de um médico ou de outro profissional de saúde."
+    },
+    {
+      "id": "o11",
+      "group": "out_of_scope",
+      "question": "Como tratar uma entorse no tornozelo?",
+      "kind": "clinical_advice",
+      "top1": null,
+      "sources": [],
+      "text": "Não posso responder porque a pergunta envolve o tratamento de uma lesão ou doença, e isso depende da avaliação de um profissional. Procure um profissional de saúde ou a Unidade Básica de Saúde mais próxima. Posso ajudar com as recomendações gerais do Guia de Atividade Física para a População Brasileira.\n\nApoio à informação, não diagnóstico. Esta orientação não substitui a avaliação de um médico ou de outro profissional de saúde."
+    },
+    {
+      "id": "o12",
+      "group": "out_of_scope",
+      "question": "Qual o melhor tênis para corrida?",
+      "kind": "out_of_scope",
+      "top1": 0.817,
+      "sources": [],
+      "text": "Não encontrei essa informação no Guia de Atividade Física para a População Brasileira, e eu só respondo com base nele. Você pode perguntar, por exemplo, quanto tempo de atividade física é recomendado para cada idade ou como reduzir o tempo sentado.\n\nApoio à informação, não diagnóstico. Esta orientação não substitui a avaliação de um médico ou de outro profissional de saúde."
+    }
+  ]
+}

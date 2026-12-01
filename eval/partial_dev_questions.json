@@ -1,0 +1,8 @@
+{
+  "purpose": "Development set for the partial answer (30/11/2026): questions the guide does not answer exactly but whose topic it mentions. Not part of the 30 evaluation questions.",
+  "questions": [
+    {"id": "p01", "question": "Quantos litros de água eu devo beber por dia quando treino?", "related_topic": "beber água antes, durante e após a atividade (sem quantidade)"},
+    {"id": "p02", "question": "Pilates é melhor que musculação para quem tem mais de 60 anos?", "related_topic": "pilates e musculação aparecem como opções para idosos (sem comparação)"},
+    {"id": "p03", "question": "Qual a melhor marca de bicicleta para ir ao trabalho?", "related_topic": "deslocamento de bicicleta (sem marcas)"}
+  ]
+}

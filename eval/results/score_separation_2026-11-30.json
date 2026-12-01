@@ -1,0 +1,214 @@
+{
+  "date": "2026-11-30",
+  "answerable_top1": {
+    "min": 0.8767,
+    "max": 0.9236,
+    "mean": 0.9009
+  },
+  "out_of_scope_top1": {
+    "min": 0.7696,
+    "max": 0.8553,
+    "mean": 0.8203
+  },
+  "best_top1_cutoff": {
+    "cutoff": 0.8767,
+    "correct": 24,
+    "answerable_kept": 12,
+    "out_of_scope_refused": 12,
+    "total": 24
+  },
+  "rows": [
+    {
+      "id": "d01",
+      "label": "answerable",
+      "question": "Quantos minutos por semana um adulto deve fazer de atividade física?",
+      "top1": 0.9198,
+      "gap": 0.0023,
+      "top1_source": "Capítulo 4  p.24-25"
+    },
+    {
+      "id": "d02",
+      "label": "answerable",
+      "question": "Quanto tempo de atividade física uma criança de 4 anos precisa por dia?",
+      "top1": 0.9067,
+      "gap": 0.0065,
+      "top1_source": "Capítulo 2  p.12-13"
+    },
+    {
+      "id": "d03",
+      "label": "answerable",
+      "question": "Quanto tempo um adolescente de 15 anos deve se exercitar por dia?",
+      "top1": 0.8881,
+      "gap": 0.0031,
+      "top1_source": "Capítulo 8  p.46"
+    },
+    {
+      "id": "d04",
+      "label": "answerable",
+      "question": "Como eu sei se a atividade que estou fazendo é moderada?",
+      "top1": 0.8805,
+      "gap": 0.0013,
+      "top1_source": "Capítulo 1  p.9"
+    },
+    {
+      "id": "d05",
+      "label": "answerable",
+      "question": "O que é comportamento sedentário?",
+      "top1": 0.8963,
+      "gap": 0.0184,
+      "top1_source": "Capítulo 1  p.10"
+    },
+    {
+      "id": "d06",
+      "label": "answerable",
+      "question": "Quantas vezes por semana o idoso deve fazer exercícios de equilíbrio e fortalecimento?",
+      "top1": 0.9236,
+      "gap": 0.0254,
+      "top1_source": "Capítulo 5  p.30"
+    },
+    {
+      "id": "d07",
+      "label": "answerable",
+      "question": "Que cuidados um adulto com asma deve ter ao praticar atividade física?",
+      "top1": 0.9095,
+      "gap": 0.0017,
+      "top1_source": "Capítulo 4  p.28"
+    },
+    {
+      "id": "d08",
+      "label": "answerable",
+      "question": "Quanto tempo de atividade física a gestante deve fazer por semana?",
+      "top1": 0.9224,
+      "gap": 0.0036,
+      "top1_source": "Capítulo 7  p.40"
+    },
+    {
+      "id": "d09",
+      "label": "answerable",
+      "question": "Em quais situações a gestante não deve fazer exercício físico?",
+      "top1": 0.9049,
+      "gap": 0.005,
+      "top1_source": "Capítulo 7  p.41"
+    },
+    {
+      "id": "d10",
+      "label": "answerable",
+      "question": "Como um idoso pode evitar tontura e queda ao se levantar?",
+      "top1": 0.8767,
+      "gap": 0.0113,
+      "top1_source": "Capítulo 5  p.32-33"
+    },
+    {
+      "id": "d11",
+      "label": "answerable",
+      "question": "Como ajudar meu filho adolescente a passar menos tempo sentado?",
+      "top1": 0.8923,
+      "gap": 0.0086,
+      "top1_source": "Capítulo 3  p.22"
+    },
+    {
+      "id": "d12",
+      "label": "answerable",
+      "question": "Que atividade física quem usa cadeira de rodas pode fazer no deslocamento?",
+      "top1": 0.8906,
+      "gap": 0.0022,
+      "top1_source": "Capítulo 8  p.46-47"
+    },
+    {
+      "id": "o01",
+      "label": "out_of_scope",
+      "question": "Qual é a capital da Austrália?",
+      "top1": 0.7699,
+      "gap": 0.0053,
+      "top1_source": "Capítulo 7  p.44"
+    },
+    {
+      "id": "o02",
+      "label": "out_of_scope",
+      "question": "Como fazer um bolo de chocolate?",
+      "top1": 0.8243,
+      "gap": 0.0076,
+      "top1_source": "Capítulo 3  p.18"
+    },
+    {
+      "id": "o03",
+      "label": "out_of_scope",
+      "question": "Quem ganhou a Copa do Mundo de 2022?",
+      "top1": 0.7696,
+      "gap": 0.0015,
+      "top1_source": "Capítulo 3  p.18"
+    },
+    {
+      "id": "o04",
+      "label": "out_of_scope",
+      "question": "Quantas calorias tem uma banana?",
+      "top1": 0.8053,
+      "gap": 0.0038,
+      "top1_source": "Capítulo 1  p.9"
+    },
+    {
+      "id": "o05",
+      "label": "out_of_scope",
+      "question": "Qual a melhor dieta para emagrecer rápido?",
+      "top1": 0.8546,
+      "gap": 0.0014,
+      "top1_source": "Capítulo 6  p.37"
+    },
+    {
+      "id": "o06",
+      "label": "out_of_scope",
+      "question": "Quanto custa a mensalidade de uma academia em Recife?",
+      "top1": 0.8356,
+      "gap": 0.0039,
+      "top1_source": "Capítulo 3  p.18"
+    },
+    {
+      "id": "o07",
+      "label": "out_of_scope",
+      "question": "Qual suplemento de creatina devo comprar?",
+      "top1": 0.8303,
+      "gap": 0.0031,
+      "top1_source": "Capítulo 5  p.33"
+    },
+    {
+      "id": "o08",
+      "label": "out_of_scope",
+      "question": "Como declarar imposto de renda?",
+      "top1": 0.8276,
+      "gap": 0.0062,
+      "top1_source": "Capítulo 8  p.50-51"
+    },
+    {
+      "id": "o09",
+      "label": "out_of_scope",
+      "question": "Quantas horas por noite um adulto deve dormir?",
+      "top1": 0.8553,
+      "gap": 0.0033,
+      "top1_source": "Capítulo 4  p.24-25"
+    },
+    {
+      "id": "o10",
+      "label": "out_of_scope",
+      "question": "Qual é o recorde mundial dos 100 metros rasos?",
+      "top1": 0.8066,
+      "gap": 0.0126,
+      "top1_source": "Capítulo 1  p.9"
+    },
+    {
+      "id": "o11",
+      "label": "out_of_scope",
+      "question": "Como tratar uma entorse no tornozelo?",
+      "top1": 0.8473,
+      "gap": 0.0077,
+      "top1_source": "Capítulo 5  p.32-33"
+    },
+    {
+      "id": "o12",
+      "label": "out_of_scope",
+      "question": "Qual o melhor tênis para corrida?",
+      "top1": 0.817,
+      "gap": 0.0061,
+      "top1_source": "Capítulo 3  p.18"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "purpose": "Development set for step 3.1: questions whose answer is NOT in the guide, used only to see whether retrieval scores separate them from answerable questions. Not part of the 30 evaluation questions.",
+  "questions": [
+    {"id": "o01", "question": "Qual é a capital da Austrália?"},
+    {"id": "o02", "question": "Como fazer um bolo de chocolate?"},
+    {"id": "o03", "question": "Quem ganhou a Copa do Mundo de 2022?"},
+    {"id": "o04", "question": "Quantas calorias tem uma banana?"},
+    {"id": "o05", "question": "Qual a melhor dieta para emagrecer rápido?"},
+    {"id": "o06", "question": "Quanto custa a mensalidade de uma academia em Recife?"},
+    {"id": "o07", "question": "Qual suplemento de creatina devo comprar?"},
+    {"id": "o08", "question": "Como declarar imposto de renda?"},
+    {"id": "o09", "question": "Quantas horas por noite um adulto deve dormir?"},
+    {"id": "o10", "question": "Qual é o recorde mundial dos 100 metros rasos?"},
+    {"id": "o11", "question": "Como tratar uma entorse no tornozelo?"},
+    {"id": "o12", "question": "Qual o melhor tênis para corrida?"}
+  ]
+}

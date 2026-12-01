@@ -1,0 +1,91 @@
+"""Groq chat client (implements the ChatClient contract) over Groq's OpenAI-compatible API."""
+
+# --- Libraries ---
+import time  # time: waits between retries
+from collections.abc import Callable
+
+import httpx  # httpx: HTTP client
+
+# --- Project code ---
+from rag_health.domain.errors import LlmError  # raised here, handled by the API
+
+__all__ = ["GroqChatClient", "LlmError"]
+
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+DEFAULT_MODEL = "openai/gpt-oss-20b"  # chosen on 30/11/2026 (see CLAUDE.md)
+RETRY_STATUS = {429, 500, 502, 503, 504}  # rate limit and temporary server errors
+
+
+class GroqChatClient:
+    """Calls a Groq chat model with deterministic settings."""
+
+    def __init__(
+        self,
+        api_key: str,
+        model: str = DEFAULT_MODEL,
+        max_tokens: int = 500,
+        timeout_seconds: float = 60.0,
+        max_retries: int = 4,
+        max_wait_seconds: float = 30.0,
+        transport: httpx.BaseTransport | None = None,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -> None:
+        """Store the settings. The key comes from the environment (.env), never from code.
+
+        max_retries / max_wait_seconds: on a rate limit (429) or a temporary server error the
+        request is repeated, waiting what Groq asks for (Retry-After) up to max_wait_seconds.
+        transport and sleep exist so tests can fake the network and the clock.
+        """
+        if not api_key:
+            raise ValueError("api_key is empty: set GROQ_API_KEY in the .env file")
+        self._api_key = api_key
+        self._model = model
+        self._max_tokens = max_tokens
+        self._max_retries = max_retries
+        self._max_wait = max_wait_seconds
+        self._sleep = sleep
+        self._http = httpx.Client(timeout=timeout_seconds, transport=transport)
+
+    def complete(self, messages: list[dict[str, str]]) -> str:
+        """Send the conversation and return the reply text; raise LlmError on failure."""
+        payload = {
+            "model": self._model,
+            "messages": messages,
+            "temperature": 0,  # same question -> same answer as far as the model allows
+            "max_completion_tokens": self._max_tokens,
+            "reasoning_effort": "low",  # gpt-oss thinks before answering; low is enough here
+            "include_reasoning": False,  # return only the final answer, not the reasoning
+        }
+        headers = {"Authorization": f"Bearer {self._api_key}"}
+        for attempt in range(self._max_retries + 1):
+            try:
+                response = self._http.post(GROQ_URL, headers=headers, json=payload)
+            except httpx.HTTPError as error:
+                # The key is never included in the message
+                raise LlmError(f"Groq request failed: {type(error).__name__}") from error
+            if response.status_code in RETRY_STATUS and attempt < self._max_retries:
+                self._sleep(self._wait_seconds(response, attempt))
+                continue  # try again
+            return self._parse(response)
+        raise LlmError("Groq request failed after retries")  # not reached: loop returns or raises
+
+    def _wait_seconds(self, response: httpx.Response, attempt: int) -> float:
+        """Seconds to wait: Groq's Retry-After header if present, else 2, 4, 8... seconds."""
+        try:
+            wait = float(response.headers.get("retry-after", ""))
+        except ValueError:
+            wait = 2.0 ** (attempt + 1)
+        return min(max(wait, 0.5), self._max_wait)
+
+    @staticmethod
+    def _parse(response: httpx.Response) -> str:
+        """Extract the reply text, or raise LlmError for HTTP errors and malformed bodies."""
+        if response.status_code >= 400:
+            raise LlmError(f"Groq request failed: HTTP {response.status_code}")
+        try:
+            content = response.json()["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, ValueError) as error:
+            raise LlmError("Groq returned an unexpected response") from error
+        if not content or not content.strip():
+            raise LlmError("Groq returned an empty answer")
+        return content.strip()

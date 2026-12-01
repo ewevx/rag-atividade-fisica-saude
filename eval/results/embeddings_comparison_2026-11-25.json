@@ -1,0 +1,308 @@
+{
+  "date": "2026-11-25",
+  "chunks": 132,
+  "max_chars": 1000,
+  "questions": 12,
+  "results": [
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "note": "baseline used in contract-rag-assistant (English-only training)",
+      "max_seq_length": 256,
+      "chunks_truncated": 96,
+      "tokens_median": 312,
+      "tokens_max": 417,
+      "hit@1": 0.16666666666666666,
+      "hit@3": 0.3333333333333333,
+      "hit@5": 0.4166666666666667,
+      "mrr@5": 0.25277777777777777,
+      "index_seconds": 18.9,
+      "per_question": [
+        {
+          "id": "d01",
+          "rank": null,
+          "top1": "Capítulo 4  p.25"
+        },
+        {
+          "id": "d02",
+          "rank": null,
+          "top1": "Capítulo 3  p.18"
+        },
+        {
+          "id": "d03",
+          "rank": 1,
+          "top1": "Capítulo 3  p.18"
+        },
+        {
+          "id": "d04",
+          "rank": null,
+          "top1": "Capítulo 8  p.49"
+        },
+        {
+          "id": "d05",
+          "rank": null,
+          "top1": "Capítulo 8  p.49"
+        },
+        {
+          "id": "d06",
+          "rank": null,
+          "top1": "Capítulo 7  p.43-44"
+        },
+        {
+          "id": "d07",
+          "rank": 3,
+          "top1": "Capítulo 4  p.26"
+        },
+        {
+          "id": "d08",
+          "rank": null,
+          "top1": "Capítulo 4  p.25"
+        },
+        {
+          "id": "d09",
+          "rank": null,
+          "top1": "Apresentaçã p.6"
+        },
+        {
+          "id": "d10",
+          "rank": 2,
+          "top1": "Capítulo 5  p.32"
+        },
+        {
+          "id": "d11",
+          "rank": 5,
+          "top1": "Capítulo 8  p.46"
+        },
+        {
+          "id": "d12",
+          "rank": 1,
+          "top1": "Capítulo 8  p.46-47"
+        }
+      ]
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "note": "small multilingual",
+      "max_seq_length": 128,
+      "chunks_truncated": 112,
+      "tokens_median": 192,
+      "tokens_max": 284,
+      "hit@1": 0.75,
+      "hit@3": 0.8333333333333334,
+      "hit@5": 0.9166666666666666,
+      "mrr@5": 0.8083333333333332,
+      "index_seconds": 17.6,
+      "per_question": [
+        {
+          "id": "d01",
+          "rank": 1,
+          "top1": "Capítulo 4  p.24-25"
+        },
+        {
+          "id": "d02",
+          "rank": 1,
+          "top1": "Capítulo 2  p.12-13"
+        },
+        {
+          "id": "d03",
+          "rank": 1,
+          "top1": "Capítulo 3  p.18"
+        },
+        {
+          "id": "d04",
+          "rank": 1,
+          "top1": "Capítulo 1  p.9"
+        },
+        {
+          "id": "d05",
+          "rank": 1,
+          "top1": "Capítulo 1  p.10"
+        },
+        {
+          "id": "d06",
+          "rank": 1,
+          "top1": "Capítulo 5  p.30"
+        },
+        {
+          "id": "d07",
+          "rank": 1,
+          "top1": "Capítulo 4  p.28"
+        },
+        {
+          "id": "d08",
+          "rank": 1,
+          "top1": "Capítulo 7  p.40"
+        },
+        {
+          "id": "d09",
+          "rank": null,
+          "top1": "Capítulo 7  p.41"
+        },
+        {
+          "id": "d10",
+          "rank": 5,
+          "top1": "Capítulo 5  p.32"
+        },
+        {
+          "id": "d11",
+          "rank": 1,
+          "top1": "Capítulo 3  p.21-22"
+        },
+        {
+          "id": "d12",
+          "rank": 2,
+          "top1": "Capítulo 8  p.49"
+        }
+      ]
+    },
+    {
+      "model": "intfloat/multilingual-e5-small",
+      "note": "small multilingual, 512-token input",
+      "max_seq_length": 512,
+      "chunks_truncated": 0,
+      "tokens_median": 194,
+      "tokens_max": 286,
+      "hit@1": 0.8333333333333334,
+      "hit@3": 0.8333333333333334,
+      "hit@5": 0.9166666666666666,
+      "mrr@5": 0.8541666666666666,
+      "index_seconds": 33.5,
+      "per_question": [
+        {
+          "id": "d01",
+          "rank": 1,
+          "top1": "Capítulo 4  p.24-25"
+        },
+        {
+          "id": "d02",
+          "rank": 1,
+          "top1": "Capítulo 2  p.12-13"
+        },
+        {
+          "id": "d03",
+          "rank": 4,
+          "top1": "Capítulo 8  p.46"
+        },
+        {
+          "id": "d04",
+          "rank": 1,
+          "top1": "Capítulo 1  p.9"
+        },
+        {
+          "id": "d05",
+          "rank": 1,
+          "top1": "Capítulo 1  p.10"
+        },
+        {
+          "id": "d06",
+          "rank": 1,
+          "top1": "Capítulo 5  p.30"
+        },
+        {
+          "id": "d07",
+          "rank": 1,
+          "top1": "Capítulo 4  p.28"
+        },
+        {
+          "id": "d08",
+          "rank": 1,
+          "top1": "Capítulo 7  p.40"
+        },
+        {
+          "id": "d09",
+          "rank": null,
+          "top1": "Capítulo 7  p.41"
+        },
+        {
+          "id": "d10",
+          "rank": 1,
+          "top1": "Capítulo 5  p.32-33"
+        },
+        {
+          "id": "d11",
+          "rank": 1,
+          "top1": "Capítulo 3  p.22"
+        },
+        {
+          "id": "d12",
+          "rank": 1,
+          "top1": "Capítulo 8  p.46-47"
+        }
+      ]
+    },
+    {
+      "model": "intfloat/multilingual-e5-base",
+      "note": "medium multilingual, 512-token input",
+      "max_seq_length": 512,
+      "chunks_truncated": 0,
+      "tokens_median": 194,
+      "tokens_max": 286,
+      "hit@1": 0.75,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr@5": 0.8333333333333334,
+      "index_seconds": 24.5,
+      "per_question": [
+        {
+          "id": "d01",
+          "rank": 1,
+          "top1": "Capítulo 4  p.24-25"
+        },
+        {
+          "id": "d02",
+          "rank": 1,
+          "top1": "Capítulo 2  p.12-13"
+        },
+        {
+          "id": "d03",
+          "rank": 3,
+          "top1": "Capítulo 3  p.19-20"
+        },
+        {
+          "id": "d04",
+          "rank": 1,
+          "top1": "Capítulo 1  p.9"
+        },
+        {
+          "id": "d05",
+          "rank": 1,
+          "top1": "Capítulo 1  p.10"
+        },
+        {
+          "id": "d06",
+          "rank": 1,
+          "top1": "Capítulo 5  p.30"
+        },
+        {
+          "id": "d07",
+          "rank": 1,
+          "top1": "Capítulo 4  p.27-28"
+        },
+        {
+          "id": "d08",
+          "rank": 1,
+          "top1": "Capítulo 7  p.40"
+        },
+        {
+          "id": "d09",
+          "rank": 3,
+          "top1": "Capítulo 7  p.41"
+        },
+        {
+          "id": "d10",
+          "rank": 1,
+          "top1": "Capítulo 5  p.32-33"
+        },
+        {
+          "id": "d11",
+          "rank": 1,
+          "top1": "Capítulo 3  p.21-22"
+        },
+        {
+          "id": "d12",
+          "rank": 3,
+          "top1": "Capítulo 1  p.8"
+        }
+      ]
+    }
+  ]
+}
