@@ -10,7 +10,14 @@ from pathlib import Path  # Path: file paths handled safely
 from typing import Protocol  # Protocol: base class used to declare contracts
 
 # --- Project models ---
-from rag_health.domain.models import Answer, Chunk, GuardrailDecision, PageText, RetrievedChunk
+from rag_health.domain.models import (
+    Answer,
+    Chunk,
+    GuardrailDecision,
+    PageText,
+    RagResult,
+    RetrievedChunk,
+)
 
 
 class DocumentLoader(Protocol):
@@ -57,6 +64,20 @@ class ChatClient(Protocol):
     """Sends a chat conversation to an LLM and returns the text of its reply."""
 
     def complete(self, messages: list[dict[str, str]]) -> str: ...  # messages: role + content
+
+
+class ToolChatClient(Protocol):
+    """LLM that may answer with tool calls (OpenAI-style messages and tool specs)."""
+
+    def complete_with_tools(
+        self, messages: list[dict], tools: list[dict]
+    ) -> dict: ...  # assistant message: {"content": str | None, "tool_calls": [...] | None}
+
+
+class QuestionAnswerer(Protocol):
+    """Anything the API can ask: the fixed RAG pipeline or the agent."""
+
+    def ask(self, question: str) -> RagResult: ...
 
 
 class Generator(Protocol):

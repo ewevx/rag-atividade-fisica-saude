@@ -23,7 +23,7 @@ dependencies = [
 
 # Development-only libraries (tests and linting)
 [project.optional-dependencies]
-dev = ["pytest", "ruff"]
+dev = ["pytest", "pytest-cov", "ruff"]
 
 # The package lives in src/ (src layout)
 [tool.setuptools.packages.find]
@@ -38,3 +38,11 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 src = ["src"]
+
+# Rules checked in CI: pycodestyle errors (E), pyflakes (F: unused names, undefined names) and
+# import order (I). Fixed explicitly so a newer ruff version does not change what CI checks.
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+# Long lines (E501) are not checked yet: 56 lines over 100 characters, mostly prompt texts,
+# regular expressions and test strings, where rewrapping risks changing behaviour (step 6.9).
+ignore = ["E501"]

@@ -89,3 +89,77 @@ def test_request_body_uses_deterministic_settings() -> None:
     assert seen["body"]["model"] == "openai/gpt-oss-20b"
     assert seen["body"]["temperature"] == 0
     assert seen["auth"] == "Bearer test-key"
+
+
+def test_counts_billed_tokens_and_ignores_failed_calls() -> None:
+    """tokens_used adds Groq's usage.total_tokens; a 429 and a reply without usage add nothing."""
+    with_usage = {**OK_BODY, "usage": {"total_tokens": 120}}
+    client, _ = make_client([
+        httpx.Response(429, headers={"retry-after": "1"}),
+        httpx.Response(200, json=with_usage),
+        httpx.Response(200, json=OK_BODY),
+    ])
+
+    client.complete([])
+    client.complete([])
+
+    assert client.tokens_used == 120
+
+
+def test_empty_key_is_refused() -> None:
+    """Without a key the client fails at once with a hint about .env (no request is made)."""
+    with pytest.raises(ValueError, match="GROQ_API_KEY"):
+        GroqChatClient("")
+
+
+def test_empty_answer_raises() -> None:
+    """A reply with blank content is an error, not an empty answer for the user."""
+    client, _ = make_client([httpx.Response(200, json={"choices": [{"message": {"content": "  "}}]})])
+
+    with pytest.raises(LlmError, match="empty"):
+        client.complete([])
+
+
+def test_network_error_becomes_llm_error_without_key() -> None:
+    """A connection failure is raised as LlmError and the message never holds the key."""
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("boom", request=request)
+
+    client = GroqChatClient("secret-key", transport=httpx.MockTransport(handler))
+
+    with pytest.raises(LlmError) as error:
+        client.complete([])
+    assert "secret-key" not in str(error.value)
+
+
+def test_tool_call_request_and_reply() -> None:
+    """complete_with_tools sends the tool specs and returns the tool calls untouched."""
+    import json as jsonlib
+    seen = {}
+    call = {"id": "c1", "type": "function", "function": {"name": "buscar_no_guia", "arguments": "{}"}}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["body"] = jsonlib.loads(request.content)
+        return httpx.Response(200, json={"choices": [{"message": {"content": None, "tool_calls": [call]}}]})
+
+    client = GroqChatClient("test-key", transport=httpx.MockTransport(handler))
+    reply = client.complete_with_tools([], tools=[{"type": "function"}])
+
+    assert seen["body"]["tools"] == [{"type": "function"}]
+    assert seen["body"]["tool_choice"] == "auto"
+    assert reply == {"content": None, "tool_calls": [call]}
+
+
+def test_json_mode_asks_for_a_json_object() -> None:
+    """The judge's client asks Groq for a JSON object."""
+    import json as jsonlib
+    seen = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["body"] = jsonlib.loads(request.content)
+        return httpx.Response(200, json=OK_BODY)
+
+    client = GroqChatClient("test-key", json_mode=True, transport=httpx.MockTransport(handler))
+    client.complete([])
+
+    assert seen["body"]["response_format"] == {"type": "json_object"}

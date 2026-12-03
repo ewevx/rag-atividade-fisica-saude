@@ -17,15 +17,10 @@ chosen in composition.py.
 """
 
 # --- Project code ---
-from rag_health.domain.models import (
-    Answer,
-    GuardrailDecision,
-    QuestionKind,
-    RagResult,
-    RetrievedChunk,
-)
+from rag_health.domain.models import QuestionKind, RagResult
 from rag_health.domain.protocols import Generator, Guardrail, PassageFilter, Retriever
 from rag_health.guardrails import messages
+from rag_health.services.answer_format import guardrail_refusal, refusal_result, with_notices
 
 
 class RagService:
@@ -48,12 +43,12 @@ class RagService:
             raise ValueError("context_size must be >= 1")
         if related_floor > relevance_threshold:
             raise ValueError("related_floor must be <= relevance_threshold")
-        self._floor = related_floor
         self._guardrail = guardrail
         self._retriever = retriever
         self._generator = generator
         self._audience_filter = audience_filter
         self._threshold = relevance_threshold
+        self._floor = related_floor
         self._context_size = context_size
 
     def ask(self, question: str) -> RagResult:
@@ -61,15 +56,14 @@ class RagService:
         decision = self._guardrail.classify(question)
 
         # 1. Refusals decided before the search
-        if decision.kind == QuestionKind.URGENT:
-            return self._refusal(messages.URGENT, decision)
-        if decision.kind == QuestionKind.CLINICAL_ADVICE and decision.reason is not None:
-            return self._refusal(messages.clinical_refusal(decision.reason), decision)
+        refusal = guardrail_refusal(decision)
+        if refusal is not None:
+            return refusal
 
         # 2. Retrieval and relevance threshold (first passage is the best one)
         retrieved = self._retriever.retrieve(question)
         if not retrieved or retrieved[0].score < self._floor:
-            return self._refusal(
+            return refusal_result(
                 messages.OUT_OF_SCOPE, decision, kind=QuestionKind.OUT_OF_SCOPE, retrieved=retrieved
             )
         weak_match = retrieved[0].score < self._threshold
@@ -85,33 +79,9 @@ class RagService:
             weak_match=weak_match,
         )
 
-        # 5. Notices (the refusal text from the generator only gets the disclaimer)
-        notices = []
-        if not answer.refused:
-            notices.append(messages.source_line(answer.citations))  # full reference
-        if not answer.refused and decision.mentions_health_condition:
-            notices.append(messages.HEALTH_CONDITION_NOTICE)
-        notices.append(messages.DISCLAIMER)
-        answer = answer.model_copy(update={"text": _join(answer.text, *notices)})
-        return RagResult(answer=answer, decision=decision, retrieved=retrieved, context=context)
-
-    @staticmethod
-    def _refusal(
-        text: str,
-        decision: GuardrailDecision,
-        kind: QuestionKind | None = None,
-        retrieved: list[RetrievedChunk] | None = None,
-    ) -> RagResult:
-        """Build a refusal result; the disclaimer is always appended."""
-        answer = Answer(
-            text=_join(text, messages.DISCLAIMER),
-            refused=True,
-            kind=kind or decision.kind,
-            reason=decision.reason,
-        )
-        return RagResult(answer=answer, decision=decision, retrieved=retrieved or [])
-
-
-def _join(*parts: str) -> str:
-    """Join text blocks with a blank line between them."""
-    return "\n\n".join(part.strip() for part in parts if part.strip())
+        # 5. Notices: source line, health notice and disclaimer (answer_format.py)
+        answer = with_notices(answer, decision)
+        evidence = [f"[{n}] {hit.chunk.chapter} | páginas {hit.chunk.pages}\n{hit.chunk.text}"
+                    for n, hit in enumerate(context, start=1)]
+        return RagResult(answer=answer, decision=decision, retrieved=retrieved, context=context,
+                         evidence=evidence)

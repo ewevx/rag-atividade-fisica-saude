@@ -7,6 +7,7 @@ built on: cited pages and the evaluation questions depend on that exact version.
 Run from the project root:
     python scripts/download_data.py            # download what is missing into data/
     python scripts/download_data.py --dest DIR # download into another folder
+    python scripts/download_data.py --only guia.pdf  # only the file the API needs (Docker, CI)
 """
 
 # --- Libraries ---
@@ -95,10 +96,14 @@ def main() -> int:
     """Download every source; return the process exit code (0 = success)."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dest", type=Path, default=DEFAULT_DEST, help="target folder")
+    parser.add_argument("--only", action="append", choices=[s.filename for s in SOURCES],
+                        help="download only this file (can be repeated)")
     args = parser.parse_args()
 
     failed = False
     for source in SOURCES:
+        if args.only and source.filename not in args.only:
+            continue  # not requested
         try:
             print(f"{source.filename}: {ensure_file(source, args.dest)}")
         except (ChecksumError, OSError) as error:  # OSError covers network and disk errors

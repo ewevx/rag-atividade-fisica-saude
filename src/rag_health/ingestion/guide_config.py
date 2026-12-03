@@ -7,9 +7,10 @@ the chunker stay generic. Values come from data/analise_estrutura.md.
 # --- Libraries ---
 import re  # re: audience word patterns
 
+from rag_health.domain.audience import Audience
+
 # --- Project models and helpers ---
 from rag_health.ingestion.chunker import Chapter
-from rag_health.domain.audience import Audience
 
 GUIDE_DOCUMENT = "Guia de Atividade Física para a População Brasileira"
 

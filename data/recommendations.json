@@ -1,0 +1,211 @@
+{
+  "source": "Guia de Atividade Física para a População Brasileira (Ministério da Saúde, 2021)",
+  "license": "CC BY-NC-SA 4.0 (conteúdo do guia)",
+  "status": "validado pelo Ewerton em 02/12/2026 (etapa 6.2b)",
+  "derived_rules": {
+    "vigorous_to_moderate_factor": 2,
+    "note": "1 minuto vigoroso = 2 moderados. Aproximação a partir de 150 x 75 minutos; o guia só diz 'combinação equivalente' (decisão 13).",
+    "age_cutoff": "Adulto 18 a 59 anos, idoso 60 anos ou mais (o guia não define; corte do Estatuto da Pessoa Idosa). Decisão de 02/12/2026.",
+    "effort_above_scale": "Esforço 9 ou 10: vigorosa, com aviso de que a escala do guia vai até 8. Esforço 0: sem atividade física.",
+    "under_18_daily": "Para menores de 18 anos a comparação é por dia, não por semana.",
+    "reduced_mobility": "Regra do Capítulo 8 (equilíbrio 3 ou mais dias por semana) só quando a pessoa idosa menciona mobilidade reduzida ou deficiência; senão, Capítulo 5 (2 a 3 vezes por semana)."
+  },
+  "profiles": [
+    {
+      "id": "bebe_ate_1_ano",
+      "label": "Bebês de até 1 ano",
+      "age_min": 0,
+      "age_max": 0,
+      "condition": null,
+      "chapter": "Capítulo 2",
+      "period": "dia",
+      "targets": {
+        "tummy_time_minutes": 30
+      },
+      "recommendation": "Pelo menos 30 minutos por dia de barriga para baixo (de bruços), podendo ser distribuídos ao longo do dia.",
+      "sedentary": [
+        "Até 1 ano, não é recomendado nenhum tempo em frente a celular, computador, tablet, videogame ou televisão.",
+        "Quando acordados, não devem permanecer por mais de 1 hora seguida em carrinhos, cadeirinhas e berços."
+      ],
+      "pages": [
+        12,
+        15
+      ]
+    },
+    {
+      "id": "crianca_1_a_2",
+      "label": "Crianças de 1 a 2 anos",
+      "age_min": 1,
+      "age_max": 2,
+      "condition": null,
+      "chapter": "Capítulo 2",
+      "period": "dia",
+      "targets": {
+        "any_intensity_minutes": 180
+      },
+      "recommendation": "Pelo menos 3 horas por dia de atividades físicas de qualquer intensidade, podendo ser distribuídas ao longo do dia.",
+      "sedentary": [
+        "Tempo de tela de até 1 hora por dia (quanto menos, melhor).",
+        "Quando acordadas, não devem permanecer por mais de 1 hora seguida em carrinhos, cadeirinhas e berços."
+      ],
+      "pages": [
+        13,
+        15
+      ]
+    },
+    {
+      "id": "crianca_3_a_5",
+      "label": "Crianças de 3 a 5 anos",
+      "age_min": 3,
+      "age_max": 5,
+      "condition": null,
+      "chapter": "Capítulo 2",
+      "period": "dia",
+      "targets": {
+        "any_intensity_minutes": 180,
+        "moderate_to_vigorous_minutes": 60
+      },
+      "recommendation": "Pelo menos 3 horas por dia de atividades físicas de qualquer intensidade, sendo, no mínimo, 1 hora de intensidade moderada a vigorosa, que pode ser acumulada ao longo do dia.",
+      "sedentary": [
+        "Tempo de tela de até 1 hora por dia (quanto menos, melhor)."
+      ],
+      "pages": [
+        13,
+        15
+      ]
+    },
+    {
+      "id": "crianca_jovem_6_a_17",
+      "label": "Crianças e jovens de 6 a 17 anos",
+      "age_min": 6,
+      "age_max": 17,
+      "condition": null,
+      "chapter": "Capítulo 3",
+      "period": "dia",
+      "targets": {
+        "daily_minutes": 60,
+        "strength_days_per_week_min": 3
+      },
+      "recommendation": "60 minutos ou mais de atividade física por dia, de preferência moderada. Como parte desses 60 minutos, em pelo menos 3 dias na semana, atividades de fortalecimento dos músculos e ossos (saltar, puxar, empurrar).",
+      "sedentary": [],
+      "pages": [
+        17,
+        18
+      ]
+    },
+    {
+      "id": "adulto",
+      "label": "Adultos",
+      "age_min": 18,
+      "age_max": 59,
+      "condition": null,
+      "chapter": "Capítulo 4",
+      "period": "semana",
+      "targets": {
+        "moderate_minutes": 150,
+        "vigorous_minutes": 75,
+        "strength_days_per_week_min": 2
+      },
+      "recommendation": "Pelo menos 150 minutos por semana de atividade moderada, ou pelo menos 75 minutos de atividade vigorosa, ou uma combinação das duas. Em pelo menos 2 dias na semana, atividades de fortalecimento dos músculos e ossos.",
+      "sedentary": [
+        "A cada uma hora, movimente-se por pelo menos 5 minutos."
+      ],
+      "pages": [
+        24,
+        25,
+        27
+      ]
+    },
+    {
+      "id": "idoso",
+      "label": "Idosos",
+      "age_min": 60,
+      "age_max": null,
+      "condition": null,
+      "chapter": "Capítulo 5",
+      "period": "semana",
+      "targets": {
+        "moderate_minutes": 150,
+        "vigorous_minutes": 75,
+        "strength_and_balance_days_per_week_min": 2,
+        "strength_and_balance_days_per_week_max": 3
+      },
+      "recommendation": "Pelo menos 150 minutos por semana de atividade moderada, ou pelo menos 75 minutos de atividade vigorosa, ou uma combinação das duas. Atividades de fortalecimento dos principais músculos e de equilíbrio de duas a três vezes por semana, em dias alternados.",
+      "sedentary": [
+        "A cada uma hora, movimente-se por pelo menos 5 minutos."
+      ],
+      "pages": [
+        30,
+        32
+      ]
+    },
+    {
+      "id": "gestante_pos_parto",
+      "label": "Gestantes e mulheres no pós-parto",
+      "age_min": null,
+      "age_max": null,
+      "condition": "gestante",
+      "chapter": "Capítulo 7",
+      "period": "semana",
+      "targets": {
+        "moderate_minutes": 150,
+        "vigorous_minutes": 75
+      },
+      "recommendation": "Sem contraindicações: no mínimo 150 minutos por semana de atividade moderada. Atividade vigorosa (no mínimo 75 minutos por semana) e a combinação de moderada com vigorosa só se você já era ativa e se exercitava com intensidade vigorosa antes da gestação. Fortalecimento do assoalho pélvico é indicado durante e após a gestação, iniciando com avaliação de um profissional de saúde.",
+      "conditions": [
+        "Sem contraindicações (ver páginas 43-44).",
+        "Vigorosa e combinação: só para quem já era ativa antes da gestação."
+      ],
+      "sedentary": [],
+      "pages": [
+        40,
+        43,
+        44
+      ]
+    },
+    {
+      "id": "pessoa_com_deficiencia",
+      "label": "Pessoas com deficiência",
+      "age_min": null,
+      "age_max": null,
+      "condition": "deficiencia",
+      "chapter": "Capítulo 8",
+      "period": "por idade",
+      "targets": {},
+      "recommendation": "Mesmas recomendações por idade dos outros capítulos (até 1 ano, 1 a 2, 3 a 5, 6 a 17, adultos e idosos). Crianças com qualquer deficiência devem ser estimuladas dentro das suas potencialidades desde as primeiras fases de vida. Idosos com mobilidade reduzida: atividade física para melhorar o equilíbrio e evitar quedas, três ou mais dias na semana.",
+      "sedentary": [],
+      "pages": [
+        46
+      ]
+    }
+  ],
+  "intensity_scale": [
+    {
+      "level": "leve",
+      "effort_min": 1,
+      "effort_max": 4,
+      "talk_test": "Consegue respirar tranquilamente e conversar normalmente, ou até cantar.",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "level": "moderada",
+      "effort_min": 5,
+      "effort_max": 6,
+      "talk_test": "Consegue conversar com dificuldade e não consegue cantar.",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "level": "vigorosa",
+      "effort_min": 7,
+      "effort_max": 8,
+      "talk_test": "Não consegue nem conversar.",
+      "pages": [
+        9
+      ]
+    }
+  ]
+}

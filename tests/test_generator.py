@@ -147,3 +147,11 @@ def test_weak_match_rule_is_added_to_the_prompt() -> None:
     LlmGenerator(client).generate("p", CONTEXT, weak_match=True)
 
     assert "podem não responder" in client.messages[0]["content"].replace("\n", " ")
+
+
+def test_only_page_groups_are_merged() -> None:
+    """A parenthesis that is not a page label is never merged with the citation after it."""
+    from rag_health.generation.generator import tidy_page_labels
+
+    assert tidy_page_labels("90 min (30 min x 3) (p. 40).") == "90 min (30 min x 3) (p. 40)."
+    assert tidy_page_labels("A (p. 12) (p. 24) (p. 12).") == "A (p. 12, 24)."

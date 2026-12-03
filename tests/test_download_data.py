@@ -62,3 +62,15 @@ def test_changed_official_file_raises_and_writes_nothing(tmp_path: Path) -> None
         download_data.ensure_file(SOURCE, tmp_path, FakeFetcher(b"new version"))
 
     assert list(tmp_path.iterdir()) == []
+
+
+def test_only_option_skips_the_other_files(tmp_path: Path, monkeypatch) -> None:
+    """--only guia.pdf touches only that file (the Docker image does not need the supplement)."""
+    other = download_data.Source(filename="outro.pdf", url="https://example.invalid/outro.pdf",
+                                 sha256="0" * 64)  # would fail if it were downloaded
+    monkeypatch.setattr(download_data, "SOURCES", (SOURCE, other))
+    (tmp_path / "guia.pdf").write_bytes(CONTENT)  # already there and correct: no download
+    monkeypatch.setattr("sys.argv", ["download_data.py", "--dest", str(tmp_path), "--only", "guia.pdf"])
+
+    assert download_data.main() == 0
+    assert not (tmp_path / "outro.pdf").exists()

@@ -118,3 +118,4 @@ class RagResult(BaseModel):
     decision: GuardrailDecision  # what the guardrail decided before the search
     retrieved: list[RetrievedChunk] = Field(default_factory=list)  # raw search results
     context: list[RetrievedChunk] = Field(default_factory=list)  # passages given to the LLM
+    evidence: list[str] = Field(default_factory=list)  # numbered texts the answer may cite (judge)

@@ -60,7 +60,7 @@ class LlmGenerator:
         if is_partial:
             return Answer(text=f"{PARTIAL_PREFIX} {text}", citations=citations,
                           kind=QuestionKind.PARTIAL)
-        return Answer(text=_ensure_attribution(text), citations=citations,
+        return Answer(text=ensure_attribution(text), citations=citations,
                       kind=QuestionKind.ANSWERABLE)
 
     @staticmethod
@@ -86,12 +86,7 @@ class LlmGenerator:
                     labels.append(chunk.pages)
             return f"(p. {', '.join(labels)})" if labels else ""
 
-        text = _MARKER.sub(replace, reply)
-        text = re.sub(r"\)\s*\(p\. ", ", ", text)  # "(p. 12) (p. 24)" -> "(p. 12, 24)"
-        text = _PAGE_GROUP.sub(_dedupe_pages, text)  # "(p. 30, 30)" -> "(p. 30)"
-        text = re.sub(r"[ \t]+([.,;:])", r"\1", text)  # no space before punctuation
-        text = re.sub(r"[ \t]{2,}", " ", text).strip()
-        return text, citations
+        return tidy_page_labels(_MARKER.sub(replace, reply)), citations
 
     @staticmethod
     def _refusal() -> Answer:
@@ -105,7 +100,7 @@ def _dedupe_pages(match: re.Match[str]) -> str:
     return f"(p. {', '.join(labels)})"
 
 
-def _ensure_attribution(text: str) -> str:
+def ensure_attribution(text: str) -> str:
     """Make sure the answer opens by naming the guide, so it never reads like an opinion.
 
     The prompt asks for it; if the model forgot, the attribution is added here.
@@ -113,3 +108,14 @@ def _ensure_attribution(text: str) -> str:
     if text.lower().startswith(ATTRIBUTION.lower()):
         return text
     return f"{ATTRIBUTION}: {text}"
+
+
+def tidy_page_labels(text: str) -> str:
+    """Merge neighbouring "(p. X)" groups, drop repeated pages and stray spaces."""
+    # "(p. 12) (p. 24)" -> "(p. 12, 24)"; only page groups merge, never "(30 min x 3) (p. 40)"
+    merged = None
+    while merged != text:  # repeat: each pass merges one neighbour per group
+        merged, text = text, re.sub(r"(\(p\. [^)]*)\)\s*\(p\. ", r"\1, ", text)
+    text = _PAGE_GROUP.sub(_dedupe_pages, text)  # "(p. 30, 30)" -> "(p. 30)"
+    text = re.sub(r"[ \t]+([.,;:])", r"\1", text)  # no space before punctuation
+    return re.sub(r"[ \t]{2,}", " ", text).strip()

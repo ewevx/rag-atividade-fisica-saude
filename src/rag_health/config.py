@@ -26,6 +26,8 @@ class Settings:
     retrieve_k: int = 8  # passages searched before the audience filter
     context_k: int = 4  # passages given to the LLM
     rate_limit_per_minute: int = 10  # /ask requests per client IP per minute (protects the quota)
+    use_agent: bool = False  # True: the API answers with the agent (step 6.2) instead of the RAG
+    agent_max_steps: int = 4  # rounds of tool calls before the agent must answer
 
     @classmethod
     def from_env(cls, env_file: Path | None = ROOT / ".env") -> "Settings":
@@ -44,6 +46,8 @@ class Settings:
             related_floor=float(os.environ.get("RELATED_FLOOR", defaults.related_floor)),
             retrieve_k=int(os.environ.get("RETRIEVE_K", defaults.retrieve_k)),
             context_k=int(os.environ.get("CONTEXT_K", defaults.context_k)),
+            use_agent=os.environ.get("USE_AGENT", "false").strip().lower() in ("1", "true", "yes"),
+            agent_max_steps=int(os.environ.get("AGENT_MAX_STEPS", defaults.agent_max_steps)),
             rate_limit_per_minute=int(
                 os.environ.get("RATE_LIMIT_PER_MINUTE", defaults.rate_limit_per_minute)
             ),

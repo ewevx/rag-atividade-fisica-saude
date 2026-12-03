@@ -17,10 +17,10 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 # --- Project code ---
 from rag_health.api.rate_limit import RateLimiter
 from rag_health.api.schemas import AskRequest, AskResponse, HealthResponse
-from rag_health.composition import build_rag_service
+from rag_health.composition import build_answerer
 from rag_health.config import Settings
 from rag_health.domain.errors import LlmError
-from rag_health.services.rag_service import RagService
+from rag_health.domain.protocols import QuestionAnswerer
 
 TOO_MANY_REQUESTS = (
     "Você fez muitas perguntas em pouco tempo. Aguarde um minuto e tente novamente."
@@ -37,7 +37,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Build the RagService and the rate limiter once when the server starts."""
     if not hasattr(app.state, "rag_service"):  # tests set fakes before starting
         settings = Settings.from_env()
-        app.state.rag_service = build_rag_service(settings)
+        app.state.rag_service = build_answerer(settings)  # RAG or agent (USE_AGENT)
         app.state.rate_limiter = RateLimiter(settings.rate_limit_per_minute)
     if not hasattr(app.state, "rate_limiter"):
         app.state.rate_limiter = RateLimiter(limit=0)  # disabled unless a test sets one
@@ -55,7 +55,7 @@ app = FastAPI(
 )
 
 
-def get_service(request: Request) -> RagService:
+def get_service(request: Request) -> QuestionAnswerer:
     """Dependency: the service created at startup."""
     return request.app.state.rag_service
 
@@ -74,7 +74,7 @@ def health() -> HealthResponse:
 
 
 @app.post("/ask", response_model=AskResponse, dependencies=[Depends(check_rate_limit)])
-def ask(body: AskRequest, service: RagService = Depends(get_service)) -> AskResponse:
+def ask(body: AskRequest, service: QuestionAnswerer = Depends(get_service)) -> AskResponse:
     """Answer one question about the guide, or explain why it was refused."""
     try:
         result = service.ask(body.question)
