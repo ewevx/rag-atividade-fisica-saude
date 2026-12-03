@@ -4,6 +4,8 @@
 
 Assistente que responde perguntas sobre atividade física **somente com base no Guia de Atividade Física para a População Brasileira** (Ministério da Saúde, 2021), cita as páginas, recusa o que o guia não cobre ou o que exige um profissional de saúde, e mede a própria qualidade com um conjunto de perguntas de avaliação.
 
+**Demo:** [abrir no Streamlit](https://rag-atividade-fisica-saude-oqttzp8q2vxvvcnvnnvfuo.streamlit.app/) (a primeira visita depois de um período sem uso pode levar alguns minutos para acordar o app).
+
 > Apoio à informação, não diagnóstico. As respostas não substituem a avaliação de um médico ou de outro profissional de saúde.
 
 ## O problema

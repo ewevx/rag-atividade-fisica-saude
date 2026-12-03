@@ -50,7 +50,7 @@ Quem faz: **C** = Claude, **E** = Ewerton, **S** = subagente (Claude coordena).
 - [x] 6.4 Testes com pytest (C)
 - [x] 6.5 Dockerfile (C)
 - [x] 6.6 CI com GitHub Actions (C)
-- [ ] 6.7 Escolher onde publicar a demo e publicar (E + C)
+- [x] 6.7 Escolher onde publicar a demo e publicar (E + C)
 - [ ] 6.8 README final e post "Resultado da avaliação e o erro que corrigi" (C + E)
 - [ ] 6.9 Corrigir os achados de prioridade baixa da revisão de código (`eval/results/revisao_codigo_2026-12-01.md`) (C)
   - Incluir: quebrar as 56 linhas com mais de 100 caracteres e tirar o `ignore = ["E501"]` do pyproject.toml.
