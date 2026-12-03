@@ -78,6 +78,12 @@ uvicorn rag_health.api.app:app --reload
 # POST /ask {"question": "..."}, GET /health, documentação interativa em http://127.0.0.1:8000/docs
 ```
 
+Demo local em Streamlit (a mesma que vai para o Streamlit Community Cloud):
+```bash
+pip install streamlit
+streamlit run streamlit_app.py
+```
+
 Docker (a imagem já traz o índice e o modelo de embeddings; a chave entra só ao rodar):
 ```bash
 docker build -t rag-atividade-fisica .

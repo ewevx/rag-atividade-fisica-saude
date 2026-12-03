@@ -1,0 +1,14 @@
+# Dependencies for the Streamlit Community Cloud demo (streamlit_app.py).
+# Same libraries as pyproject.toml, plus Streamlit. PyTorch comes from the CPU-only index:
+# the default build brings GPU libraries (gigabytes) that the demo never uses.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+fastapi
+uvicorn
+pydantic
+chromadb
+pdfplumber
+sentence-transformers
+httpx
+python-dotenv
+streamlit
