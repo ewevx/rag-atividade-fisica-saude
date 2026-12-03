@@ -66,8 +66,11 @@ def load_service():
     _use_secret_key()
     settings = Settings.from_env()
     if not (settings.index_dir / "chroma.sqlite3").exists():  # first start of this server
+        # The scripts run in their own process: they need src/ on the path too (not installed)
+        env = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
         for script in ("download_data.py --only guia.pdf", "build_index.py"):
-            subprocess.run([sys.executable, *f"scripts/{script}".split()], cwd=ROOT, check=True)
+            subprocess.run([sys.executable, *f"scripts/{script}".split()], cwd=ROOT, env=env,
+                           check=True)
     return build_rag_service(settings)
 
 
