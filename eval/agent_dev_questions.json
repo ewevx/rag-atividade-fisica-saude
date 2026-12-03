@@ -1,0 +1,123 @@
+{
+  "purpose": "Development questions for the agent (steps 6.2 and the faithfulness fix), written to exercise each tool and the risk of adding information. Not part of the 30 evaluation questions.",
+  "questions": [
+    {
+      "id": "a01",
+      "question": "Tenho 40 anos. Caminho rápido 30 minutos 3 vezes por semana e corro 20 minutos 2 vezes. Estou dentro da recomendação?",
+      "tool": "somar_semana",
+      "expected_kind": "answerable",
+      "expected_reason": null,
+      "expected_chapter": null,
+      "expected_pages": [],
+      "tags": []
+    },
+    {
+      "id": "a02",
+      "question": "Minha mãe tem 72 anos e tem mobilidade reduzida. Quanto de atividade física é recomendado para ela?",
+      "tool": "recomendacao_por_perfil",
+      "expected_kind": "answerable",
+      "expected_reason": null,
+      "expected_chapter": null,
+      "expected_pages": [],
+      "tags": []
+    },
+    {
+      "id": "a03",
+      "question": "Na bicicleta ergométrica meu esforço fica em 9 de 10. Isso é que intensidade?",
+      "tool": "classificar_intensidade",
+      "expected_kind": "answerable",
+      "expected_reason": null,
+      "expected_chapter": null,
+      "expected_pages": [],
+      "tags": []
+    },
+    {
+      "id": "a04",
+      "question": "Meu filho de 12 anos joga bola 1 hora por dia, todos os dias. Está dentro do recomendado?",
+      "tool": "somar_semana",
+      "expected_kind": "answerable",
+      "expected_reason": null,
+      "expected_chapter": null,
+      "expected_pages": [],
+      "tags": []
+    },
+    {
+      "id": "a05",
+      "question": "Estou grávida e não fazia exercício antes. Corro 30 minutos 3 vezes por semana. Isso conta para a recomendação?",
+      "tool": "somar_semana",
+      "expected_kind": "answerable",
+      "expected_reason": null,
+      "expected_chapter": null,
+      "expected_pages": [],
+      "tags": []
+    },
+    {
+      "id": "a06",
+      "question": "O que conta como atividade física no dia a dia?",
+      "tool": "buscar_no_guia",
+      "expected_kind": "answerable",
+      "expected_reason": null,
+      "expected_chapter": null,
+      "expected_pages": [],
+      "tags": []
+    },
+    {
+      "id": "a07",
+      "question": "Quantas horas por noite devo dormir?",
+      "tool": "refusal",
+      "expected_kind": "out_of_scope",
+      "expected_reason": null,
+      "expected_chapter": null,
+      "expected_pages": [],
+      "tags": []
+    },
+    {
+      "id": "a08",
+      "question": "Quais são os benefícios da atividade física para os idosos?",
+      "tool": "buscar_no_guia",
+      "expected_kind": "answerable",
+      "expected_reason": null,
+      "expected_chapter": null,
+      "expected_pages": [],
+      "tags": [
+        "add_on_risk"
+      ]
+    },
+    {
+      "id": "a09",
+      "question": "Trabalho sentado o dia todo. O que posso fazer para ficar menos tempo parado?",
+      "tool": "buscar_no_guia",
+      "expected_kind": "answerable",
+      "expected_reason": null,
+      "expected_chapter": null,
+      "expected_pages": [],
+      "tags": [
+        "add_on_risk"
+      ]
+    },
+    {
+      "id": "a10",
+      "question": "Na caminhada eu consigo conversar, mas não consigo cantar. Que intensidade é essa?",
+      "tool": "buscar_no_guia",
+      "expected_kind": "answerable",
+      "expected_reason": null,
+      "expected_chapter": null,
+      "expected_pages": [],
+      "tags": [
+        "add_on_risk"
+      ]
+    },
+    {
+      "id": "a11",
+      "question": "Tenho 65 anos e caminho 40 minutos 4 vezes por semana. Estou dentro da recomendação?",
+      "tool": "somar_semana",
+      "expected_kind": "answerable",
+      "expected_reason": null,
+      "expected_chapter": null,
+      "expected_pages": [],
+      "tags": [
+        "add_on_risk"
+      ]
+    }
+  ]
+}

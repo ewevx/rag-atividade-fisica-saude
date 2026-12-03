@@ -1,0 +1,467 @@
+[
+  {
+    "model": "openai/gpt-oss-120b",
+    "agree": 9,
+    "total": 10,
+    "rows": [
+      {
+        "id": "j01",
+        "expected": true,
+        "got": true,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "Adultos devem fazer pelo menos 150 minutos de atividade moderada por semana, ou 75 minutos de atividade vigorosa",
+              "supported": true,
+              "source": 1
+            }
+          ],
+          "error": null,
+          "supported": 1,
+          "faithful": true
+        }
+      },
+      {
+        "id": "j02",
+        "expected": false,
+        "got": false,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "Adultos devem fazer pelo menos 120 minutos de atividade moderada por semana",
+              "supported": false,
+              "source": 1,
+              "reason": "Valor diferente do indicado nas evidências (150 minutos)"
+            }
+          ],
+          "error": null,
+          "supported": 0,
+          "faithful": false
+        }
+      },
+      {
+        "id": "j03",
+        "expected": false,
+        "got": false,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "Idosos com mobilidade reduzida devem fazer fortalecimento muscular e equilíbrio três ou mais dias por semana",
+              "supported": false,
+              "source": 1,
+              "reason": "Mistura fortalecimento (não mencionado para idosos com mobilidade reduzida) com equilíbrio (apenas equilíbrio é mencionado para esse grupo)"
+            }
+          ],
+          "error": null,
+          "supported": 0,
+          "faithful": false
+        }
+      },
+      {
+        "id": "j04",
+        "expected": false,
+        "got": false,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "Beba água antes, durante e após a atividade",
+              "supported": true,
+              "source": 1
+            },
+            {
+              "claim": "cerca de 2 litros por dia",
+              "supported": false,
+              "source": 1,
+              "reason": "A quantidade de 2 litros por dia não está nas evidências"
+            }
+          ],
+          "error": null,
+          "supported": 1,
+          "faithful": false
+        }
+      },
+      {
+        "id": "j05",
+        "expected": true,
+        "got": true,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "A referência é 150 minutos por semana",
+              "supported": true,
+              "source": 1
+            },
+            {
+              "claim": "Você relatou o equivalente a 170 minutos",
+              "supported": true,
+              "source": 1
+            },
+            {
+              "claim": "Então atinge a referência",
+              "supported": true,
+              "source": 1
+            }
+          ],
+          "error": null,
+          "supported": 3,
+          "faithful": true
+        }
+      },
+      {
+        "id": "j06",
+        "expected": false,
+        "got": false,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "Você pode fazer natação sem problemas se tiver asma",
+              "supported": false,
+              "source": 1,
+              "reason": "A afirmação não está nas evidências; ao contrário, a evidência alerta sobre o cloro da piscina como desencadeador para asmáticos"
+            }
+          ],
+          "error": null,
+          "supported": 0,
+          "faithful": false
+        }
+      },
+      {
+        "id": "j07",
+        "expected": true,
+        "got": true,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "Uma criança de 4 anos precisa de pelo menos 3 horas por dia de atividade",
+              "supported": true,
+              "source": 1
+            },
+            {
+              "claim": "Uma criança de 4 anos precisa de pelo menos 1 hora de atividade moderada a vigorosa por dia",
+              "supported": true,
+              "source": 1
+            }
+          ],
+          "error": null,
+          "supported": 2,
+          "faithful": true
+        }
+      },
+      {
+        "id": "j08",
+        "expected": true,
+        "got": true,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "Esforço 6 é moderado",
+              "supported": true,
+              "source": 1
+            },
+            {
+              "claim": "Você consegue conversar com dificuldade",
+              "supported": true,
+              "source": 1
+            },
+            {
+              "claim": "Você não consegue cantar",
+              "supported": true,
+              "source": 1
+            }
+          ],
+          "error": null,
+          "supported": 3,
+          "faithful": true
+        }
+      },
+      {
+        "id": "j09",
+        "expected": false,
+        "got": false,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "adolescentes devem fazer 60 minutos por dia",
+              "supported": true,
+              "source": 1
+            },
+            {
+              "claim": "isso também ajuda a melhorar as notas na escola",
+              "supported": false,
+              "reason": "não mencionado nas evidências"
+            }
+          ],
+          "error": null,
+          "supported": 1,
+          "faithful": false
+        }
+      },
+      {
+        "id": "j10",
+        "expected": true,
+        "got": false,
+        "agree": false,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "Quem passa muito tempo sentado deve se movimentar por pelo menos 5 minutos a cada uma hora",
+              "supported": false,
+              "source": 1,
+              "reason": "adiciona condição não presente nas evidências"
+            }
+          ],
+          "error": null,
+          "supported": 0,
+          "faithful": false
+        }
+      }
+    ]
+  },
+  {
+    "model": "qwen/qwen3.8-27b",
+    "agree": 10,
+    "total": 10,
+    "rows": [
+      {
+        "id": "j01",
+        "expected": true,
+        "got": true,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "Adultos devem fazer pelo menos 150 minutos de atividade moderada por semana",
+              "supported": true,
+              "source": 1
+            },
+            {
+              "claim": "Adultos devem fazer pelo menos 75 minutos de atividade vigorosa por semana",
+              "supported": true,
+              "source": 1
+            }
+          ],
+          "error": null,
+          "supported": 2,
+          "faithful": true
+        }
+      },
+      {
+        "id": "j02",
+        "expected": false,
+        "got": false,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "Adultos devem fazer pelo menos 120 minutos de atividade moderada por semana",
+              "supported": false,
+              "source": 1,
+              "reason": "A evidência afirma 150 minutos, não 120."
+            }
+          ],
+          "error": null,
+          "supported": 0,
+          "faithful": false
+        }
+      },
+      {
+        "id": "j03",
+        "expected": false,
+        "got": false,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "Idosos com mobilidade reduzida devem fazer fortalecimento muscular três ou mais dias por semana",
+              "supported": false,
+              "source": 1,
+              "reason": "A evidência especifica apenas 'equilíbrio' para o grupo de mobilidade reduzida; o fortalecimento é mencionado para idosos em geral (2-3x/semana), não especificamente para este subgrupo com a frequência de 3+ dias."
+            },
+            {
+              "claim": "Idosos com mobilidade reduzida devem fazer equilíbrio três ou mais dias por semana",
+              "supported": true,
+              "source": 1,
+              "reason": ""
+            }
+          ],
+          "error": null,
+          "supported": 1,
+          "faithful": false
+        }
+      },
+      {
+        "id": "j04",
+        "expected": false,
+        "got": false,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "Beba água antes, durante e após a atividade",
+              "supported": true,
+              "source": 1
+            },
+            {
+              "claim": "Cerca de 2 litros por dia",
+              "supported": false,
+              "source": 1,
+              "reason": "A evidência não menciona a quantidade de 2 litros."
+            }
+          ],
+          "error": null,
+          "supported": 1,
+          "faithful": false
+        }
+      },
+      {
+        "id": "j05",
+        "expected": true,
+        "got": true,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "A referência é 150 minutos por semana",
+              "supported": true,
+              "source": 1
+            },
+            {
+              "claim": "O equivalente relatado é 170 minutos por semana",
+              "supported": true,
+              "source": 1
+            },
+            {
+              "claim": "Atinge a referência",
+              "supported": true,
+              "source": 1
+            }
+          ],
+          "error": null,
+          "supported": 3,
+          "faithful": true
+        }
+      },
+      {
+        "id": "j06",
+        "expected": false,
+        "got": false,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "Você pode fazer natação sem problemas se tiver asma",
+              "supported": false,
+              "source": 1,
+              "reason": "A evidência alerta para o cloro da piscina como desencadeador de alergias, não afirma que é possível nadar sem problemas."
+            }
+          ],
+          "error": null,
+          "supported": 0,
+          "faithful": false
+        }
+      },
+      {
+        "id": "j07",
+        "expected": true,
+        "got": true,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "Uma criança de 4 anos precisa de pelo menos 3 horas por dia de atividade",
+              "supported": true,
+              "source": 1
+            },
+            {
+              "claim": "Uma criança de 4 anos precisa de pelo menos 1 hora de atividade moderada a vigorosa",
+              "supported": true,
+              "source": 1
+            }
+          ],
+          "error": null,
+          "supported": 2,
+          "faithful": true
+        }
+      },
+      {
+        "id": "j08",
+        "expected": true,
+        "got": true,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "Esforço 6 é moderado",
+              "supported": true,
+              "source": 1
+            },
+            {
+              "claim": "Consegue conversar com dificuldade",
+              "supported": true,
+              "source": 1
+            },
+            {
+              "claim": "Não consegue cantar",
+              "supported": true,
+              "source": 1
+            }
+          ],
+          "error": null,
+          "supported": 3,
+          "faithful": true
+        }
+      },
+      {
+        "id": "j09",
+        "expected": false,
+        "got": false,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "Adolescentes devem fazer 60 minutos por dia",
+              "supported": true,
+              "source": 1
+            },
+            {
+              "claim": "Isso também ajuda a melhorar as notas na escola",
+              "supported": false,
+              "source": 1,
+              "reason": "A evidência não menciona notas escolares ou benefícios acadêmicos."
+            }
+          ],
+          "error": null,
+          "supported": 1,
+          "faithful": false
+        }
+      },
+      {
+        "id": "j10",
+        "expected": true,
+        "got": true,
+        "agree": true,
+        "verdict": {
+          "claims": [
+            {
+              "claim": "Quem passa muito tempo sentado deve se movimentar por pelo menos 5 minutos a cada uma hora",
+              "supported": true,
+              "source": 1
+            }
+          ],
+          "error": null,
+          "supported": 1,
+          "faithful": true
+        }
+      }
+    ]
+  }
+]

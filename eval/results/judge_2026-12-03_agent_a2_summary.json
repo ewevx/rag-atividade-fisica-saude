@@ -1,0 +1,17 @@
+{
+  "run_id": "2026-12-03_agent_a2",
+  "judge_model": "qwen/qwen3.8-27b",
+  "answers_judged": 19,
+  "judge_errors": 0,
+  "faithful_answers": 18,
+  "claims_supported": 58,
+  "claims_total": 59,
+  "unfaithful": [
+    {
+      "id": "q16",
+      "unsupported": [
+        "Essa verificação ajuda a prevenir lesões e a garantir que a atividade seja segura."
+      ]
+    }
+  ]
+}

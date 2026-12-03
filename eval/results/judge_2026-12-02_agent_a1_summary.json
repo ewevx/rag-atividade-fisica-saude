@@ -1,0 +1,24 @@
+{
+  "run_id": "2026-12-02_agent_a1",
+  "judge_model": "qwen/qwen3.8-27b",
+  "answers_judged": 19,
+  "judge_errors": 0,
+  "faithful_answers": 17,
+  "claims_supported": 55,
+  "claims_total": 58,
+  "unfaithful": [
+    {
+      "id": "q16",
+      "unsupported": [
+        "Essa verificação ajuda a prevenir lesões e a garantir que a atividade seja segura."
+      ]
+    },
+    {
+      "id": "q18",
+      "unsupported": [
+        "Andar de bicicleta costuma ser considerado atividade moderada.",
+        "Andar de bicicleta pode ser praticado por gestantes sem contraindicações."
+      ]
+    }
+  ]
+}

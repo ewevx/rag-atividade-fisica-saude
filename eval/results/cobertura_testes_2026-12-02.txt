@@ -1,0 +1,51 @@
+# Execução de 02/12/2026: pytest --cov=rag_health sem .env, sem PDFs, sem índice e com o Hugging Face offline (simula o CI).
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.10.12-final-0 _______________
+
+Name                                        Stmts   Miss  Cover
+---------------------------------------------------------------
+src/rag_health/__init__.py                      0      0   100%
+src/rag_health/agent/__init__.py                0      0   100%
+src/rag_health/agent/agent_service.py          90      1    99%
+src/rag_health/agent/prompt.py                  4      0   100%
+src/rag_health/agent/recommendations.py        98      5    95%
+src/rag_health/agent/toolbox.py                51      4    92%
+src/rag_health/api/__init__.py                  0      0   100%
+src/rag_health/api/app.py                      37      3    92%
+src/rag_health/api/rate_limit.py               20      0   100%
+src/rag_health/api/schemas.py                  20      0   100%
+src/rag_health/composition.py                  34      1    97%
+src/rag_health/config.py                       24      0   100%
+src/rag_health/domain/__init__.py               0      0   100%
+src/rag_health/domain/audience.py               9      0   100%
+src/rag_health/domain/errors.py                 1      0   100%
+src/rag_health/domain/models.py                63      0   100%
+src/rag_health/domain/protocols.py             13      0   100%
+src/rag_health/evaluation/__init__.py           0      0   100%
+src/rag_health/evaluation/judge.py             46      2    96%
+src/rag_health/evaluation/scoring.py           74      4    95%
+src/rag_health/generation/__init__.py           0      0   100%
+src/rag_health/generation/generator.py         60      0   100%
+src/rag_health/generation/groq_client.py       77      3    96%
+src/rag_health/generation/prompt.py            20      0   100%
+src/rag_health/guardrails/__init__.py           0      0   100%
+src/rag_health/guardrails/messages.py          24      0   100%
+src/rag_health/guardrails/rules.py             19      0   100%
+src/rag_health/ingestion/__init__.py            0      0   100%
+src/rag_health/ingestion/chunker.py           113      1    99%
+src/rag_health/ingestion/guide_config.py       12      0   100%
+src/rag_health/ingestion/pdf_loader.py         28      4    86%
+src/rag_health/ingestion/pipeline.py           10      3    70%
+src/rag_health/ingestion/text_cleaning.py      10      0   100%
+src/rag_health/retrieval/__init__.py            0      0   100%
+src/rag_health/retrieval/audience.py           30      0   100%
+src/rag_health/retrieval/chroma_store.py       40      1    98%
+src/rag_health/retrieval/embedder.py           15      0   100%
+src/rag_health/retrieval/retriever.py          19      0   100%
+src/rag_health/services/__init__.py             0      0   100%
+src/rag_health/services/answer_format.py       22      0   100%
+src/rag_health/services/rag_service.py         31      2    94%
+src/rag_health/text.py                          5      0   100%
+---------------------------------------------------------------
+TOTAL                                        1119     34    97%
+208 passed, 6 skipped in 22.09s

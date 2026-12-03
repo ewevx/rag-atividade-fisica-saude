@@ -1,0 +1,17 @@
+{
+  "run_id": "agentdev_after",
+  "judge_model": "qwen/qwen3.8-27b",
+  "answers_judged": 10,
+  "judge_errors": 0,
+  "faithful_answers": 9,
+  "claims_supported": 68,
+  "claims_total": 69,
+  "unfaithful": [
+    {
+      "id": "a05",
+      "unsupported": [
+        "Para gestantes, a recomendação é 75 min de vigorosa se já era ativa antes da gestação"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "run_id": "agentdev_before",
+  "judge_model": "qwen/qwen3.8-27b",
+  "answers_judged": 10,
+  "judge_errors": 0,
+  "faithful_answers": 7,
+  "claims_supported": 75,
+  "claims_total": 79,
+  "unfaithful": [
+    {
+      "id": "a02",
+      "unsupported": [
+        "Recomenda-se fortalecimento três ou mais dias na semana"
+      ]
+    },
+    {
+      "id": "a06",
+      "unsupported": [
+        "Qualquer movimento que faça seu corpo se mover e gastar energia conta como atividade física no dia a dia."
+      ]
+    },
+    {
+      "id": "a09",
+      "unsupported": [
+        "Caminhe um curto trecho ao se movimentar.",
+        "Use a escada."
+      ]
+    }
+  ]
+}

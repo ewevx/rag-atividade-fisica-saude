@@ -1,0 +1,17 @@
+{
+  "run_id": "2026-12-03_agent_a3",
+  "judge_model": "qwen/qwen3.8-27b",
+  "answers_judged": 19,
+  "judge_errors": 0,
+  "faithful_answers": 18,
+  "claims_supported": 60,
+  "claims_total": 61,
+  "unfaithful": [
+    {
+      "id": "q18",
+      "unsupported": [
+        "Andar de bicicleta pode ser considerado atividade moderada."
+      ]
+    }
+  ]
+}

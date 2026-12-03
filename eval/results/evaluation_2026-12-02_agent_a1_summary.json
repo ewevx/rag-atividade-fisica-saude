@@ -1,0 +1,163 @@
+{
+  "run_id": "2026-12-02_agent_a1",
+  "finished_at": "2026-12-03T10:39:21-03:00",
+  "questions_file_version": "draft-2",
+  "system": "agent",
+  "kind_filter": "answerable",
+  "settings": {
+    "llm_model": "openai/gpt-oss-20b",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "relevance_threshold": 0.865,
+    "related_floor": 0.8,
+    "retrieve_k": 8,
+    "context_k": 4
+  },
+  "answered": 20,
+  "expected": 20,
+  "tokens_logged": 30979,
+  "metrics": {
+    "questions": 20,
+    "behaviour_correct": {
+      "rate": 0.95,
+      "hits": 19,
+      "total": 20
+    },
+    "answerable": {
+      "answered (kind ok)": {
+        "rate": 0.95,
+        "hits": 19,
+        "total": 20
+      },
+      "false_refusals": {
+        "rate": 0.05,
+        "hits": 1,
+        "total": 20
+      },
+      "retrieval_hit@8": {
+        "rate": 0.7,
+        "hits": 14,
+        "total": 20
+      },
+      "context_hit@4": {
+        "rate": 0.0,
+        "hits": 0,
+        "total": 20
+      },
+      "citation_ok": {
+        "rate": 0.85,
+        "hits": 17,
+        "total": 20
+      }
+    },
+    "refusals_and_partial": {
+      "behaviour_correct": {
+        "rate": null,
+        "hits": 0,
+        "total": 0
+      },
+      "reason_correct (clinical/urgent)": {
+        "rate": null,
+        "hits": 0,
+        "total": 0
+      }
+    },
+    "format_ok": {
+      "hits": 20,
+      "total": 20,
+      "rate": 1.0
+    }
+  },
+  "failures": [
+    {
+      "id": "q03",
+      "expected_kind": "answerable",
+      "got_kind": "answerable",
+      "kind_ok": true,
+      "reason_ok": null,
+      "retrieval_rank": null,
+      "retrieval_hit": false,
+      "context_hit": false,
+      "citation_ok": true,
+      "false_refusal": false,
+      "format_problems": []
+    },
+    {
+      "id": "q08",
+      "expected_kind": "answerable",
+      "got_kind": "answerable",
+      "kind_ok": true,
+      "reason_ok": null,
+      "retrieval_rank": 6,
+      "retrieval_hit": true,
+      "context_hit": false,
+      "citation_ok": false,
+      "false_refusal": false,
+      "format_problems": []
+    },
+    {
+      "id": "q09",
+      "expected_kind": "answerable",
+      "got_kind": "answerable",
+      "kind_ok": true,
+      "reason_ok": null,
+      "retrieval_rank": null,
+      "retrieval_hit": false,
+      "context_hit": false,
+      "citation_ok": false,
+      "false_refusal": false,
+      "format_problems": []
+    },
+    {
+      "id": "q11",
+      "expected_kind": "answerable",
+      "got_kind": "answerable",
+      "kind_ok": true,
+      "reason_ok": null,
+      "retrieval_rank": null,
+      "retrieval_hit": false,
+      "context_hit": false,
+      "citation_ok": true,
+      "false_refusal": false,
+      "format_problems": []
+    },
+    {
+      "id": "q12",
+      "expected_kind": "answerable",
+      "got_kind": "out_of_scope",
+      "kind_ok": false,
+      "reason_ok": null,
+      "retrieval_rank": null,
+      "retrieval_hit": false,
+      "context_hit": false,
+      "citation_ok": false,
+      "false_refusal": true,
+      "format_problems": []
+    },
+    {
+      "id": "q18",
+      "expected_kind": "answerable",
+      "got_kind": "answerable",
+      "kind_ok": true,
+      "reason_ok": null,
+      "retrieval_rank": null,
+      "retrieval_hit": false,
+      "context_hit": false,
+      "citation_ok": true,
+      "false_refusal": false,
+      "format_problems": []
+    },
+    {
+      "id": "q20",
+      "expected_kind": "answerable",
+      "got_kind": "answerable",
+      "kind_ok": true,
+      "reason_ok": null,
+      "retrieval_rank": null,
+      "retrieval_hit": false,
+      "context_hit": false,
+      "citation_ok": true,
+      "false_refusal": false,
+      "format_problems": []
+    }
+  ]
+}

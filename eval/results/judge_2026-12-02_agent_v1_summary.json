@@ -1,0 +1,50 @@
+{
+  "run_id": "2026-12-02_agent_v1",
+  "judge_model": "qwen/qwen3.8-27b",
+  "answers_judged": 20,
+  "judge_errors": 0,
+  "faithful_answers": 14,
+  "claims_supported": 80,
+  "claims_total": 89,
+  "unfaithful": [
+    {
+      "id": "q03",
+      "unsupported": [
+        "Em atividades vigorosas você não consegue conversar sem parar de respirar.",
+        "Se estiver entre 4 e 6, seria moderada."
+      ]
+    },
+    {
+      "id": "q09",
+      "unsupported": [
+        "Deve-se evitar locais com alta poluição para não desencadear sintomas de asma.",
+        "Se houver sintomas de asma durante o jogo, pare a atividade e procure ajuda médica."
+      ]
+    },
+    {
+      "id": "q10",
+      "unsupported": [
+        "Os ajustes de insulina e alimentação devem ocorrer antes, durante e depois da prática"
+      ]
+    },
+    {
+      "id": "q15",
+      "unsupported": [
+        "A dor costuma diminuir à medida que o corpo se adapta e a intensidade é aumentada gradualmente"
+      ]
+    },
+    {
+      "id": "q16",
+      "unsupported": [
+        "Isso ajuda a prevenir complicações",
+        "Isso ajuda a manter a segurança durante a prática de atividade física"
+      ]
+    },
+    {
+      "id": "q18",
+      "unsupported": [
+        "Se sentir náuseas, falta de ar ou tonturas, evite atividades nessa posição"
+      ]
+    }
+  ]
+}
