@@ -25,3 +25,11 @@ Não versionar os PDFs. O repositório guarda este README com os links e um scri
 - `guia_material_suplementar.pdf`: `e8a9ac2e3e856153a2138ee4f7da6e86851957bdbde3facf9542b4a7587f61d5`
 
 Se o Ministério publicar outra versão, o script para com erro: as páginas citadas e a avaliação precisam ser revistas antes de aceitar o arquivo novo. Os PDFs continuam fora do git (`data/*.pdf` no `.gitignore`).
+
+## Cópia do guia em uma Release (aprovada em 03/12/2026)
+O site do Ministério não responde aos servidores do GitHub Actions (e provavelmente a outros servidores de nuvem), o que impedia o build do Docker no CI e na demo. Por isso o `guia.pdf` também fica anexado à Release [`dados-v1`](https://github.com/ewevx/rag-atividade-fisica-saude/releases/tag/dados-v1) deste repositório, como permite a CC BY-NC-SA 4.0 (com atribuição, sem uso comercial e sob a mesma licença).
+
+- O script tenta sempre o link oficial primeiro e só usa a cópia se ele falhar.
+- A cópia passa pela mesma conferência de SHA-256: só é aceita se for idêntica à versão usada no projeto.
+- O material suplementar não tem licença clara e **não** tem cópia.
+- Os PDFs continuam fora do histórico do git.

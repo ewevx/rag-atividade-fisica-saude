@@ -74,3 +74,44 @@ def test_only_option_skips_the_other_files(tmp_path: Path, monkeypatch) -> None:
 
     assert download_data.main() == 0
     assert not (tmp_path / "outro.pdf").exists()
+
+
+class FlakyFetcher:
+    """Fails for the official URL and returns `data` for any other URL."""
+
+    def __init__(self, official: str, data: bytes) -> None:
+        self.official, self.data = official, data
+        self.urls: list[str] = []
+
+    def __call__(self, url: str) -> bytes:
+        self.urls.append(url)
+        if url == self.official:
+            raise OSError("official site unreachable")
+        return self.data
+
+
+def test_uses_mirror_when_official_link_fails(tmp_path: Path) -> None:
+    """If the official site fails, the copy is downloaded and checked with the same hash."""
+    source = download_data.Source(filename="guia.pdf", url="https://example.test/guia.pdf",
+                                  sha256=SOURCE.sha256, mirror_url="https://mirror.test/guia.pdf")
+    fetch = FlakyFetcher(source.url, CONTENT)
+
+    assert download_data.ensure_file(source, tmp_path, fetch) == "downloaded (mirror)"
+    assert fetch.urls == [source.url, source.mirror_url]
+    assert (tmp_path / "guia.pdf").read_bytes() == CONTENT
+
+
+def test_changed_mirror_copy_is_refused(tmp_path: Path) -> None:
+    """A copy with a different hash is refused like a changed official file."""
+    source = download_data.Source(filename="guia.pdf", url="https://example.test/guia.pdf",
+                                  sha256=SOURCE.sha256, mirror_url="https://mirror.test/guia.pdf")
+
+    with pytest.raises(download_data.ChecksumError):
+        download_data.ensure_file(source, tmp_path, FlakyFetcher(source.url, b"other file"))
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_without_mirror_the_network_error_is_raised(tmp_path: Path) -> None:
+    """A file without a copy (the supplement) reports the failure of the official link."""
+    with pytest.raises(OSError):
+        download_data.ensure_file(SOURCE, tmp_path, FlakyFetcher(SOURCE.url, CONTENT))

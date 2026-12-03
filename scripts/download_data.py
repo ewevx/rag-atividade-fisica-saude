@@ -1,7 +1,9 @@
 """Download the source PDFs from the official Ministry of Health links and verify them.
 
 The PDFs are not stored in git (see data/README.md), so anyone who clones the project runs
-this script first. Each file is checked against the SHA-256 hash of the version the project was
+this script first. If the official site cannot be reached (it blocks some cloud servers, such as
+GitHub's), the guide is taken from a copy attached to a release of this repository; the license
+(CC BY-NC-SA 4.0) allows that copy. Each file is checked against the SHA-256 hash of the version the project was
 built on: cited pages and the evaluation questions depend on that exact version.
 
 Run from the project root:
@@ -22,6 +24,9 @@ from pathlib import Path
 ROOT = Path(__file__).parents[1]
 DEFAULT_DEST = ROOT / "data"
 TIMEOUT_SECONDS = 60
+# Release of this repository holding the guide (CC BY-NC-SA 4.0, attribution in data/README.md).
+# The supplement has no clear license, so it has no copy.
+MIRROR_BASE = "https://github.com/ewevx/rag-atividade-fisica-saude/releases/download/dados-v1/"
 
 
 @dataclass(frozen=True)
@@ -31,6 +36,7 @@ class Source:
     filename: str
     url: str
     sha256: str  # hash of the version used by the project (downloaded on 23/11/2026)
+    mirror_url: str | None = None  # copy used only when the official link fails
 
 
 SOURCES = (
@@ -38,6 +44,7 @@ SOURCES = (
         filename="guia.pdf",
         url="https://bvsms.saude.gov.br/bvs/publicacoes/guia_atividade_fisica_populacao_brasileira.pdf",
         sha256="944f5ece2d1a82857f430c5e846ed0cc1798ce18b20218206b9068fa12e1c90e",
+        mirror_url=MIRROR_BASE + "guia.pdf",
     ),
     Source(
         filename="guia_material_suplementar.pdf",
@@ -69,14 +76,22 @@ def fetch_url(url: str) -> bytes:
 def ensure_file(source: Source, dest_dir: Path, fetch: Fetcher = fetch_url) -> str:
     """Make sure dest_dir holds the expected version of the file; return what was done.
 
-    Returns "ok" if the right file was already there or "downloaded" if it was fetched.
+    Returns "ok" if the right file was already there, "downloaded" if it came from the official
+    link, or "downloaded (mirror)" if the official link failed and the copy was used.
     Raises ChecksumError if the downloaded content has a different hash (nothing is written).
     """
     target = dest_dir / source.filename
     if target.exists() and sha256_of(target.read_bytes()) == source.sha256:
         return "ok"  # already there and identical: nothing to do
 
-    data = fetch(source.url)
+    status = "downloaded"
+    try:
+        data = fetch(source.url)
+    except OSError:  # network error or HTTP error (urllib's HTTPError is an OSError)
+        if source.mirror_url is None:
+            raise
+        data = fetch(source.mirror_url)  # same hash check below: the copy must be identical
+        status = "downloaded (mirror)"
     actual = sha256_of(data)
     if actual != source.sha256:
         raise ChecksumError(
@@ -89,7 +104,7 @@ def ensure_file(source: Source, dest_dir: Path, fetch: Fetcher = fetch_url) -> s
     partial = target.with_name(target.name + ".part")
     partial.write_bytes(data)
     partial.replace(target)
-    return "downloaded"
+    return status
 
 
 def main() -> int:
