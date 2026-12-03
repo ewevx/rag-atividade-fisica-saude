@@ -65,6 +65,10 @@ def load_service():
     """Download the guide and build the index if needed, then create the RagService once."""
     _use_secret_key()
     settings = Settings.from_env()
+    if not settings.groq_api_key:  # clear message instead of a traceback for the owner
+        st.error("Chave da Groq não configurada: em Manage app > Settings > Secrets, adicione "
+                 'a linha GROQ_API_KEY = "..." (fora de qualquer [seção]) e reinicie o app.')
+        st.stop()
     if not (settings.index_dir / "chroma.sqlite3").exists():  # first start of this server
         # The scripts run in their own process: they need src/ on the path too (not installed)
         env = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
