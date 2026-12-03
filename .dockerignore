@@ -1,0 +1,15 @@
+# Keep the build context small and free of secrets: only what the Dockerfile copies is needed.
+.env
+.env.*
+.git
+.github
+**/__pycache__
+**/*.pyc
+*.egg-info
+chroma_db
+_to_delete
+notebooks
+eval
+tests
+*.part
+data/guia_material_suplementar.pdf

@@ -1,5 +1,7 @@
 # RAG de atividade física: respostas com base no guia oficial
 
+[![CI](https://github.com/ewevx/rag-atividade-fisica-saude/actions/workflows/ci.yml/badge.svg)](https://github.com/ewevx/rag-atividade-fisica-saude/actions/workflows/ci.yml)
+
 Assistente que responde perguntas sobre atividade física **somente com base no Guia de Atividade Física para a População Brasileira** (Ministério da Saúde, 2021), cita as páginas, recusa o que o guia não cobre ou o que exige um profissional de saúde, e mede a própria qualidade com um conjunto de perguntas de avaliação.
 
 > Apoio à informação, não diagnóstico. As respostas não substituem a avaliação de um médico ou de outro profissional de saúde.
@@ -76,6 +78,13 @@ uvicorn rag_health.api.app:app --reload
 # POST /ask {"question": "..."}, GET /health, documentação interativa em http://127.0.0.1:8000/docs
 ```
 
+Docker (a imagem já traz o índice e o modelo de embeddings; a chave entra só ao rodar):
+```bash
+docker build -t rag-atividade-fisica .
+docker run --rm -p 8000:8000 --env-file .env rag-atividade-fisica
+# mesma API em http://127.0.0.1:8000/docs
+```
+
 Testes e avaliação:
 ```bash
 pytest                               # testes de unidade e integração (os de integração pulam sem o PDF)
@@ -112,6 +121,9 @@ O serviço depende só de contratos; as classes concretas (ChromaDB, e5, Groq) s
 - **Guia**: Brasil. Ministério da Saúde. *Guia de Atividade Física para a População Brasileira*. Brasília: Ministério da Saúde, 2021. Disponível em: https://bvsms.saude.gov.br/bvs/publicacoes/guia_atividade_fisica_populacao_brasileira.pdf. Licença Creative Commons Atribuição – Não Comercial – Compartilhamento pela mesma licença 4.0 (CC BY-NC-SA 4.0).
 - Os PDFs não ficam no repositório: o script `download_data.py` baixa do endereço oficial. Mais detalhes em [`data/README.md`](data/README.md).
 - Trechos do guia exibidos nas respostas seguem a licença do guia (uso não comercial, com atribuição).
+
+## Publicação
+Post sobre a avaliação da semana 1: [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7533603176810196992/)
 
 ## Próximos passos
 Agente com ferramentas, avaliação com LLM como juiz (fidelidade ao trecho), 3 execuções por avaliação, Docker, integração contínua e demo publicada.

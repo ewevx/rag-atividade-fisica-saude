@@ -3,7 +3,7 @@
 Responda sempre em português. Seja direto e honesto. Nunca invente número, resultado ou fonte. Este arquivo vale só para este projeto; o contexto de carreira fica em outro CLAUDE.md.
 
 ## Estado atual (atualizado em 30/11/2026)
-- **Fases 0 a 4 e etapa 5.1 concluídas.** Avaliação v1 (linha de base) 22/30; v2 29/30; v3 28/30 depois da revisão de código (`eval/results/`). **O gpt-oss-20b varia entre execuções mesmo com temperatura 0** (q14 respondida 2 de 5 vezes): comparar versões com 3 execuções na semana 2. Revisão de código em `eval/results/revisao_codigo_2026-12-01.md` (altas e médias corrigidas; baixas na etapa 6.9). Próximo: 5.3 post do LinkedIn (README pronto).
+- **Fases 0 a 4 e etapa 5.1 concluídas.** Avaliação v1 (linha de base) 22/30; v2 29/30; v3 28/30 depois da revisão de código (`eval/results/`). **O gpt-oss-20b varia entre execuções mesmo com temperatura 0** (q14 respondida 2 de 5 vezes): comparar versões com 3 execuções na semana 2. Revisão de código em `eval/results/revisao_codigo_2026-12-01.md` (altas e médias corrigidas; baixas na etapa 6.9). Semana 1 fechada em 01/12/2026: repositório público em github.com/ewevx/rag-atividade-fisica-saude e post publicado (link no README). Semana 2: 6.1, 6.2 e 6.3 feitas. Juiz de fidelidade `qwen/qwen3.8-27b` (calibração 10/10). Nas 30 perguntas: RAG 28/30 comportamento e 16/18 respostas fiéis; agente 30/30 e 14/20 fiéis (acrescenta informação). API continua com o RAG (`eval/results/judge_2026-12-02.md`). Próximo: melhorar a fidelidade do agente e medir com 3 execuções (6.3c).
 - **Fluxo pronto de ponta a ponta** (`services/rag_service.py`): guardrail → busca (8 trechos) → corte de 0,865 → filtro de público → gerador (4 trechos) → avisos.
 - **Resolvidos na 3.4:** citação do capítulo errado (filtro de público em `retrieval/audience.py`) e "você pode fazer natação" em pergunta com condição de saúde (regra extra no prompt quando o guardrail detecta condição).
 - **A medir na Fase 4:** recusas indevidas do guardrail por regras, fidelidade das respostas ao trecho, acertos do filtro de público.
@@ -16,9 +16,11 @@ python scripts/download_data.py      # baixa e confere os PDFs (SHA-256)
 python scripts/build_index.py        # recria chroma_db/ do zero (lê o .env, como a API)
 python scripts/ask.py "Quanto tempo de atividade física um idoso deve fazer?"
 uvicorn rag_health.api.app:app --reload   # API: POST /ask, GET /health, docs em /docs
-pytest                               # 160 testes (os de integração pulam sem o PDF)
+pytest                               # 214 testes (6 de integração pulam sem o PDF); cobertura 97% sem PDF
+docker build -t rag-atividade-fisica . && docker run --rm -p 8000:8000 --env-file .env rag-atividade-fisica  # imagem com índice e modelo embutidos (6.5)
+pytest --cov=rag_health              # relatório de cobertura (eval/results/cobertura_testes_2026-12-02.txt)
 ```
-Variáveis opcionais no `.env`: `RAG_INDEX_DIR`, `LLM_MODEL`, `EMBEDDING_MODEL`, `RELEVANCE_THRESHOLD`, `RELATED_FLOOR`, `RATE_LIMIT_PER_MINUTE`, `RETRIEVE_K`, `CONTEXT_K` (padrões em `src/rag_health/config.py`).
+Variáveis opcionais no `.env`: `USE_AGENT` (true: a API usa o agente), `AGENT_MAX_STEPS`, `RAG_INDEX_DIR`, `LLM_MODEL`, `EMBEDDING_MODEL`, `RELEVANCE_THRESHOLD`, `RELATED_FLOOR`, `RATE_LIMIT_PER_MINUTE`, `RETRIEVE_K`, `CONTEXT_K` (padrões em `src/rag_health/config.py`).
 
 ## Objetivo
 Assistente que responde perguntas sobre atividade física **somente com base em diretrizes oficiais**, cita a fonte (documento e página), **recusa** o que não está nos textos e mede a própria qualidade com perguntas de teste. É apoio à informação, **não diagnóstico nem prescrição**.
@@ -59,11 +61,13 @@ Por que este projeto (do plano de 8 semanas): cobre a lacuna "IA generativa e av
 10. **Recusa por falta de trecho (30/11/2026):** nota mínima de **0,865** no 1º trecho (e5-small), medida em `eval/results/score_separation_2026-11-30.md` (respondíveis 0,877 a 0,924; fora do escopo 0,770 a 0,855; folga de 0,022). É só a primeira de três camadas: guardrail antes da busca (3.2) e gerador instruído a recusar se os trechos não respondem (3.3). Ajustar o corte só com perguntas de desenvolvimento, nunca com as 30 da avaliação. Vale só para o e5-small.
 11. **LLM (30/11/2026):** `openai/gpt-oss-20b` via Groq (o Llama 3.1 não está mais disponível na conta), temperatura 0, `reasoning_effort` baixo. Prompt em `generation/prompt.py`; o gerador troca os marcadores [n] por "(p. X)" e recusa qualquer resposta sem citação válida. Alternativas para comparar na Fase 4, se a fidelidade for baixa: `qwen/qwen3.8-27b` e `openai/gpt-oss-120b`.
 12. **Resposta parcial e busca fraca (30/11/2026, pedido do Ewerton; revisado após a v1):** entre 0,80 e 0,865 o modelo é avisado de que os trechos podem não responder: responde só se um trecho responder diretamente, senão resposta parcial ou recusa. Texto original da decisão: quando o guia não responde à pergunta mas fala de um ponto relacionado, responder "O guia não traz resposta para essa pergunta, mas fala sobre um ponto relacionado: ..." com fonte, em vez de recusar seco. Só na faixa de nota entre 0,80 (`related_floor`) e 0,865; abaixo de 0,80, recusa sem LLM. Medido nas perguntas de desenvolvimento: o gpt-oss-20b quase nunca usa o modo parcial (recusa por segurança, nenhuma resposta parcial indevida); o `qwen/qwen3.8-27b` seguiu a instrução num teste isolado. Testar o qwen só para a etapa parcial na semana 2, medindo respostas parciais indevidas.
+13. **Ferramentas do agente (02/12/2026, decisão do Ewerton):** `buscar_no_guia` (RAG atual), `recomendacao_por_perfil` (tabela por idade, gestante e pessoa com deficiência, extraída do guia com páginas e **validada pelo Ewerton**), `classificar_intensidade` (esforço 0 a 10 ou teste da fala → leve, moderada ou vigorosa, p. 9) e `somar_semana` (soma as atividades relatadas e compara com a recomendação da idade). Regras: ferramentas determinísticas, toda saída com página; guardrail continua antes do agente; em `somar_semana`, 1 minuto vigoroso = 2 moderados **com aviso de que é aproximação** (o guia só diz "combinação equivalente"); a resposta **só compara** com a recomendação geral ("pelo guia, para a sua idade, são X; você relatou Y"), nunca diz quanto falta nem sugere treino.
+14. **Tabela de recomendações (02/12/2026, validada pelo Ewerton):** `data/recommendations.json` (legível em `data/recomendacoes_para_validacao.md`). Adulto 18 a 59, idoso 60+ (o guia não define); esforço 9 ou 10 = vigorosa com aviso (escala do guia vai até 8); menores de 18 comparados por dia; regra do Capítulo 8 (equilíbrio 3+ dias) só para idoso que menciona mobilidade reduzida ou deficiência.
+15. **Juiz de fidelidade (02/12/2026):** `qwen/qwen3.8-27b`, de outra família que o gerador, escolhido por calibração (10 de 10 em `eval/judge_calibration.json`; gpt-oss-120b 9 de 10). Julga só o texto do modelo contra as evidências numeradas que o sistema usou. Rótulos da calibração a revisar pelo Ewerton.
+16. **Sistema da demo (03/12/2026, decisão do Ewerton):** o **RAG** (`USE_AGENT=false`). Em 3 execuções nas 20 perguntas respondíveis (`eval/results/avaliacao_3_runs_2026-12-03.md`), o RAG não variou (18 respondidas, 16 de 18 fiéis, 18 citações certas); o agente respondeu 19, com 17 a 18 de 19 fiéis e 16 a 17 citações certas, a cerca de 2,7 mil tokens por pergunta. Diferença de fidelidade pequena demais para 20 perguntas. O agente fica disponível por `USE_AGENT`; a recusa indevida da q12 pelo agente é ponto a melhorar.
 
 ## Decisões em aberto (resolver conversando, não assumir)
-1. Como o chunking trata tabelas e recomendações por faixa etária (decidir olhando o PDF real).
-2. Quais ferramentas o agente da semana 2 terá (por exemplo: calcular minutos semanais, buscar recomendação por faixa etária).
-3. Onde publicar a demo (Render, Streamlit Cloud ou Hugging Face Spaces) — decidir na semana 2.
+1. Onde publicar a demo (Render, Streamlit Cloud ou Hugging Face Spaces) — decidir na semana 2.
 
 ## Convenção de comentários (definida em 25/11/2026, revisada em seguida)
 Todo arquivo de código novo ou alterado deve ter: docstring no topo dizendo para que serve o módulo; comentário identificando o bloco de imports (`# --- Libraries ---`, `# --- Project models ---`); docstring em toda classe, função e teste; e comentário curto nas linhas cuja intenção não é óbvia (validações, índices, regras). **Comentários e docstrings sempre em inglês**, assim como os nomes de código. README, prompts e respostas do sistema ficam em português.
@@ -111,7 +115,8 @@ rag-atividade-fisica-saude/
 │   ├── composition.py    # monta as classes concretas
 │   ├── guardrails/       # rules.py (regras), messages.py (textos de recusa e avisos)
 │   ├── generation/       # groq_client.py, prompt.py, generator.py
-│   ├── services/         # rag_service.py (fluxo completo)
+│   ├── services/         # rag_service.py (RAG fixo), answer_format.py (formato comum)
+│   ├── agent/            # agente: recommendations.py (ferramentas), toolbox.py, prompt.py, agent_service.py
 │   └── api/              # app.py (rotas /ask e /health), schemas.py (entrada e saída)
 ├── eval/                 # compare_embeddings.py, embedding_dev_questions.json, results/
 ├── tests/
