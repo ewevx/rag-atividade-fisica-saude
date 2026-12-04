@@ -45,12 +45,12 @@ Quem faz: **C** = Claude, **E** = Ewerton, **S** = subagente (Claude coordena).
 - [x] 6.2b Validar a tabela de recomendações (E)
 - [x] 6.2 Agente com tool calling (C)
 - [x] 6.3 Avaliação com LLM como juiz (C)
-- [x] 6.3b Testar o qwen3.8-27b só na resposta parcial e medir respostas parciais indevidas (C)
+- [x] 6.3b ~~Testar o qwen3.8-27b só na resposta parcial e medir respostas parciais indevidas (C)~~ **Descartada em 04/12/2026, não executada:** a demo ficou com o RAG e o gpt-oss-20b (decisões 16 e 18); trocar o gerador exigiria refazer as 3 execuções e dividir a cota da Groq com a demo. Movida para os próximos passos do README.
 - [x] 6.3c Rodar a avaliação 3 vezes e reportar o intervalo de cada métrica (o LLM varia entre execuções) (C)
 - [x] 6.4 Testes com pytest (C)
 - [x] 6.5 Dockerfile (C)
 - [x] 6.6 CI com GitHub Actions (C)
 - [x] 6.7 Escolher onde publicar a demo e publicar (E + C)
-- [ ] 6.8 README final e post "Resultado da avaliação e o erro que corrigi" (C + E)
+- [x] 6.8 README final e post "Resultado da avaliação e o erro que corrigi" (C + E)
 - [ ] 6.9 Corrigir os achados de prioridade baixa da revisão de código (`eval/results/revisao_codigo_2026-12-01.md`) (C)
   - Incluir: quebrar as 56 linhas com mais de 100 caracteres e tirar o `ignore = ["E501"]` do pyproject.toml.

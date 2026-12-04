@@ -162,11 +162,12 @@ O serviço depende só de contratos; as classes concretas (ChromaDB, e5, Groq) s
 
 ## Publicação
 - Semana 1, como medi a qualidade do RAG: [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7533603176810196992/)
-- Semana 2, resultado da avaliação e o erro que corrigi: (link após a publicação)
+- Semana 2, resultado da avaliação e o erro que corrigi: [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7534732855424512000/)
 
 ## Próximos passos
 - Revisão humana dos rótulos de calibração do juiz.
 - Corrigir as recusas indevidas (q09 no RAG, q12 no agente) e medir de novo em 3 execuções.
 - Ampliar o conjunto de avaliação para reduzir a margem de cada pergunta.
+- Resposta parcial ("o guia não responde a isso, mas fala sobre..."): testar um gerador que use esse modo, como o `qwen/qwen3.8-27b`, medindo respostas parciais indevidas.
 
 Autor: Ewerton Severino da Silva, profissional de Educação Física. GitHub: [ewevx](https://github.com/ewevx)

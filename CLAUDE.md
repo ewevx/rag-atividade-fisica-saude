@@ -2,8 +2,10 @@
 
 Responda sempre em português. Seja direto e honesto. Nunca invente número, resultado ou fonte. Este arquivo vale só para este projeto; o contexto de carreira fica em outro CLAUDE.md.
 
-## Estado atual (atualizado em 30/11/2026)
-- **Fases 0 a 4 e etapa 5.1 concluídas.** Avaliação v1 (linha de base) 22/30; v2 29/30; v3 28/30 depois da revisão de código (`eval/results/`). **O gpt-oss-20b varia entre execuções mesmo com temperatura 0** (q14 respondida 2 de 5 vezes): comparar versões com 3 execuções na semana 2. Revisão de código em `eval/results/revisao_codigo_2026-12-01.md` (altas e médias corrigidas; baixas na etapa 6.9). Semana 1 fechada em 01/12/2026: repositório público em github.com/ewevx/rag-atividade-fisica-saude e post publicado (link no README). Semana 2: 6.1, 6.2 e 6.3 feitas. Juiz de fidelidade `qwen/qwen3.8-27b` (calibração 10/10). Nas 30 perguntas: RAG 28/30 comportamento e 16/18 respostas fiéis; agente 30/30 e 14/20 fiéis (acrescenta informação). API continua com o RAG (`eval/results/judge_2026-12-02.md`). Próximo: melhorar a fidelidade do agente e medir com 3 execuções (6.3c).
+## Estado atual (atualizado em 04/12/2026)
+- **Semana 1 fechada** (01/12) e **semana 2 quase toda feita**: agente (6.2), juiz de fidelidade (6.3), 3 execuções RAG x agente (6.3c, `eval/results/avaliacao_3_runs_2026-12-03.md`: RAG 16/18 fiéis nas 3, agente 17 a 18/19; demo fica com o RAG, decisão 16), 218 testes e 97% de cobertura (6.4), Docker (6.5), CI verde com lint, testes, gitleaks e build (6.6), demo no Streamlit Community Cloud (6.7, decisão 18; link no README).
+- **Post da semana 2 publicado** (04/12, link no README). 6.3b descartada sem execução (ver ROTEIRO). **Falta:** 6.9 (achados baixos da revisão e linhas longas) e a revisão humana dos rótulos de calibração do juiz.
+- **Falhas conhecidas:** RAG recusa q09 (asma, 14 anos) e q14; agente recusa q12 (dias de força). O gpt-oss-20b varia entre execuções mesmo com temperatura 0. Cota grátis da Groq: 200 mil tokens/dia por modelo, compartilhada entre demo e avaliação.
 - **Fluxo pronto de ponta a ponta** (`services/rag_service.py`): guardrail → busca (8 trechos) → corte de 0,865 → filtro de público → gerador (4 trechos) → avisos.
 - **Resolvidos na 3.4:** citação do capítulo errado (filtro de público em `retrieval/audience.py`) e "você pode fazer natação" em pergunta com condição de saúde (regra extra no prompt quando o guardrail detecta condição).
 - **A medir na Fase 4:** recusas indevidas do guardrail por regras, fidelidade das respostas ao trecho, acertos do filtro de público.
