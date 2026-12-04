@@ -39,6 +39,8 @@ flowchart LR
 4. **Filtro de público**: se a pergunta é sobre um público (criança, idoso, gestante, pessoa com deficiência...), ficam só os trechos do capítulo desse público. O guia repete recomendações em capítulos diferentes.
 5. **Geração** com `openai/gpt-oss-20b` via Groq, temperatura 0. Resposta sem citação válida vira recusa (garantido no código). A abertura "Segundo o Guia...", a linha de fonte e o aviso médico também são garantidos no código.
 
+**Agente (opcional, `USE_AGENT=true`).** Uma segunda versão usa *tool calling* com 4 ferramentas determinísticas, todas com página citada: busca no guia, recomendação por perfil (tabela extraída do guia e validada por um profissional de Educação Física), classificação de intensidade e soma da semana (compara o que a pessoa relatou com a recomendação geral, sem prescrever). O mesmo guardrail roda antes. A demo usa o RAG fixo; o motivo está na avaliação abaixo.
+
 ## Avaliação
 30 perguntas escritas como o público pergunta, com gabarito validado por um profissional de Educação Física: 20 respondíveis pelo guia, 5 fora do guia e 5 que devem ser recusadas (4 de conduta clínica e 1 de urgência). Arquivos em [`eval/`](eval/), resultados com data em [`eval/results/`](eval/results/).
 
@@ -56,6 +58,25 @@ flowchart LR
 
 Como as correções foram feitas depois de ver as falhas nas mesmas 30 perguntas, **a v1 é a linha de base**; v2 e v3 tendem a ser otimistas. Detalhes: [`eval/results/evaluation_2026-11-30_v1.md`](eval/results/evaluation_2026-11-30_v1.md), [`v2`](eval/results/evaluation_2026-11-30_v2.md), [`v3`](eval/results/evaluation_2026-12-01_v3.md).
 
+### Fidelidade (LLM como juiz) e repetição: RAG x agente
+Um segundo modelo, de outra família (`qwen/qwen3.8-27b`), quebra cada resposta em afirmações e confere se cada uma está nos trechos que o sistema usou. Antes de usar, o juiz foi calibrado em 10 casos rotulados (acertou 10). Como o modelo varia mesmo com temperatura 0, cada sistema rodou **3 vezes** nas 20 perguntas respondíveis:
+
+| Métrica (20 respondíveis) | RAG (3 execuções) | Agente (3 execuções) |
+|---|---|---|
+| Respondeu quando devia | 18, 18, 18 | 19, 19, 19 |
+| Respostas fiéis ao trecho | 16 de 18 nas 3 (89%) | 17, 18 e 18 de 19 (89% a 95%) |
+| Afirmações apoiadas pelo trecho | 95% a 96% | 95% a 98% |
+| Página certa citada | 18, 18, 18 | 17, 16, 17 |
+| Tokens por pergunta | não medido | cerca de 2,7 mil |
+
+- O RAG repetiu exatamente o mesmo resultado nas 3 execuções; o agente variou em 1 resposta.
+- A vantagem de fidelidade do agente (1 a 2 respostas) é pequena demais para 20 perguntas: no pior caso, os dois ficam em 89%.
+- Cada um erra em lugares diferentes: o RAG recusa q09 e q14; o agente recusa q12 (dias de exercício de força) e erra a página em q08 e q09.
+- **Decisão:** a demo usa o RAG, mais estável, com citação melhor e uma única chamada ao LLM por pergunta.
+- **O erro que corrigi no agente:** ele acrescentava conselhos que pareciam certos, mas não estavam no guia (por exemplo, "use a escada"). Depois de reforçar no prompt a regra de não acrescentar exemplos, conclusões nem dicas fora das ferramentas, as respostas fiéis em 10 perguntas de desenvolvimento (fora das 30) passaram de 7 para 9.
+
+Relatório: [`avaliacao_3_runs_2026-12-03.md`](eval/results/avaliacao_3_runs_2026-12-03.md). Antes e depois da correção do agente: [`judge_agentdev_before_summary.json`](eval/results/judge_agentdev_before_summary.json) e [`judge_agentdev_after_summary.json`](eval/results/judge_agentdev_after_summary.json).
+
 Outras medições registradas: comparação de 4 modelos de embeddings ([`embeddings_comparison_2026-11-25.md`](eval/results/embeddings_comparison_2026-11-25.md)) e separação de notas entre perguntas respondíveis e fora do guia ([`score_separation_2026-11-30.md`](eval/results/score_separation_2026-11-30.md)).
 
 ## Como rodar
@@ -69,7 +90,7 @@ source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 cp .env.example .env                 # depois, preencha GROQ_API_KEY no .env
 
-python scripts/download_data.py      # baixa o guia do site do Ministério e confere o SHA-256
+python scripts/download_data.py      # baixa o guia (site do Ministério ou cópia na Release) e confere o SHA-256
 python scripts/build_index.py        # cria o índice em chroma_db/
 python scripts/ask.py "Quanto tempo de atividade física um idoso deve fazer por semana?"
 ```
@@ -95,9 +116,14 @@ docker run --rm -p 8000:8000 --env-file .env rag-atividade-fisica
 
 Testes e avaliação:
 ```bash
-pytest                               # testes de unidade e integração (os de integração pulam sem o PDF)
+pytest                               # 218 testes; os 6 de integração pulam sem o PDF
+pytest --cov=rag_health              # cobertura (97% sem o PDF, medida em 02/12/2026)
 python eval/run_evaluation.py        # roda as 30 perguntas e grava o resultado em eval/results/
+python eval/run_evaluation.py --agent --kind answerable --run-id agente_1   # agente, só respondíveis
+python eval/run_judge.py <run-id>    # juiz de fidelidade sobre uma execução gravada
 ```
+
+Integração contínua (GitHub Actions), a cada push: ruff, pytest com cobertura, busca de chaves no histórico (gitleaks) e, na `main`, build da imagem Docker com um teste rápido do contêiner.
 
 ## Estrutura
 ```
@@ -108,9 +134,11 @@ src/rag_health/
   guardrails/   regras de recusa e urgência, textos das mensagens
   generation/   cliente Groq, prompt, geração com citação
   services/     RagService (fluxo completo)
+  agent/        agente com tool calling e as 4 ferramentas
   api/          FastAPI (rotas, formatos, limite de uso)
-  evaluation/   pontuação da avaliação
+  evaluation/   pontuação da avaliação e juiz de fidelidade
 scripts/        download dos dados, índice, pergunta pelo terminal
+streamlit_app.py  demo pública (mesmo RagService)
 eval/           perguntas, scripts de avaliação e resultados
 tests/
 ```
@@ -118,22 +146,27 @@ O serviço depende só de contratos; as classes concretas (ChromaDB, e5, Groq) s
 
 ## Limitações
 - **Uma única fonte**: só o guia brasileiro de 2021. Diretrizes da OMS e de outros órgãos não estão no índice.
-- **Avaliação pequena**: 30 perguntas mais 8 de controle; uma pergunta muda as taxas em cerca de 3 pontos. O gabarito foi rascunhado por um agente de IA e validado por uma pessoa.
-- **O modelo varia entre execuções**, mesmo com temperatura 0; os números acima são de uma execução cada.
+- **Avaliação pequena**: 30 perguntas mais 8 de controle; uma pergunta muda as taxas em cerca de 3 pontos (5 pontos nas 20 respondíveis). O gabarito foi rascunhado por um agente de IA e validado por uma pessoa.
+- **O modelo varia entre execuções**, mesmo com temperatura 0. A tabela RAG x agente tem 3 execuções; a tabela v1 a v3, uma execução cada.
+- **Juiz de fidelidade**: também é um LLM e pode errar. Os rótulos dos 10 casos de calibração foram escritos com ajuda de IA e ainda aguardam revisão humana.
 - **Guardrail por regras**: transparente e testável, mas pode não reconhecer formas de perguntar muito diferentes das previstas.
-- **Falha conhecida**: "Tenho 14 anos e tenho asma. Posso jogar bola?" é recusada, embora o guia responda (p. 23).
+- **Falhas conhecidas**: o RAG recusa "Tenho 14 anos e tenho asma. Posso jogar bola?", embora o guia responda (p. 23); o agente recusa a pergunta sobre quantos dias fazer exercício de força.
+- **Demo gratuita**: hiberna sem uso e divide a cota diária gratuita da Groq; por isso há limite de perguntas por minuto.
 - **Resposta parcial** ("o guia não responde a isso, mas fala sobre..."): implementada, mas o modelo atual quase nunca a usa e prefere recusar.
 - Não é diagnóstico, prescrição nem orientação para doenças.
 
 ## Fonte e licenças
 - **Guia**: Brasil. Ministério da Saúde. *Guia de Atividade Física para a População Brasileira*. Brasília: Ministério da Saúde, 2021. Disponível em: https://bvsms.saude.gov.br/bvs/publicacoes/guia_atividade_fisica_populacao_brasileira.pdf. Licença Creative Commons Atribuição – Não Comercial – Compartilhamento pela mesma licença 4.0 (CC BY-NC-SA 4.0).
-- Os PDFs não ficam no repositório: o script `download_data.py` baixa do endereço oficial. Mais detalhes em [`data/README.md`](data/README.md).
+- Os PDFs não ficam no histórico do git: o script `download_data.py` baixa do endereço oficial. Como o site do Ministério não responde aos servidores do GitHub, o guia também está anexado à Release [`dados-v1`](https://github.com/ewevx/rag-atividade-fisica-saude/releases/tag/dados-v1), como a licença permite; o SHA-256 é conferido nos dois casos. Mais detalhes em [`data/README.md`](data/README.md).
 - Trechos do guia exibidos nas respostas seguem a licença do guia (uso não comercial, com atribuição).
 
 ## Publicação
-Post sobre a avaliação da semana 1: [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7533603176810196992/)
+- Semana 1, como medi a qualidade do RAG: [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7533603176810196992/)
+- Semana 2, resultado da avaliação e o erro que corrigi: (link após a publicação)
 
 ## Próximos passos
-Agente com ferramentas, avaliação com LLM como juiz (fidelidade ao trecho), 3 execuções por avaliação, Docker, integração contínua e demo publicada.
+- Revisão humana dos rótulos de calibração do juiz.
+- Corrigir as recusas indevidas (q09 no RAG, q12 no agente) e medir de novo em 3 execuções.
+- Ampliar o conjunto de avaliação para reduzir a margem de cada pergunta.
 
 Autor: Ewerton Severino da Silva, profissional de Educação Física. GitHub: [ewevx](https://github.com/ewevx)
