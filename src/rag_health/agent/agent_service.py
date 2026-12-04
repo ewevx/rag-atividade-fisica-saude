@@ -21,9 +21,10 @@ from rag_health.domain.protocols import Guardrail, ToolChatClient
 from rag_health.generation.generator import ensure_attribution, tidy_page_labels
 from rag_health.generation.prompt import NO_ANSWER_TOKEN
 from rag_health.guardrails import messages
+from rag_health.ingestion.guide_config import GUIDE_DOCUMENT
 from rag_health.services.answer_format import guardrail_refusal, refusal_result, with_notices
 
-DOCUMENT = "Guia de Atividade Física para a População Brasileira"
+DOCUMENT = GUIDE_DOCUMENT  # every tool result comes from the guide
 _MARKER = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")  # "[1]" or "[1, 2]"
 # Sent once when the final answer has no [n]: citation is mandatory (business rule 1)
 CITE_AGAIN = ("Reescreva a mesma resposta citando, depois de cada informação, o número do "
@@ -81,7 +82,8 @@ class AgentService:
             # One repair round: the model answered from the tools but forgot the [n] markers
             conversation += [{"role": "assistant", "content": final_text},
                              {"role": "user", "content": CITE_AGAIN}]
-            retry = (self._client.complete_with_tools(conversation, []).get("content") or "").strip()
+            reply = self._client.complete_with_tools(conversation, [])
+            retry = (reply.get("content") or "").strip()
             if NO_ANSWER_TOKEN not in retry:
                 text, cited = _resolve_citations(retry, results)
         if not cited:
@@ -94,7 +96,8 @@ class AgentService:
         answer = Answer(text=ensure_attribution(text), citations=citations,
                         kind=QuestionKind.ANSWERABLE)
         answer = with_notices(answer, decision, extra=notices)
-        evidence = [f"[{n}] {r.text}\n(páginas {_label(r.pages)})" for n, r in enumerate(results, 1)]
+        evidence = [f"[{n}] {r.text}\n(páginas {_label(r.pages)})"
+                    for n, r in enumerate(results, 1)]
         return RagResult(answer=answer, decision=decision, retrieved=toolbox.retrieved,
                          evidence=evidence)
 

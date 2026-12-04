@@ -76,7 +76,8 @@ def test_adult_week_uses_vigorous_factor_with_notice() -> None:
 
 def test_week_never_says_how_much_is_missing() -> None:
     """Decision 13: only compare; the text never states the gap."""
-    result = TABLE.weekly_sum(40, [{"minutos": 30, "vezes_por_semana": 2, "intensidade": "moderada"}])
+    result = TABLE.weekly_sum(40, [{"minutos": 30, "vezes_por_semana": 2,
+                                    "intensidade": "moderada"}])
 
     assert "Atinge a referência: não" in result.text
     assert "falta" not in result.text.lower()
@@ -103,7 +104,8 @@ def test_pregnant_vigorous_counts_only_if_active_before() -> None:
 
 def test_minors_are_compared_per_day() -> None:
     """Decision 14: under 18 the comparison is per day (60 min/day for 6-17)."""
-    result = TABLE.weekly_sum(15, [{"minutos": 60, "vezes_por_semana": 7, "intensidade": "moderada"}])
+    result = TABLE.weekly_sum(15, [{"minutos": 60, "vezes_por_semana": 7,
+                                    "intensidade": "moderada"}])
 
     assert "por dia" in result.text and "cerca de 60 min por dia" in result.text
     assert result.chapter == "Capítulo 3"
@@ -111,5 +113,7 @@ def test_minors_are_compared_per_day() -> None:
 
 def test_invalid_activity_is_rejected() -> None:
     """Unknown intensity or negative minutes make the tool ask again."""
-    assert TABLE.weekly_sum(40, [{"minutos": 30, "vezes_por_semana": 2, "intensidade": "forte"}]).ok is False
-    assert TABLE.weekly_sum(40, [{"minutos": -5, "vezes_por_semana": 2, "intensidade": "leve"}]).ok is False
+    unknown_level = {"minutos": 30, "vezes_por_semana": 2, "intensidade": "forte"}
+    negative = {"minutos": -5, "vezes_por_semana": 2, "intensidade": "leve"}
+    assert TABLE.weekly_sum(40, [unknown_level]).ok is False
+    assert TABLE.weekly_sum(40, [negative]).ok is False

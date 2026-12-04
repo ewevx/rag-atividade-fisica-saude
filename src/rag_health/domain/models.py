@@ -57,7 +57,7 @@ class Chunk(BaseModel):
     chapter: str  # chapter the piece belongs to
     section: str  # section (heading) the piece belongs to
     page_start: int = Field(ge=1)  # first PDF page the text comes from
-    page_end: int = Field(ge=1)  # last PDF page the text comes from (same as page_start if one page)
+    page_end: int = Field(ge=1)  # last PDF page of the text (same as page_start if one page)
 
     @model_validator(mode="after")
     def _check_page_order(self) -> "Chunk":

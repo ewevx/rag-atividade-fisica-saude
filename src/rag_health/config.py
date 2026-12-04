@@ -28,6 +28,11 @@ class Settings:
     rate_limit_per_minute: int = 10  # /ask requests per client IP per minute (protects the quota)
     use_agent: bool = False  # True: the API answers with the agent (step 6.2) instead of the RAG
     agent_max_steps: int = 4  # rounds of tool calls before the agent must answer
+    llm_max_tokens: int = 500  # longest answer the generator may write
+    llm_timeout_seconds: float = 60.0  # one Groq request
+    llm_max_retries: int = 4  # repeats after a rate limit (429) or a temporary server error
+    llm_max_wait_seconds: float = 30.0  # longest wait between two repeats
+    chunk_max_chars: int = 1000  # chunk size validated in steps 2.2 and 2.3
 
     @classmethod
     def from_env(cls, env_file: Path | None = ROOT / ".env") -> "Settings":

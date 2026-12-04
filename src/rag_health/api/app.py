@@ -21,6 +21,7 @@ from rag_health.composition import build_answerer
 from rag_health.config import Settings
 from rag_health.domain.errors import LlmError
 from rag_health.domain.protocols import QuestionAnswerer
+from rag_health.ingestion.guide_config import GUIDE_REFERENCE
 
 TOO_MANY_REQUESTS = (
     "Você fez muitas perguntas em pouco tempo. Aguarde um minuto e tente novamente."
@@ -47,8 +48,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(
     title="RAG de atividade física",
     description=(
-        "Responde perguntas com base no Guia de Atividade Física para a População Brasileira "
-        "(Ministério da Saúde, 2021), citando as páginas. Apoio à informação, não diagnóstico."
+        f"Responde perguntas com base no {GUIDE_REFERENCE}, citando as páginas. "
+        "Apoio à informação, não diagnóstico."
     ),
     version="0.1.0",
     lifespan=lifespan,

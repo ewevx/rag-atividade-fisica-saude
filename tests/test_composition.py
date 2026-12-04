@@ -57,7 +57,7 @@ def test_empty_index_fails_with_a_hint(fakes, tmp_path) -> None:
 
 def test_given_client_is_reused(fakes, tmp_path) -> None:
     """The evaluation passes its own client to read the token count; it must be the one used."""
-    client = composition.GroqChatClient("test-key")
+    client = composition.new_groq_client(Settings(groq_api_key="test-key"))
     settings = Settings(groq_api_key="test-key", index_dir=tmp_path)
 
     agent = composition.build_agent_service(settings, client)

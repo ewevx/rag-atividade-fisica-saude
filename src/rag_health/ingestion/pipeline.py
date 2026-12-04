@@ -17,11 +17,12 @@ from rag_health.ingestion.guide_config import (
 )
 from rag_health.ingestion.pdf_loader import PdfPageLoader
 
-DEFAULT_MAX_CHARS = 1000  # chunk size validated in steps 2.2 and 2.3
 
+def build_guide_chunks(pdf_path: Path, max_chars: int) -> list[Chunk]:
+    """Load the guide PDF and split it into chunks with the guide-specific settings.
 
-def build_guide_chunks(pdf_path: Path, max_chars: int = DEFAULT_MAX_CHARS) -> list[Chunk]:
-    """Load the guide PDF and split it into chunks with the guide-specific settings."""
+    max_chars comes from Settings.chunk_max_chars.
+    """
     loader = PdfPageLoader(
         first_page=GUIDE_FIRST_PAGE,
         last_page=GUIDE_LAST_PAGE,

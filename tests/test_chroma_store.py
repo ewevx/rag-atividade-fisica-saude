@@ -6,8 +6,10 @@ from pathlib import Path
 
 import pytest
 
-# --- Project code ---
 from rag_health.domain.models import Chunk
+
+# --- Project code ---
+from rag_health.ingestion.guide_config import GUIDE_DOCUMENT
 from rag_health.retrieval.chroma_store import ChromaVectorStore
 
 # Small vocabulary used by the fake embedder: each word is one dimension of the vector
@@ -30,7 +32,7 @@ class FakeEmbedder:
 def make_chunk(text: str, chapter: str, page_start: int, page_end: int | None = None) -> Chunk:
     """Build a chunk with the given text, chapter and pages."""
     return Chunk(
-        text=text, document="Guia", chapter=chapter, section="Seção",
+        text=text, document=GUIDE_DOCUMENT, chapter=chapter, section="Seção",
         page_start=page_start, page_end=page_end or page_start,
     )
 

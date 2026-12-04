@@ -11,6 +11,7 @@ import json
 from rag_health.agent.recommendations import RecommendationTable, ToolResult
 from rag_health.domain.models import RetrievedChunk
 from rag_health.domain.protocols import PassageFilter, Retriever
+from rag_health.ingestion.guide_config import GUIDE_DOCUMENT
 
 # JSON-schema specs sent to the LLM (names and descriptions in Portuguese: the model reads them).
 # Optional fields accept null: the model sends "idade": null when the age is unknown, and Groq
@@ -18,7 +19,7 @@ from rag_health.domain.protocols import PassageFilter, Retriever
 TOOL_SPECS = [
     {"type": "function", "function": {
         "name": "buscar_no_guia",
-        "description": "Busca trechos do Guia de Atividade Física para a População Brasileira. "
+        "description": f"Busca trechos do {GUIDE_DOCUMENT}. "
                        "Use para conceitos, benefícios, cuidados, exemplos de atividades e "
                        "qualquer pergunta que as outras ferramentas não cobrem.",
         "parameters": {"type": "object", "properties": {
@@ -83,7 +84,10 @@ class Toolbox:
     def run(self, name: str, raw_arguments: str | dict | None) -> list[ToolResult]:
         """Execute one tool call; bad names or arguments become a failed result, not an error."""
         try:
-            args = json.loads(raw_arguments) if isinstance(raw_arguments, str) else (raw_arguments or {})
+            if isinstance(raw_arguments, str):
+                args = json.loads(raw_arguments)
+            else:
+                args = raw_arguments or {}
         except json.JSONDecodeError:
             return [ToolResult(name, "Argumentos inválidos.", [], "", ok=False)]
         if name == "buscar_no_guia":
@@ -114,7 +118,8 @@ class Toolbox:
         results = []
         for hit in self._filter.apply(query, hits)[:MAX_PASSAGES]:
             chunk = hit.chunk
-            warning = " (trecho pouco parecido com a pergunta; pode não responder a ela)" if weak else ""
+            warning = (" (trecho pouco parecido com a pergunta; pode não responder a ela)"
+                       if weak else "")
             results.append(ToolResult(
                 "buscar_no_guia", f"{chunk.chapter} | {chunk.section}{warning}\n{chunk.text}",
                 list(range(chunk.page_start, chunk.page_end + 1)), chunk.chapter))

@@ -3,14 +3,19 @@
 # --- Libraries ---
 import json
 
-# --- Project code ---
 from rag_health.agent.agent_service import AgentService
 from rag_health.agent.recommendations import RecommendationTable
 from rag_health.agent.toolbox import Toolbox
 from rag_health.domain.models import Chunk, QuestionKind, RetrievedChunk
 from rag_health.guardrails import messages
 from rag_health.guardrails.rules import RuleBasedGuardrail
-from rag_health.ingestion.guide_config import GUIDE_AUDIENCES, GUIDE_GENERAL_CHAPTERS
+
+# --- Project code ---
+from rag_health.ingestion.guide_config import (
+    GUIDE_AUDIENCES,
+    GUIDE_DOCUMENT,
+    GUIDE_GENERAL_CHAPTERS,
+)
 from rag_health.retrieval.audience import AudienceFilter
 
 TABLE = RecommendationTable()
@@ -117,9 +122,9 @@ def test_guardrail_runs_before_the_llm() -> None:
 
 def test_search_results_are_numbered_per_passage_and_recorded() -> None:
     """Each passage from buscar_no_guia is its own source; retrieved passages are kept."""
-    hits = [RetrievedChunk(chunk=Chunk(text="Comportamento sedentário é...", document="Guia",
-                                       chapter="Capítulo 1 - Entendendo", section="S",
-                                       page_start=10, page_end=10), score=0.9)]
+    passage = Chunk(text="Comportamento sedentário é...", document=GUIDE_DOCUMENT,
+                    chapter="Capítulo 1 - Entendendo", section="S", page_start=10, page_end=10)
+    hits = [RetrievedChunk(chunk=passage, score=0.9)]
     agent, _ = make_agent([tool_call("buscar_no_guia", {"consulta": "sedentário"}),
                            final("Segundo o Guia de Atividade Física para a População "
                                  "Brasileira, é o tempo sentado [1].")], hits)

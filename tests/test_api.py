@@ -4,7 +4,6 @@
 import pytest
 from fastapi.testclient import TestClient  # runs the app in-process
 
-# --- Project code ---
 from rag_health.api.app import LLM_UNAVAILABLE, TOO_MANY_REQUESTS, app
 from rag_health.api.rate_limit import RateLimiter
 from rag_health.domain.models import (
@@ -15,6 +14,9 @@ from rag_health.domain.models import (
     RagResult,
 )
 from rag_health.generation.groq_client import LlmError
+
+# --- Project code ---
+from rag_health.ingestion.guide_config import GUIDE_DOCUMENT
 
 
 class FakeService:
@@ -29,7 +31,7 @@ class FakeService:
         if self.fail:
             raise LlmError("timeout")
         answer = Answer(text="Pelo menos 150 minutos por semana (p. 24-25).",
-                        citations=[Citation(document="Guia", page_start=24, page_end=25)])
+                        citations=[Citation(document=GUIDE_DOCUMENT, page_start=24, page_end=25)])
         return RagResult(answer=answer, decision=GuardrailDecision(kind=QuestionKind.ANSWERABLE))
 
 
@@ -59,7 +61,7 @@ def test_ask_returns_answer_and_sources(client_with) -> None:
     assert response.status_code == 200
     body = response.json()
     assert body["refused"] is False and body["kind"] == "answerable"
-    assert body["sources"] == [{"document": "Guia", "pages": "24-25",
+    assert body["sources"] == [{"document": GUIDE_DOCUMENT, "pages": "24-25",
                                 "page_start": 24, "page_end": 25}]
     assert service.questions == ["Quantos minutos por semana?"]
 

@@ -34,7 +34,7 @@ class RagService:
         audience_filter: PassageFilter,
         relevance_threshold: float,
         related_floor: float,
-        context_size: int = 4,
+        context_size: int,
     ) -> None:
         """relevance_threshold: minimum score of the best passage for a full answer (decision 10).
         related_floor: minimum score for a partial answer (below it: plain refusal).

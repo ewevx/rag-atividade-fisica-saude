@@ -116,7 +116,7 @@ docker run --rm -p 8000:8000 --env-file .env rag-atividade-fisica
 
 Testes e avaliação:
 ```bash
-pytest                               # 218 testes; os 6 de integração pulam sem o PDF
+pytest                               # 219 testes; os 6 de integração pulam sem o PDF
 pytest --cov=rag_health              # cobertura (97% sem o PDF, medida em 02/12/2026)
 python eval/run_evaluation.py        # roda as 30 perguntas e grava o resultado em eval/results/
 python eval/run_evaluation.py --agent --kind answerable --run-id agente_1   # agente, só respondíveis

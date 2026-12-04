@@ -123,11 +123,12 @@ def test_messages_name_the_topic_and_the_professional() -> None:
 def test_source_line_lists_pages_once_with_the_right_word() -> None:
     """One page -> "página 12"; ranges or several pages -> "páginas ... e ..."."""
     from rag_health.domain.models import Citation
+    from rag_health.ingestion.guide_config import GUIDE_DOCUMENT as GUIDE
 
-    one = [Citation(document="Guia", page_start=12, page_end=12)]
-    many = [Citation(document="Guia", page_start=46, page_end=46),
-            Citation(document="Guia", page_start=12, page_end=13),
-            Citation(document="Guia", page_start=46, page_end=46)]
+    one = [Citation(document=GUIDE, page_start=12, page_end=12)]
+    many = [Citation(document=GUIDE, page_start=46, page_end=46),
+            Citation(document=GUIDE, page_start=12, page_end=13),
+            Citation(document=GUIDE, page_start=46, page_end=46)]
 
     assert messages.source_line(one).endswith("(Ministério da Saúde, 2021), página 12.")
     assert messages.source_line(many).endswith("páginas 12-13 e 46.")
@@ -142,3 +143,16 @@ def test_source_line_lists_pages_once_with_the_right_word() -> None:
 def test_negative_fixes_keep_true_positives(question: str, reason: ClinicalReason) -> None:
     """The fixes for "consigo respirar" and "trata" keep the real cases refused."""
     assert GUARD.classify(question).reason == reason
+
+
+def test_source_line_names_each_cited_document() -> None:
+    """A citation of another document is never written under the guide's name."""
+    from rag_health.domain.models import Citation
+    from rag_health.ingestion.guide_config import GUIDE_DOCUMENT as GUIDE
+
+    line = messages.source_line([Citation(document=GUIDE, page_start=12, page_end=12),
+                                 Citation(document="Outro documento", page_start=3, page_end=3)])
+
+    # documents in reading order of their first cited page
+    assert line == ("Fonte: Outro documento, página 3; Guia de Atividade Física para a "
+                    "População Brasileira (Ministério da Saúde, 2021), página 12.")

@@ -30,7 +30,7 @@ def main(question: str | None) -> None:
         sys.exit(f"{GUIDE_PDF} not found: run scripts/download_data.py first")
 
     settings = Settings.from_env()
-    chunks = build_guide_chunks(GUIDE_PDF)
+    chunks = build_guide_chunks(GUIDE_PDF, settings.chunk_max_chars)
     store = ChromaVectorStore(E5Embedder(settings.embedding_model), path=settings.index_dir)
 
     start = time.perf_counter()

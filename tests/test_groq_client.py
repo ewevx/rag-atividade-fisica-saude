@@ -8,6 +8,9 @@ import pytest
 from rag_health.generation.groq_client import GroqChatClient, LlmError
 
 OK_BODY = {"choices": [{"message": {"content": "Resposta [1]."}}]}
+# The client has no defaults for these (they live in Settings): the tests pass them explicitly
+LIMITS = {"model": "openai/gpt-oss-20b", "max_tokens": 500, "timeout_seconds": 60.0,
+          "max_wait_seconds": 30.0}
 
 
 def make_client(responses: list[httpx.Response], max_retries: int = 4):
@@ -16,7 +19,7 @@ def make_client(responses: list[httpx.Response], max_retries: int = 4):
     queue = iter(responses)
     transport = httpx.MockTransport(lambda request: next(queue))
     client = GroqChatClient("test-key", transport=transport, sleep=waits.append,
-                            max_retries=max_retries)
+                            max_retries=max_retries, **LIMITS)
     return client, waits
 
 
@@ -82,8 +85,8 @@ def test_request_body_uses_deterministic_settings() -> None:
         seen["auth"] = request.headers["authorization"]
         return httpx.Response(200, json=OK_BODY)
 
-    client = GroqChatClient("test-key", model="openai/gpt-oss-20b",
-                            transport=httpx.MockTransport(handler))
+    client = GroqChatClient("test-key", max_retries=4, transport=httpx.MockTransport(handler),
+                            **LIMITS)
     client.complete([{"role": "user", "content": "oi"}])
 
     assert seen["body"]["model"] == "openai/gpt-oss-20b"
@@ -109,12 +112,13 @@ def test_counts_billed_tokens_and_ignores_failed_calls() -> None:
 def test_empty_key_is_refused() -> None:
     """Without a key the client fails at once with a hint about .env (no request is made)."""
     with pytest.raises(ValueError, match="GROQ_API_KEY"):
-        GroqChatClient("")
+        GroqChatClient("", max_retries=4, **LIMITS)
 
 
 def test_empty_answer_raises() -> None:
     """A reply with blank content is an error, not an empty answer for the user."""
-    client, _ = make_client([httpx.Response(200, json={"choices": [{"message": {"content": "  "}}]})])
+    blank = {"choices": [{"message": {"content": "  "}}]}
+    client, _ = make_client([httpx.Response(200, json=blank)])
 
     with pytest.raises(LlmError, match="empty"):
         client.complete([])
@@ -125,7 +129,8 @@ def test_network_error_becomes_llm_error_without_key() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
         raise httpx.ConnectError("boom", request=request)
 
-    client = GroqChatClient("secret-key", transport=httpx.MockTransport(handler))
+    client = GroqChatClient("secret-key", max_retries=4, transport=httpx.MockTransport(handler),
+                            **LIMITS)
 
     with pytest.raises(LlmError) as error:
         client.complete([])
@@ -136,13 +141,16 @@ def test_tool_call_request_and_reply() -> None:
     """complete_with_tools sends the tool specs and returns the tool calls untouched."""
     import json as jsonlib
     seen = {}
-    call = {"id": "c1", "type": "function", "function": {"name": "buscar_no_guia", "arguments": "{}"}}
+    call = {"id": "c1", "type": "function",
+            "function": {"name": "buscar_no_guia", "arguments": "{}"}}
 
     def handler(request: httpx.Request) -> httpx.Response:
         seen["body"] = jsonlib.loads(request.content)
-        return httpx.Response(200, json={"choices": [{"message": {"content": None, "tool_calls": [call]}}]})
+        message = {"content": None, "tool_calls": [call]}
+        return httpx.Response(200, json={"choices": [{"message": message}]})
 
-    client = GroqChatClient("test-key", transport=httpx.MockTransport(handler))
+    client = GroqChatClient("test-key", max_retries=4, transport=httpx.MockTransport(handler),
+                            **LIMITS)
     reply = client.complete_with_tools([], tools=[{"type": "function"}])
 
     assert seen["body"]["tools"] == [{"type": "function"}]
@@ -159,7 +167,8 @@ def test_json_mode_asks_for_a_json_object() -> None:
         seen["body"] = jsonlib.loads(request.content)
         return httpx.Response(200, json=OK_BODY)
 
-    client = GroqChatClient("test-key", json_mode=True, transport=httpx.MockTransport(handler))
+    client = GroqChatClient("test-key", json_mode=True, max_retries=4,
+                            transport=httpx.MockTransport(handler), **LIMITS)
     client.complete([])
 
     assert seen["body"]["response_format"] == {"type": "json_object"}

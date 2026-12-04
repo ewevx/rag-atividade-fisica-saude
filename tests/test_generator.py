@@ -5,14 +5,17 @@ from rag_health.domain.models import Chunk, QuestionKind, RetrievedChunk
 from rag_health.generation.generator import LlmGenerator
 from rag_health.generation.prompt import NO_ANSWER_TOKEN, build_messages
 from rag_health.guardrails.messages import OUT_OF_SCOPE, PARTIAL_PREFIX
+from rag_health.ingestion.guide_config import GUIDE_DOCUMENT
 
 
 def passage(chapter: str, page_start: int, page_end: int, text: str = "Texto.") -> RetrievedChunk:
     """A retrieved passage with the given chapter and pages."""
-    chunk = Chunk(text=text, document="Guia", chapter=chapter, section="Seção",
+    chunk = Chunk(text=text, document=GUIDE_DOCUMENT, chapter=chapter, section="Seção",
                   page_start=page_start, page_end=page_end)
     return RetrievedChunk(chunk=chunk, score=0.9)
 
+
+OPEN = "Segundo o Guia de Atividade Física para a População Brasileira,"  # required opening
 
 CONTEXT = [
     passage("Capítulo 2", 12, 13, "Crianças de 3 a 5 anos: pelo menos 3 horas por dia."),
@@ -34,20 +37,22 @@ class FakeClient:
 
 def test_markers_become_page_citations() -> None:
     """[n] markers are replaced by pages and turned into citations, in order."""
-    client = FakeClient("Segundo o Guia de Atividade Física para a População Brasileira, crianças de 3 a 5 anos precisam de 3 horas por dia [1]. Adultos, 150 minutos [2].")
+    client = FakeClient(f"{OPEN} crianças de 3 a 5 anos precisam de 3 horas por dia [1]. "
+                        "Adultos, 150 minutos [2].")
 
     answer = LlmGenerator(client).generate("pergunta", CONTEXT)
 
-    assert answer.text == "Segundo o Guia de Atividade Física para a População Brasileira, crianças de 3 a 5 anos precisam de 3 horas por dia (p. 12-13). Adultos, 150 minutos (p. 24-25)."
+    assert answer.text == (f"{OPEN} crianças de 3 a 5 anos precisam de 3 horas por dia "
+                           "(p. 12-13). Adultos, 150 minutos (p. 24-25).")
     assert [c.pages for c in answer.citations] == ["12-13", "24-25"]
     assert not answer.refused and answer.kind == QuestionKind.ANSWERABLE
 
 
 def test_grouped_and_repeated_markers() -> None:
     """"[1, 2]" and repeated markers give one citation per passage."""
-    answer = LlmGenerator(FakeClient("Segundo o Guia de Atividade Física para a População Brasileira, ambos [1, 2]. De novo [1].")).generate("p", CONTEXT)
+    answer = LlmGenerator(FakeClient(f"{OPEN} ambos [1, 2]. De novo [1].")).generate("p", CONTEXT)
 
-    assert answer.text == "Segundo o Guia de Atividade Física para a População Brasileira, ambos (p. 12-13, 24-25). De novo (p. 12-13)."
+    assert answer.text == f"{OPEN} ambos (p. 12-13, 24-25). De novo (p. 12-13)."
     assert len(answer.citations) == 2
 
 
@@ -76,9 +81,9 @@ def test_empty_context_does_not_call_the_llm() -> None:
 
 def test_odd_hyphens_are_normalized() -> None:
     """Non-breaking hyphens emitted by the model become plain hyphens."""
-    answer = LlmGenerator(FakeClient("Segundo o Guia de Atividade Física para a População Brasileira, bem\u2011estar [1].")).generate("p", CONTEXT)
+    answer = LlmGenerator(FakeClient(f"{OPEN} bem\u2011estar [1].")).generate("p", CONTEXT)
 
-    assert answer.text == "Segundo o Guia de Atividade Física para a População Brasileira, bem-estar (p. 12-13)."
+    assert answer.text == f"{OPEN} bem-estar (p. 12-13)."
 
 
 def test_prompt_numbers_passages_with_chapter_and_pages() -> None:
@@ -104,9 +109,9 @@ def test_same_page_from_two_passages_is_shown_once() -> None:
     """Two different passages on the same page give "(p. 30)", not "(p. 30, 30)"."""
     context = [passage("Capítulo 5", 30, 30, "A."), passage("Capítulo 5", 30, 30, "B.")]
 
-    answer = LlmGenerator(FakeClient("Segundo o Guia de Atividade Física para a População Brasileira, texto [1][2].")).generate("p", context)
+    answer = LlmGenerator(FakeClient(f"{OPEN} texto [1][2].")).generate("p", context)
 
-    assert answer.text == "Segundo o Guia de Atividade Física para a População Brasileira, texto (p. 30)."
+    assert answer.text == f"{OPEN} texto (p. 30)."
 
 
 def test_missing_attribution_is_added() -> None:
@@ -121,7 +126,8 @@ def test_missing_attribution_is_added() -> None:
 
 def test_partial_answer_gets_the_partial_opening() -> None:
     """A "PARCIAL:" reply becomes a PARTIAL answer that says the guide does not answer it."""
-    reply = "PARCIAL: o guia sugere pausas para alongar o corpo quando se fica muito tempo sentado [2]."
+    reply = ("PARCIAL: o guia sugere pausas para alongar o corpo quando se fica muito tempo "
+             "sentado [2].")
 
     answer = LlmGenerator(FakeClient(reply)).generate("p", CONTEXT)
 

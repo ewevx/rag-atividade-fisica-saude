@@ -12,7 +12,6 @@ from rag_health.domain.errors import LlmError  # raised here, handled by the API
 __all__ = ["GroqChatClient", "LlmError"]
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-DEFAULT_MODEL = "openai/gpt-oss-20b"  # chosen on 30/11/2026 (see CLAUDE.md)
 RETRY_STATUS = {429, 500, 502, 503, 504}  # rate limit and temporary server errors
 # gpt-oss thinks before answering: low effort is enough, and only the final answer is returned
 DEFAULT_REASONING = {"reasoning_effort": "low", "include_reasoning": False}
@@ -24,17 +23,21 @@ class GroqChatClient:
     def __init__(
         self,
         api_key: str,
-        model: str = DEFAULT_MODEL,
-        max_tokens: int = 500,
-        timeout_seconds: float = 60.0,
-        max_retries: int = 4,
-        max_wait_seconds: float = 30.0,
+        *,
+        model: str,
+        max_tokens: int,
+        timeout_seconds: float,
+        max_retries: int,
+        max_wait_seconds: float,
         reasoning: dict | None = None,
         json_mode: bool = False,
         transport: httpx.BaseTransport | None = None,
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
         """Store the settings. The key comes from the environment (.env), never from code.
+
+        model, max_tokens and the retry policy have no defaults here: their values live in
+        config.py (Settings) and are passed by composition.py or the evaluation scripts.
 
         max_retries / max_wait_seconds: on a rate limit (429) or a temporary server error the
         request is repeated, waiting what Groq asks for (Retry-After) up to max_wait_seconds.
@@ -64,7 +67,10 @@ class GroqChatClient:
         return content.strip()
 
     def complete_with_tools(self, messages: list[dict], tools: list[dict]) -> dict:
-        """Send the conversation with tool specs; return the assistant message (may hold tool calls)."""
+        """Send the conversation with tool specs; return the assistant message.
+
+        The message may hold tool calls instead of text.
+        """
         payload = self._payload(messages)
         payload.update({"tools": tools, "tool_choice": "auto"})
         message = self._post(payload)

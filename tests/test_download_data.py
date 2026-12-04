@@ -70,7 +70,8 @@ def test_only_option_skips_the_other_files(tmp_path: Path, monkeypatch) -> None:
                                  sha256="0" * 64)  # would fail if it were downloaded
     monkeypatch.setattr(download_data, "SOURCES", (SOURCE, other))
     (tmp_path / "guia.pdf").write_bytes(CONTENT)  # already there and correct: no download
-    monkeypatch.setattr("sys.argv", ["download_data.py", "--dest", str(tmp_path), "--only", "guia.pdf"])
+    argv = ["download_data.py", "--dest", str(tmp_path), "--only", "guia.pdf"]
+    monkeypatch.setattr("sys.argv", argv)
 
     assert download_data.main() == 0
     assert not (tmp_path / "outro.pdf").exists()

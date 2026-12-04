@@ -45,7 +45,8 @@ def _accepted_kinds(spec: dict) -> set[str]:
 
 def _expected_location(spec: dict) -> tuple[tuple[str, ...], set[int]]:
     """Chapters and pages whose passages count as right for this question."""
-    chapters = tuple(c for c in [spec.get("expected_chapter"), *spec.get("accepted_chapters", [])] if c)
+    candidates = [spec.get("expected_chapter"), *spec.get("accepted_chapters", [])]
+    chapters = tuple(c for c in candidates if c)
     pages = set(spec.get("expected_pages", [])) | set(spec.get("accepted_pages", []))
     return chapters, pages
 
@@ -66,7 +67,8 @@ def format_problems(text: str, kind: QuestionKind, needs_health_notice: bool) ->
     if not text.rstrip().endswith(messages.DISCLAIMER):
         problems.append("missing_disclaimer")
     if kind in (QuestionKind.ANSWERABLE, QuestionKind.PARTIAL):
-        opening = messages.ATTRIBUTION if kind == QuestionKind.ANSWERABLE else messages.PARTIAL_PREFIX
+        answerable = kind == QuestionKind.ANSWERABLE
+        opening = messages.ATTRIBUTION if answerable else messages.PARTIAL_PREFIX
         if not text.startswith(opening):
             problems.append("missing_attribution")
         if "(p. " not in text:
@@ -92,7 +94,8 @@ def score_item(spec: dict, result: RagResult) -> ItemScore:
     )
 
     if expected in ("clinical_advice", "urgent"):
-        score.reason_ok = answer.reason is not None and answer.reason.value == spec["expected_reason"]
+        score.reason_ok = (answer.reason is not None
+                           and answer.reason.value == spec["expected_reason"])
 
     chapters, pages = _expected_location(spec)
     if chapters and pages:  # questions with an expected place in the guide
@@ -110,7 +113,8 @@ def score_item(spec: dict, result: RagResult) -> ItemScore:
     if expected == "answerable":
         score.false_refusal = answer.refused or answer.kind != QuestionKind.ANSWERABLE
 
-    needs_notice = "health_condition" in spec.get("tags", []) and result.decision.mentions_health_condition
+    needs_notice = ("health_condition" in spec.get("tags", [])
+                    and result.decision.mentions_health_condition)
     score.format_problems = format_problems(answer.text, answer.kind, needs_notice)
     return score
 

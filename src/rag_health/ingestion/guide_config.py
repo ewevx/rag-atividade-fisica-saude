@@ -13,6 +13,10 @@ from rag_health.domain.audience import Audience
 from rag_health.ingestion.chunker import Chapter
 
 GUIDE_DOCUMENT = "Guia de Atividade Física para a População Brasileira"
+# Full reference used in the "Fonte:" line of every answer
+GUIDE_REFERENCE = f"{GUIDE_DOCUMENT} (Ministério da Saúde, 2021)"
+# Reference by document name (citations carry the name; a second document would add a line)
+GUIDE_REFERENCES = {GUIDE_DOCUMENT: GUIDE_REFERENCE}
 
 # Pages 1-5 are covers, credits and table of contents; page 52 is blank
 GUIDE_FIRST_PAGE = 6
@@ -61,7 +65,8 @@ GUIDE_AUDIENCES = (
     Audience("Capítulo 3", re.compile(r"\badolescen|\bjove(m|ns)\b"), min_age=6, max_age=17),
     Audience("Capítulo 4", re.compile(r"\badultos?\b"), min_age=18, max_age=59),
     Audience("Capítulo 5", re.compile(r"\bidos[oa]s?\b|terceira idade"), min_age=60),
-    Audience("Capítulo 6", re.compile(r"educacao fisica escolar|aulas? de educacao fisica|\bescola")),
+    Audience("Capítulo 6",
+             re.compile(r"educacao fisica escolar|aulas? de educacao fisica|\bescola")),
     Audience("Capítulo 7", re.compile(r"gestan|gravid|gestacao|pos-?parto|amament"),
              overrides_age=True),
     Audience("Capítulo 8", re.compile(

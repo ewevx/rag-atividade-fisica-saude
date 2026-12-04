@@ -13,9 +13,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo  # ZoneInfo: time zones by name
 
 # --- Project code ---
+from rag_health.composition import new_groq_client
 from rag_health.config import Settings
 from rag_health.evaluation.judge import FaithfulnessJudge
-from rag_health.generation.groq_client import GroqChatClient
 
 ROOT = Path(__file__).parents[1]
 CASES = ROOT / "eval" / "judge_calibration.json"
@@ -29,10 +29,10 @@ CANDIDATES = {
 }
 
 
-def calibrate(model: str, api_key: str, cases: list[dict]) -> dict:
+def calibrate(model: str, settings: Settings, cases: list[dict]) -> dict:
     """Judge every case with one model and count agreements with the hand labels."""
-    client = GroqChatClient(api_key, model=model, max_tokens=2000,
-                            reasoning=CANDIDATES[model], json_mode=True)
+    client = new_groq_client(settings, model=model, max_tokens=2000,
+                             reasoning=CANDIDATES[model], json_mode=True)
     judge = FaithfulnessJudge(client)
     rows = []
     for case in cases:
@@ -40,14 +40,15 @@ def calibrate(model: str, api_key: str, cases: list[dict]) -> dict:
         rows.append({"id": case["id"], "expected": case["faithful"], "got": verdict.faithful,
                      "agree": verdict.faithful == case["faithful"], "verdict": verdict.to_dict()})
         print(f"{model} {case['id']}: expected={case['faithful']} got={verdict.faithful}")
-    return {"model": model, "agree": sum(r["agree"] for r in rows), "total": len(rows), "rows": rows}
+    agree = sum(r["agree"] for r in rows)
+    return {"model": model, "agree": agree, "total": len(rows), "rows": rows}
 
 
 def main(models: list[str]) -> None:
     """Calibrate the chosen models and save the result with today's date."""
     settings = Settings.from_env()
     cases = json.loads(CASES.read_text(encoding="utf-8"))["cases"]
-    report = [calibrate(m, settings.groq_api_key, cases) for m in models]
+    report = [calibrate(m, settings, cases) for m in models]
     out = RESULTS / f"judge_calibration_{datetime.now(RUN_TIMEZONE):%Y-%m-%d}.json"
     previous = json.loads(out.read_text(encoding="utf-8")) if out.exists() else []
     merged = [r for r in previous if r["model"] not in models] + report

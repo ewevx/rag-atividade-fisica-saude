@@ -4,18 +4,18 @@
 from rag_health.domain.models import RetrievedChunk
 from rag_health.domain.protocols import VectorStore
 
-DEFAULT_TOP_K = 4  # passages handed to the generator (small corpus: 132 chunks)
-
 
 class VectorRetriever:
     """Returns the top_k passages for a question, optionally dropping those below min_score.
 
-    min_score=None keeps every passage; whether a score cut-off is useful is measured in
-    eval/score_separation.py before it is switched on.
+    top_k comes from Settings.retrieve_k (8 passages searched; the RagService then keeps
+    Settings.context_k of them for the generator). The relevance cut-off of the application
+    lives in the RagService (decision 10); min_score is only for experiments and stays None
+    in production.
     """
 
     def __init__(
-        self, store: VectorStore, top_k: int = DEFAULT_TOP_K, min_score: float | None = None
+        self, store: VectorStore, top_k: int, min_score: float | None = None
     ) -> None:
         """Configure how many passages to return and the optional minimum score."""
         if top_k < 1:

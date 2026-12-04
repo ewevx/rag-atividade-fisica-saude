@@ -46,7 +46,9 @@ def guardrail_refusal(decision: GuardrailDecision) -> RagResult | None:
     return None
 
 
-def with_notices(answer: Answer, decision: GuardrailDecision, extra: list[str] | None = None) -> Answer:
+def with_notices(
+    answer: Answer, decision: GuardrailDecision, extra: list[str] | None = None,
+) -> Answer:
     """Append tool notices, the source line, the health notice and the disclaimer."""
     blocks = [answer.text]
     if not answer.refused:

@@ -3,8 +3,6 @@
 # --- Libraries ---
 from sentence_transformers import SentenceTransformer  # loads and runs embedding models
 
-DEFAULT_MODEL = "intfloat/multilingual-e5-small"  # chosen in step 2.3 (see CLAUDE.md)
-
 
 class E5Embedder:
     """Embeds texts with an E5 model.
@@ -13,8 +11,11 @@ class E5Embedder:
     texts; leaving the prefixes out lowers the quality of the search.
     """
 
-    def __init__(self, model_name: str = DEFAULT_MODEL, device: str = "cpu") -> None:
-        """Load the model (downloaded from Hugging Face on first use and cached afterwards)."""
+    def __init__(self, model_name: str, device: str = "cpu") -> None:
+        """Load the model (downloaded from Hugging Face on first use and cached afterwards).
+
+        model_name comes from Settings.embedding_model (decision 3 in CLAUDE.md).
+        """
         self._model = SentenceTransformer(model_name, device=device)
 
     @property

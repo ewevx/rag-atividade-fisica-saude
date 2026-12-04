@@ -37,7 +37,7 @@ jobs:
           pip install -e ".[dev]"
 
       - name: Ruff (estilo e erros)
-        run: ruff check src scripts tests eval
+        run: ruff check src scripts tests eval streamlit_app.py
 
       # The guide is not in git (license: links only). The official site may be slow or block
       # the runner; if the download fails, the 6 integration tests are skipped, not failed.

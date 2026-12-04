@@ -14,9 +14,9 @@ import sys
 from pathlib import Path
 
 # --- Project code ---
+from rag_health.composition import new_groq_client
 from rag_health.config import Settings
 from rag_health.evaluation.judge import FaithfulnessJudge
-from rag_health.generation.groq_client import GroqChatClient
 
 ROOT = Path(__file__).parents[1]
 RESULTS = ROOT / "eval" / "results"
@@ -33,16 +33,16 @@ def main(run_id: str) -> None:
     done = ({json.loads(line)["id"] for line in out.read_text(encoding="utf-8").splitlines()}
             if out.exists() else set())
     settings = Settings.from_env()
-    judge = FaithfulnessJudge(GroqChatClient(settings.groq_api_key, model=JUDGE_MODEL,
-                                             max_tokens=2000, reasoning=JUDGE_REASONING,
-                                             json_mode=True))
+    judge = FaithfulnessJudge(new_groq_client(settings, model=JUDGE_MODEL, max_tokens=2000,
+                                              reasoning=JUDGE_REASONING, json_mode=True))
     for row in rows:
         score = row["score"]
         if score["id"] in done or score["got_kind"] not in JUDGED_KINDS:
             continue
         verdict = judge.judge(row["question"], row["answer"], row.get("evidence", []))
         with out.open("a", encoding="utf-8") as handle:  # saved at once (resumable)
-            handle.write(json.dumps({"id": score["id"], **verdict.to_dict()}, ensure_ascii=False) + "\n")
+            line = json.dumps({"id": score["id"], **verdict.to_dict()}, ensure_ascii=False)
+            handle.write(line + "\n")
         print(f"{score['id']}: faithful={verdict.faithful} "
               f"({verdict.supported}/{len(verdict.claims)} claims)")
 

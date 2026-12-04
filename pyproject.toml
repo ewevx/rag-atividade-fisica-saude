@@ -43,6 +43,3 @@ src = ["src"]
 # import order (I). Fixed explicitly so a newer ruff version does not change what CI checks.
 [tool.ruff.lint]
 select = ["E", "F", "I"]
-# Long lines (E501) are not checked yet: 56 lines over 100 characters, mostly prompt texts,
-# regular expressions and test strings, where rewrapping risks changing behaviour (step 6.9).
-ignore = ["E501"]

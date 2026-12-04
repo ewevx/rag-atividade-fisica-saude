@@ -3,8 +3,8 @@
 The PDFs are not stored in git (see data/README.md), so anyone who clones the project runs
 this script first. If the official site cannot be reached (it blocks some cloud servers, such as
 GitHub's), the guide is taken from a copy attached to a release of this repository; the license
-(CC BY-NC-SA 4.0) allows that copy. Each file is checked against the SHA-256 hash of the version the project was
-built on: cited pages and the evaluation questions depend on that exact version.
+(CC BY-NC-SA 4.0) allows that copy. Each file is checked against the SHA-256 hash of the version
+the project was built on: cited pages and the evaluation questions depend on that exact version.
 
 Run from the project root:
     python scripts/download_data.py            # download what is missing into data/

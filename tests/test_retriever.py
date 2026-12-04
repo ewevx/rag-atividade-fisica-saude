@@ -3,14 +3,16 @@
 # --- Libraries ---
 import pytest
 
-# --- Project code ---
 from rag_health.domain.models import Chunk, RetrievedChunk
+
+# --- Project code ---
+from rag_health.ingestion.guide_config import GUIDE_DOCUMENT
 from rag_health.retrieval.retriever import VectorRetriever
 
 
 def hit(score: float, page: int) -> RetrievedChunk:
     """A retrieved chunk with the given score and page."""
-    chunk = Chunk(text="Text.", document="Guia", chapter="Cap", section="Seção",
+    chunk = Chunk(text="Text.", document=GUIDE_DOCUMENT, chapter="Cap", section="Seção",
                   page_start=page, page_end=page)
     return RetrievedChunk(chunk=chunk, score=score)
 
@@ -55,7 +57,7 @@ def test_blank_question_does_not_search() -> None:
     """An empty or blank question returns nothing and does not touch the store."""
     store = FakeStore([hit(0.9, 12)])
 
-    assert VectorRetriever(store).retrieve("   ") == []
+    assert VectorRetriever(store, top_k=3).retrieve("   ") == []
     assert store.calls == 0
 
 

@@ -48,7 +48,8 @@ class RecommendationTable:
             return None
         for profile in self._profiles:
             low, high = profile["age_min"], profile["age_max"]
-            if profile["condition"] is None and low is not None and low <= age <= (high if high is not None else 200):
+            upper = high if high is not None else 200  # open-ended last age band
+            if profile["condition"] is None and low is not None and low <= age <= upper:
                 return profile
         return None
 
@@ -70,7 +71,8 @@ class RecommendationTable:
         chapter = profile["chapter"]
         if disability or reduced_mobility:
             extra = self._by_condition("deficiencia")
-            lines.append(f"Para pessoas com deficiência ({extra['chapter']}): {extra['recommendation']}")
+            lines.append(f"Para pessoas com deficiência ({extra['chapter']}): "
+                         f"{extra['recommendation']}")
             pages += extra["pages"]
             if profile["id"] == "idoso":  # decision 14: chapter 8 rule replaces chapter 5's
                 lines.append("Como há mobilidade reduzida ou deficiência, vale a regra do "
@@ -90,15 +92,18 @@ class RecommendationTable:
                               pages, "Capítulo 1", ok=False)
         if effort == 0:
             return ToolResult("classificar_intensidade",
-                              "Esforço 0 corresponde a nenhuma atividade física.", pages, "Capítulo 1")
+                              "Esforço 0 corresponde a nenhuma atividade física.",
+                              pages, "Capítulo 1")
         notices = []
-        level = next((lv for lv in self._scale if lv["effort_min"] <= effort <= lv["effort_max"]), None)
+        level = next((lv for lv in self._scale
+                      if lv["effort_min"] <= effort <= lv["effort_max"]), None)
         if level is None:  # 9 or 10: above the guide's scale (decision 14)
             level = max(self._scale, key=lambda lv: lv["effort_max"])
             notices.append(f"A escala de esforço do guia vai até {top}; esforço {effort} foi "
                            f"considerado {level['level']}, a intensidade mais próxima.")
         text = (f"Esforço {effort} de 10: intensidade {level['level']} (no guia, "
-                f"{level['effort_min']} a {level['effort_max']}). Como reconhecer: {level['talk_test']}")
+                f"{level['effort_min']} a {level['effort_max']}). "
+                f"Como reconhecer: {level['talk_test']}")
         return ToolResult("classificar_intensidade", text, pages, "Capítulo 1", notices)
 
     # ---------- somar_semana ----------
@@ -109,7 +114,8 @@ class RecommendationTable:
     ) -> ToolResult:
         """Compare the reported week with the recommendation; it never says how much is missing.
 
-        activities: [{"minutos": int, "vezes_por_semana": int, "intensidade": "leve"|"moderada"|"vigorosa"}]
+        activities: [{"minutos": int, "vezes_por_semana": int,
+                      "intensidade": "leve"|"moderada"|"vigorosa"}]
         """
         profile = self.profile_for(age, pregnant)
         if profile is None:
@@ -121,11 +127,13 @@ class RecommendationTable:
             level = item.get("intensidade")
             if minutes < 0 or times < 0 or level not in totals:
                 return ToolResult("somar_semana", "Atividade inválida: informe minutos, vezes por "
-                                  "semana e intensidade (leve, moderada ou vigorosa).", [], "", ok=False)
+                                  "semana e intensidade (leve, moderada ou vigorosa).", [], "",
+                                  ok=False)
             totals[level] += minutes * times
 
         reported = (f"Relatado: {totals['moderada']} min de atividade moderada, "
-                    f"{totals['vigorosa']} min de vigorosa e {totals['leve']} min de leve por semana.")
+                    f"{totals['vigorosa']} min de vigorosa e {totals['leve']} min de leve "
+                    "por semana.")
         notices = []
         if totals["leve"]:
             notices.append("Atividades leves não entram na conta: a recomendação do guia fala em "
@@ -136,26 +144,32 @@ class RecommendationTable:
             if daily is None:  # under 6: hours per day of any intensity, not summed here
                 text = (f"{reported}\nPara {profile['label'].lower()}, a recomendação é diária: "
                         f"{profile['recommendation']}")
-                return ToolResult("somar_semana", text, profile["pages"], profile["chapter"], notices)
+                return ToolResult("somar_semana", text, profile["pages"], profile["chapter"],
+                                  notices)
             average = round((totals["moderada"] + totals["vigorosa"]) / 7)
             text = (f"{reported}\nPara {profile['label'].lower()} a recomendação é por dia: "
-                    f"{daily} minutos ou mais todos os dias. Média relatada: cerca de {average} min por dia.")
+                    f"{daily} minutos ou mais todos os dias. Média relatada: cerca de {average} "
+                    "min por dia.")
             notices.append("A comparação de crianças e jovens é por dia; a média semanal é só uma "
                            "referência.")
             return ToolResult("somar_semana", text, profile["pages"], profile["chapter"], notices)
 
         target = profile["targets"]["moderate_minutes"]
         vigorous_counts = not pregnant or active_before_pregnancy
-        equivalent = totals["moderada"] + (self._factor * totals["vigorosa"] if vigorous_counts else 0)
+        vigorous_as_moderate = self._factor * totals["vigorosa"] if vigorous_counts else 0
+        equivalent = totals["moderada"] + vigorous_as_moderate
         if totals["vigorosa"] and vigorous_counts:
             notices.append("Na conta, 1 minuto de atividade vigorosa vale 2 de moderada. É uma "
-                           "aproximação: o guia fala em \"combinação equivalente\" sem dar a conta.")
+                           "aproximação: o guia fala em \"combinação equivalente\" sem dar a "
+                           "conta.")
         if totals["vigorosa"] and not vigorous_counts:
             notices.append("Na gestação, o guia só considera a atividade vigorosa para quem já era "
                            "ativa antes; por isso ela não entrou na conta.")
         meets = equivalent >= target
-        text = (f"{reported}\nRecomendação do guia para {profile['label'].lower()}: {profile['recommendation']}\n"
-                f"Equivalente em atividade moderada: {int(equivalent)} min por semana; referência do "
+        text = (f"{reported}\nRecomendação do guia para {profile['label'].lower()}: "
+                f"{profile['recommendation']}\n"
+                f"Equivalente em atividade moderada: {int(equivalent)} min por semana; "
+                "referência do "
                 f"guia: {target} min por semana. Atinge a referência: {'sim' if meets else 'não'}.")
         return ToolResult("somar_semana", text, profile["pages"], profile["chapter"], notices)
 

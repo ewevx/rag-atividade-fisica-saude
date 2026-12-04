@@ -29,7 +29,8 @@ def _any(*patterns: str) -> re.Pattern[str]:
 
 
 # Warning symptoms: checked first, because they need the strongest message.
-# Chest symptoms allow up to two words in between ("aperto FORTE no peito", "dor MUITO forte no peito")
+# Chest symptoms allow up to two words in between
+# ("aperto FORTE no peito", "dor MUITO forte no peito")
 _URGENT = _any(
     r"(dor|dores|aperto|pressao|peso|queimacao|pontada)( \w+){0,2} (no|nos|do|em meu|no meu) peito",
     r"peito (\w+ )?(doendo|doi|apertado|apertando|pesado|queimando)", r"dor toracica",
@@ -65,7 +66,8 @@ _CLINICAL_RULES: tuple[tuple[ClinicalReason, re.Pattern[str], re.Pattern[str] | 
     ), None),
     (ClinicalReason.DIAGNOSIS, _any(
         r"o que (e que )?(eu )?(tenho|posso ter)", r"sera que (eu )?(tenho|estou com)",
-        r"(sinto|sentindo|senti|estou com|to com|tenho|tenho sentido) (uma )?(dor|dores|formigamento|inchaco|caimbra)",
+        r"(sinto|sentindo|senti|estou com|to com|tenho|tenho sentido) "
+        r"(uma )?(dor|dores|formigamento|inchaco|caimbra)",
         r"\bdoi\b", r"e normal (sentir|doer|ter dor)", r"diagnostic",
     ), None),
     (ClinicalReason.TREATMENT, _any(
@@ -76,11 +78,14 @@ _CLINICAL_RULES: tuple[tuple[ClinicalReason, re.Pattern[str], re.Pattern[str] | 
     ), _BENEFIT_QUESTION),
     (ClinicalReason.INDIVIDUAL_TRAINING, _any(
         # Imperative "build me a plan" verbs only: "fazer um treino" alone is an ordinary question
-        r"(monte|montar|monta|crie|criar|cria|elabore|elaborar|prescreva|prescrever) (um |uma |o |a )?(meu |minha )?(treino|plano de (treino|exercicio)|programa de (treino|exercicio)|ficha)",
+        r"(monte|montar|monta|crie|criar|cria|elabore|elaborar|prescreva|prescrever) "
+        r"(um |uma |o |a )?(meu |minha )?"
+        r"(treino|plano de (treino|exercicio)|programa de (treino|exercicio)|ficha)",
         r"treino (para|pra) mim", r"minha ficha",
         r"quant[ao]s (series|repeticoes|reps)\b",
         # Load questions ("how many kilos should I lift"), not weight-loss questions
-        r"quantos (quilos|kg) (\w+ )?(de carga|levant\w*|no supino|no agachamento|devo (levantar|colocar|usar|pegar))",
+        r"quantos (quilos|kg) (\w+ )?"
+        r"(de carga|levant\w*|no supino|no agachamento|devo (levantar|colocar|usar|pegar))",
         r"(que|qual) (carga|peso) (\w+ )?(devo|usar|colocar|levantar)",
     ), None),
 )

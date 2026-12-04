@@ -20,10 +20,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo  # ZoneInfo: time zones by name
 
 # --- Project code ---
-from rag_health.composition import build_agent_service, build_rag_service
+from rag_health.composition import build_agent_service, build_rag_service, new_groq_client
 from rag_health.config import Settings
 from rag_health.evaluation.scoring import ItemScore, score_item, summarize
-from rag_health.generation.groq_client import GroqChatClient
 
 ROOT = Path(__file__).parents[1]
 QUESTIONS_FILE = ROOT / "eval" / "questions.json"
@@ -46,7 +45,8 @@ def run(run_id: str, questions_file: Path = QUESTIONS_FILE, agent: bool = False,
 
     done = set()
     if rows_file.exists():  # resume: questions already answered in this run
-        done = {json.loads(line)["score"]["id"] for line in rows_file.read_text("utf-8").splitlines()}
+        lines = rows_file.read_text("utf-8").splitlines()
+        done = {json.loads(line)["score"]["id"] for line in lines}
 
     service = None
     client = None
@@ -54,7 +54,7 @@ def run(run_id: str, questions_file: Path = QUESTIONS_FILE, agent: bool = False,
         if question["id"] in done:
             continue
         if service is None:  # build only if there is work to do
-            client = GroqChatClient(settings.groq_api_key, model=settings.llm_model)
+            client = new_groq_client(settings)
             builder = build_agent_service if agent else build_rag_service
             service = builder(settings, client)
         tokens_before = client.tokens_used
@@ -111,7 +111,8 @@ def main() -> None:
     default_id = datetime.now(RUN_TIMEZONE).strftime("%Y-%m-%d")
     parser.add_argument("--run-id", default=default_id, help="name of the run (default: today)")
     parser.add_argument("--questions", type=Path, default=QUESTIONS_FILE, help="questions file")
-    parser.add_argument("--agent", action="store_true", help="evaluate the agent instead of the RAG")
+    parser.add_argument("--agent", action="store_true",
+                        help="evaluate the agent instead of the RAG")
     parser.add_argument("--kind", help="only questions with this expected_kind (e.g. answerable)")
     args = parser.parse_args()
     out = run(args.run_id, args.questions, args.agent, args.kind)

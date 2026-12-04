@@ -1,7 +1,7 @@
 """Contracts (Protocols) between layers.
 
 A Protocol describes WHAT a component must be able to do, not HOW it does it.
-Services depend on these contracts instead of concrete classes (Chroma, Groq, pypdf),
+Services depend on these contracts instead of concrete classes (Chroma, Groq, pdfplumber),
 so an implementation can be swapped and tests can use fakes.
 """
 
@@ -39,7 +39,7 @@ class VectorStore(Protocol):
 
     def add(self, chunks: list[Chunk]) -> None: ...  # writes the chunks into the index
 
-    def search(self, query: str, top_k: int) -> list[RetrievedChunk]: ...  # top_k = how many to return
+    def search(self, query: str, top_k: int) -> list[RetrievedChunk]: ...  # top_k: how many
 
 
 class Retriever(Protocol):

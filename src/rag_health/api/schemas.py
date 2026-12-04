@@ -30,7 +30,7 @@ class AskResponse(BaseModel):
 
     answer: str  # final text, including notices and the disclaimer
     refused: bool  # True when the system did not answer from the guide
-    kind: QuestionKind  # answerable, out_of_scope, clinical_advice or urgent
+    kind: QuestionKind  # answerable, partial, out_of_scope, clinical_advice or urgent
     sources: list[Source]  # empty when refused
 
     @classmethod

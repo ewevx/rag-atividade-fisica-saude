@@ -54,4 +54,5 @@ def test_no_evidence_is_not_judged() -> None:
 
 def test_main_text_drops_code_made_blocks() -> None:
     """Only the first block (the model's text) is judged."""
-    assert main_text("Resposta (p. 9).\n\nFonte: Guia.\n\nApoio à informação.") == "Resposta (p. 9)."
+    full = "Resposta (p. 9).\n\nFonte: Guia.\n\nApoio à informação."
+    assert main_text(full) == "Resposta (p. 9)."

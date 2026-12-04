@@ -4,7 +4,11 @@
 from rag_health.domain.models import Answer, Chunk, Citation, QuestionKind, RetrievedChunk
 from rag_health.guardrails import messages
 from rag_health.guardrails.rules import RuleBasedGuardrail
-from rag_health.ingestion.guide_config import GUIDE_AUDIENCES, GUIDE_GENERAL_CHAPTERS
+from rag_health.ingestion.guide_config import (
+    GUIDE_AUDIENCES,
+    GUIDE_DOCUMENT,
+    GUIDE_GENERAL_CHAPTERS,
+)
 from rag_health.retrieval.audience import AudienceFilter
 from rag_health.services.rag_service import RagService
 
@@ -14,7 +18,7 @@ FLOOR = 0.80
 
 def hit(chapter: str, page: int, score: float) -> RetrievedChunk:
     """A retrieved passage with chapter, page and score."""
-    chunk = Chunk(text="Texto.", document="Guia", chapter=chapter, section="Seção",
+    chunk = Chunk(text="Texto.", document=GUIDE_DOCUMENT, chapter=chapter, section="Seção",
                   page_start=page, page_end=page)
     return RetrievedChunk(chunk=chunk, score=score)
 

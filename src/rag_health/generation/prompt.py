@@ -2,6 +2,7 @@
 
 # --- Project models ---
 from rag_health.domain.models import RetrievedChunk
+from rag_health.ingestion.guide_config import GUIDE_DOCUMENT
 
 # Exact text the model must return when the passages do not answer the question
 NO_ANSWER_TOKEN = "SEM_RESPOSTA"
@@ -9,7 +10,7 @@ NO_ANSWER_TOKEN = "SEM_RESPOSTA"
 PARTIAL_TOKEN = "PARCIAL:"
 
 SYSTEM_PROMPT = f"""Você responde perguntas sobre atividade física para o público geral, usando \
-SOMENTE os trechos do Guia de Atividade Física para a População Brasileira que vêm na mensagem.
+SOMENTE os trechos do {GUIDE_DOCUMENT} que vêm na mensagem.
 
 Regras:
 1. Use apenas o que está nos trechos. Não use conhecimento próprio, nem para completar.
@@ -23,7 +24,7 @@ para adultos e diga isso.
 pergunta e sem a frase de abertura do item 5);
    b) se não, responda exatamente: {NO_ANSWER_TOKEN}
 5. Escreva em português simples, com frases curtas e sem termos técnicos. No máximo 5 frases.
-Comece a resposta com "Segundo o Guia de Atividade Física para a População Brasileira," e \
+Comece a resposta com "Segundo o {GUIDE_DOCUMENT}," e \
 apresente tudo como recomendação do guia, nunca como opinião sua.
 6. Não dê diagnóstico, remédio, dose, tratamento nem treino individual.
 7. Não afirme mais do que os trechos dizem. Não diga que a pessoa "pode" ou "deve" fazer algo se \
@@ -42,15 +43,15 @@ def format_context(context: list[RetrievedChunk]) -> str:
 
 
 # Added when the question mentions a personal health condition (e.g. asthma, pregnancy)
-HEALTH_CONDITION_RULE = """8. A pessoa mencionou uma condição de saúde. Relate o que os trechos dizem \
-sobre pessoas com essa condição, inclusive quando o trecho diz que elas podem participar de \
+HEALTH_CONDITION_RULE = """8. A pessoa mencionou uma condição de saúde. Relate o que os trechos \
+dizem sobre pessoas com essa condição, inclusive quando o trecho diz que elas podem participar de \
 alguma atividade. Não dê liberação individual além do que o trecho diz e não diga que ela não \
 pode se o trecho não disser isso."""
 
 
 # Added when the best passage scored below the relevance threshold (weak match)
-WEAK_MATCH_RULE = f"""9. ATENÇÃO: a busca encontrou trechos pouco parecidos com a pergunta; eles podem \
-não responder a ela.
+WEAK_MATCH_RULE = f"""9. ATENÇÃO: a busca encontrou trechos pouco parecidos com a pergunta; \
+eles podem não responder a ela.
 - Se algum trecho responde diretamente à pergunta, responda normalmente (itens 1 a 7).
 - Se nenhum responde, mas algum fala do mesmo assunto, escreva {PARTIAL_TOKEN} e só o que o \
 trecho diz sobre esse assunto, com a citação, sem a frase de abertura do item 5. Exemplo: \

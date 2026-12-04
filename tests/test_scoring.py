@@ -13,6 +13,7 @@ from rag_health.domain.models import (
 )
 from rag_health.evaluation.scoring import score_item, summarize
 from rag_health.guardrails import messages
+from rag_health.ingestion.guide_config import GUIDE_DOCUMENT
 
 ANSWERABLE_SPEC = {"id": "q01", "expected_kind": "answerable", "expected_reason": None,
                    "expected_chapter": "Capítulo 2", "expected_pages": [12, 13], "tags": []}
@@ -20,8 +21,9 @@ ANSWERABLE_SPEC = {"id": "q01", "expected_kind": "answerable", "expected_reason"
 
 def hit(chapter: str, start: int, end: int) -> RetrievedChunk:
     """A retrieved passage."""
-    return RetrievedChunk(chunk=Chunk(text="T.", document="Guia", chapter=chapter, section="S",
-                                      page_start=start, page_end=end), score=0.9)
+    passage = Chunk(text="T.", document=GUIDE_DOCUMENT, chapter=chapter, section="S",
+                    page_start=start, page_end=end)
+    return RetrievedChunk(chunk=passage, score=0.9)
 
 
 def good_text() -> str:
@@ -33,7 +35,8 @@ def good_text() -> str:
 def answered(retrieved: list[RetrievedChunk], cited: tuple[int, int] | None, text: str,
              kind: QuestionKind = QuestionKind.ANSWERABLE) -> RagResult:
     """A RagResult for an answered question."""
-    citations = [Citation(document="Guia", page_start=cited[0], page_end=cited[1])] if cited else []
+    citations = ([Citation(document=GUIDE_DOCUMENT, page_start=cited[0], page_end=cited[1])]
+                 if cited else [])
     return RagResult(answer=Answer(text=text, citations=citations, kind=kind,
                                    refused=kind != QuestionKind.ANSWERABLE),
                      decision=GuardrailDecision(kind=QuestionKind.ANSWERABLE),

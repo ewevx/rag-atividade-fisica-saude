@@ -3,8 +3,8 @@
 Responda sempre em português. Seja direto e honesto. Nunca invente número, resultado ou fonte. Este arquivo vale só para este projeto; o contexto de carreira fica em outro CLAUDE.md.
 
 ## Estado atual (atualizado em 04/12/2026)
-- **Semana 1 fechada** (01/12) e **semana 2 quase toda feita**: agente (6.2), juiz de fidelidade (6.3), 3 execuções RAG x agente (6.3c, `eval/results/avaliacao_3_runs_2026-12-03.md`: RAG 16/18 fiéis nas 3, agente 17 a 18/19; demo fica com o RAG, decisão 16), 218 testes e 97% de cobertura (6.4), Docker (6.5), CI verde com lint, testes, gitleaks e build (6.6), demo no Streamlit Community Cloud (6.7, decisão 18; link no README).
-- **Post da semana 2 publicado** (04/12, link no README). 6.3b descartada sem execução (ver ROTEIRO). **Falta:** 6.9 (achados baixos da revisão e linhas longas) e a revisão humana dos rótulos de calibração do juiz.
+- **Semana 1 fechada** (01/12) e **semana 2 quase toda feita**: agente (6.2), juiz de fidelidade (6.3), 3 execuções RAG x agente (6.3c, `eval/results/avaliacao_3_runs_2026-12-03.md`: RAG 16/18 fiéis nas 3, agente 17 a 18/19; demo fica com o RAG, decisão 16), 219 testes e 97% de cobertura (6.4, 6.9), Docker (6.5), CI verde com lint, testes, gitleaks e build (6.6), demo no Streamlit Community Cloud (6.7, decisão 18; link no README).
+- **Post da semana 2 publicado** (04/12, link no README). 6.3b descartada sem execução (ver ROTEIRO). **6.9 feita** (04/12: textos desatualizados, padrões levados para `config.py`, nome do guia centralizado em `guide_config.py`, ruff com E501 ativo). **Falta:** a revisão humana dos rótulos de calibração do juiz.
 - **Falhas conhecidas:** RAG recusa q09 (asma, 14 anos) e q14; agente recusa q12 (dias de força). O gpt-oss-20b varia entre execuções mesmo com temperatura 0. Cota grátis da Groq: 200 mil tokens/dia por modelo, compartilhada entre demo e avaliação.
 - **Fluxo pronto de ponta a ponta** (`services/rag_service.py`): guardrail → busca (8 trechos) → corte de 0,865 → filtro de público → gerador (4 trechos) → avisos.
 - **Resolvidos na 3.4:** citação do capítulo errado (filtro de público em `retrieval/audience.py`) e "você pode fazer natação" em pergunta com condição de saúde (regra extra no prompt quando o guardrail detecta condição).
@@ -18,7 +18,7 @@ python scripts/download_data.py      # baixa e confere os PDFs (SHA-256)
 python scripts/build_index.py        # recria chroma_db/ do zero (lê o .env, como a API)
 python scripts/ask.py "Quanto tempo de atividade física um idoso deve fazer?"
 uvicorn rag_health.api.app:app --reload   # API: POST /ask, GET /health, docs em /docs
-pytest                               # 214 testes (6 de integração pulam sem o PDF); cobertura 97% sem PDF
+pytest                               # 219 testes (6 de integração pulam sem o PDF); cobertura 97% sem PDF
 docker build -t rag-atividade-fisica . && docker run --rm -p 8000:8000 --env-file .env rag-atividade-fisica  # imagem com índice e modelo embutidos (6.5)
 pytest --cov=rag_health              # relatório de cobertura (eval/results/cobertura_testes_2026-12-02.txt)
 ```

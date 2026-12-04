@@ -3,9 +3,14 @@
 # --- Libraries ---
 import pytest
 
-# --- Project code ---
 from rag_health.domain.models import Chunk, RetrievedChunk
-from rag_health.ingestion.guide_config import GUIDE_AUDIENCES, GUIDE_GENERAL_CHAPTERS
+
+# --- Project code ---
+from rag_health.ingestion.guide_config import (
+    GUIDE_AUDIENCES,
+    GUIDE_DOCUMENT,
+    GUIDE_GENERAL_CHAPTERS,
+)
 from rag_health.retrieval.audience import AudienceFilter
 
 FILTER = AudienceFilter(GUIDE_AUDIENCES, GUIDE_GENERAL_CHAPTERS)
@@ -13,7 +18,7 @@ FILTER = AudienceFilter(GUIDE_AUDIENCES, GUIDE_GENERAL_CHAPTERS)
 
 def hit(chapter: str, page: int) -> RetrievedChunk:
     """A retrieved passage from the given chapter."""
-    chunk = Chunk(text="Texto.", document="Guia", chapter=chapter, section="Seção",
+    chunk = Chunk(text="Texto.", document=GUIDE_DOCUMENT, chapter=chapter, section="Seção",
                   page_start=page, page_end=page)
     return RetrievedChunk(chunk=chunk, score=0.9)
 
