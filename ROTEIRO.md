@@ -59,7 +59,7 @@ Quem faz: **C** = Claude, **E** = Ewerton, **S** = subagente (Claude coordena).
 Itens que o README lista como limitação ou próximo passo. Mesma regra: uma etapa por vez.
 - [x] 7.1 Conferir a demo depois da refatoração da 6.9 (C)
 - [x] 7.2 Revisar os 10 rótulos de calibração do juiz. Feito por C a pedido do E (04/12): conferidos contra o texto do guia, nenhum rótulo mudou; sem revisão humana caso a caso (registrado no README)
-- [ ] 7.3 Investigar e corrigir a recusa indevida da q09 no RAG ("asma, 14 anos"), validando em perguntas novas de desenvolvimento, nunca nas 30 (C)
+- [x] 7.3 Investigar e corrigir a recusa indevida da q09 no RAG ("asma, 14 anos"), validando em perguntas novas de desenvolvimento, nunca nas 30 (C)
 - [ ] 7.4 Investigar e corrigir a recusa indevida da q12 no agente ("dias de exercício de força"), mesma regra (C)
 - [ ] 7.5 Rodar de novo as 3 execuções (RAG e agente) e atualizar README e CLAUDE.md só com os números registrados (C)
 - [ ] 7.6 Limitações e próximos passos finais no README; o que ficar de fora é registrado como fora do escopo (C + E)

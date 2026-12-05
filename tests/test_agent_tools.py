@@ -117,3 +117,19 @@ def test_invalid_activity_is_rejected() -> None:
     negative = {"minutos": -5, "vezes_por_semana": 2, "intensidade": "leve"}
     assert TABLE.weekly_sum(40, [unknown_level]).ok is False
     assert TABLE.weekly_sum(40, [negative]).ok is False
+
+
+@pytest.mark.parametrize(("query", "expected"), [
+    ("musculação dias na semana Guia de Atividade Física para a População Brasileira",
+     "musculação dias na semana"),
+    ("recomendação de força segundo o guia", "recomendação de força"),
+    ("o que o guia diz sobre asma", "o que diz sobre asma"),
+    ("guiar crianças na escola", "guiar crianças na escola"),  # "guiar" is not "guia"
+    ("Guia de Atividade Física para a População Brasileira",
+     "Guia de Atividade Física para a População Brasileira"),  # nothing else left: keep it
+])
+def test_search_query_drops_the_guide_name(query: str, expected: str) -> None:
+    """The guide's name pulls the search towards the introduction, so it is removed (7.4)."""
+    from rag_health.agent.toolbox import clean_query
+
+    assert clean_query(query) == expected

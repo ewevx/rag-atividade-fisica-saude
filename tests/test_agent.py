@@ -37,12 +37,14 @@ class ScriptedClient:
 
 
 class FakeRetriever:
-    """Returns fixed passages."""
+    """Returns fixed passages and records the queries it received."""
 
     def __init__(self, hits: list[RetrievedChunk]) -> None:
         self.hits = hits
+        self.queries: list[str] = []
 
     def retrieve(self, question: str) -> list[RetrievedChunk]:
+        self.queries.append(question)
         return self.hits
 
 
@@ -167,3 +169,15 @@ def test_neighbouring_citations_are_merged() -> None:
                                  "Brasileira, 5 é moderado e 7 é vigoroso [1][2][2].")])
 
     assert "(p. 9)." in agent.ask("Esforço 5 e 7?").answer.text
+
+
+def test_search_tool_sends_the_query_without_the_guide_name() -> None:
+    """The model's query reaches the retriever without the guide's name (step 7.4)."""
+    retriever = FakeRetriever([])
+    box = Toolbox(TABLE, retriever, AudienceFilter(GUIDE_AUDIENCES, GUIDE_GENERAL_CHAPTERS),
+                  0.865, 0.80)
+
+    box.run("buscar_no_guia", {"consulta": "força dias na semana segundo o Guia de Atividade "
+                                           "Física para a População Brasileira"})
+
+    assert retriever.queries == ["força dias na semana"]

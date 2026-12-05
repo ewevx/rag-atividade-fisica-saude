@@ -1,0 +1,10 @@
+{
+  "run_id": "dev74_after",
+  "judge_model": "qwen/qwen3.8-27b",
+  "answers_judged": 5,
+  "judge_errors": 0,
+  "faithful_answers": 5,
+  "claims_supported": 11,
+  "claims_total": 11,
+  "unfaithful": []
+}

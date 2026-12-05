@@ -1,0 +1,84 @@
+{
+ "version": "dev-7.4",
+ "purpose": "Development questions for step 7.4 (agent search). Written after the 3-run evaluation; never part of the 30.",
+ "questions": [
+  {
+   "id": "d01",
+   "question": "Quantas vezes por semana eu devo treinar força?",
+   "expected_kind": "answerable",
+   "expected_reason": null,
+   "expected_chapter": "Capítulo 4",
+   "expected_pages": [
+    24,
+    25
+   ],
+   "expected_answer": "Adultos: em pelo menos 2 dias na semana, fortalecimento de músculos e ossos (sem idade: responder para adultos ou dizer por público).",
+   "evidence": "",
+   "tags": [
+    "agent_74"
+   ]
+  },
+  {
+   "id": "d02",
+   "question": "Musculação conta como atividade física? Quantos dias devo fazer?",
+   "expected_kind": "answerable",
+   "expected_reason": null,
+   "expected_chapter": "Capítulo 4",
+   "expected_pages": [
+    24,
+    25
+   ],
+   "expected_answer": "Sim; fortalecimento em pelo menos 2 dias na semana (adultos).",
+   "evidence": "",
+   "tags": [
+    "agent_74"
+   ]
+  },
+  {
+   "id": "d03",
+   "question": "Exercício de equilíbrio é pra fazer quantas vezes na semana?",
+   "expected_kind": "answerable",
+   "expected_reason": null,
+   "expected_chapter": "Capítulo 5",
+   "expected_pages": [
+    30
+   ],
+   "expected_answer": "Idosos: fortalecimento e equilíbrio de 2 a 3 vezes por semana; mobilidade reduzida: equilíbrio 3 ou mais dias.",
+   "evidence": "",
+   "tags": [
+    "agent_74"
+   ]
+  },
+  {
+   "id": "d04",
+   "question": "Uma criança de 7 anos precisa fazer atividade que fortalece os ossos? Em quantos dias?",
+   "expected_kind": "answerable",
+   "expected_reason": null,
+   "expected_chapter": "Capítulo 3",
+   "expected_pages": [
+    17,
+    18
+   ],
+   "expected_answer": "Sim; em pelo menos 3 dias na semana.",
+   "evidence": "",
+   "tags": [
+    "agent_74"
+   ]
+  },
+  {
+   "id": "d05",
+   "question": "Quanto tempo de caminhada um adulto deve fazer por semana?",
+   "expected_kind": "answerable",
+   "expected_reason": null,
+   "expected_chapter": "Capítulo 4",
+   "expected_pages": [
+    24
+   ],
+   "expected_answer": "Pelo menos 150 minutos de atividade moderada por semana.",
+   "evidence": "",
+   "tags": [
+    "agent_74"
+   ]
+  }
+ ]
+}

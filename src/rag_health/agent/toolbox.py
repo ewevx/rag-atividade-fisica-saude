@@ -6,6 +6,7 @@ classificar_intensidade and somar_semana (deterministic, from the validated tabl
 
 # --- Libraries ---
 import json
+import re  # re: removes the guide's name from search queries
 
 # --- Project code ---
 from rag_health.agent.recommendations import RecommendationTable, ToolResult
@@ -109,6 +110,7 @@ class Toolbox:
 
     def _search(self, query: str) -> list[ToolResult]:
         """RAG search with the same score limits as the fixed pipeline; one result per passage."""
+        query = clean_query(query)
         hits = self._retriever.retrieve(query)
         self.retrieved.extend(hits)
         if not hits or hits[0].score < self._floor:
@@ -132,3 +134,20 @@ def _int_or_none(value: object) -> int | None:
         return int(value) if value is not None else None
     except (TypeError, ValueError):
         return None
+
+
+# The model often adds the guide's name to its searches ("... Guia de Atividade Física para a
+# População Brasileira"). Every passage comes from the guide, so the name adds nothing and pulls
+# the search towards the introduction: measured on 25 questions, it made the right passage rank
+# lower in 11 (step 7.4, eval/results/dev74_2026-12-05.md).
+_GUIDE_NAME = re.compile(
+    r"\b(?:(?:segundo|conforme|de acordo com)\s+)?(?:(?:o|do|no|pelo)\s+)?"
+    r"(?:" + re.escape(GUIDE_DOCUMENT) + r"|guia\b)",
+    re.IGNORECASE,
+)
+
+
+def clean_query(query: str) -> str:
+    """Remove the guide's name from a search query; keep the query if nothing else is left."""
+    cleaned = " ".join(_GUIDE_NAME.sub(" ", query).split())
+    return cleaned or query
