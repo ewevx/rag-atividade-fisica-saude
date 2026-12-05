@@ -26,7 +26,7 @@ flowchart LR
     P[Pergunta] --> G{Guardrail}
     G -- sintoma de alerta --> U[Mensagem de urgência]
     G -- remédio, diagnóstico,<br/>tratamento, treino individual --> C[Recusa e orientação]
-    G -- pergunta comum --> B[Busca: 8 trechos]
+    G -- pergunta comum --> B[Busca: 8 trechos<br/>+ busca pela condição de saúde citada]
     B -- nota < 0,80 --> R[Recusa: fora do guia]
     B --> F[Filtro de público]
     F --> L[LLM com 4 trechos]
@@ -36,7 +36,7 @@ flowchart LR
 1. **Guardrail por regras**, antes de qualquer busca. Sintomas de alerta (dor no peito, desmaio, falta de ar intensa) recebem mensagem de urgência. Perguntas sobre remédio, diagnóstico, tratamento ou treino individual são recusadas com orientação para procurar um profissional. Nesses casos o LLM não é chamado.
 2. **Busca** com embeddings multilíngues (`intfloat/multilingual-e5-small`) no ChromaDB, sobre 132 trechos do guia divididos por seção, cada um com capítulo e páginas.
 3. **Corte por nota**: abaixo de 0,80 a pergunta é recusada sem LLM; entre 0,80 e 0,865 o modelo é avisado de que os trechos podem não responder.
-4. **Filtro de público**: se a pergunta é sobre um público (criança, idoso, gestante, pessoa com deficiência...), ficam só os trechos do capítulo desse público. O guia repete recomendações em capítulos diferentes.
+4. **Filtro de público**: se a pergunta é sobre um público (criança, idoso, gestante, pessoa com deficiência...), ficam só os trechos do capítulo desse público. O guia repete recomendações em capítulos diferentes. Se a pergunta cita uma condição de saúde (asma, diabetes, pressão alta...), os trechos desse público que falam dela entram primeiro, até 2.
 5. **Geração** com `openai/gpt-oss-20b` via Groq, temperatura 0. Resposta sem citação válida vira recusa (garantido no código). A abertura "Segundo o Guia...", a linha de fonte e o aviso médico também são garantidos no código.
 
 **Agente (opcional, `USE_AGENT=true`).** Uma segunda versão usa *tool calling* com 4 ferramentas determinísticas, todas com página citada: busca no guia, recomendação por perfil (tabela extraída do guia e validada por um profissional de Educação Física), classificação de intensidade e soma da semana (compara o que a pessoa relatou com a recomendação geral, sem prescrever). O mesmo guardrail roda antes. A demo usa o RAG fixo; o motivo está na avaliação abaixo.
@@ -180,9 +180,12 @@ O serviço depende só de contratos; as classes concretas (ChromaDB, e5, Groq) s
 - Semana 1, como medi a qualidade do RAG: [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7533603176810196992/)
 - Semana 2, resultado da avaliação e o erro que corrigi: [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7534732855424512000/)
 
-## Próximos passos
-- Revisão humana dos rótulos de calibração do juiz.
-- Ampliar o conjunto de avaliação para reduzir a margem de cada pergunta.
-- Resposta parcial ("o guia não responde a isso, mas fala sobre..."): testar um gerador que use esse modo, como o `qwen/qwen3.8-27b`, medindo respostas parciais indevidas.
+## Próximos passos (fora do escopo desta versão)
+O roteiro do projeto foi concluído em 05/12/2026 ([`ROTEIRO.md`](ROTEIRO.md)). Ficam registrados, sem prazo, os pontos que esta versão não resolve:
+- **Revisão humana** dos rótulos de calibração do juiz (hoje conferidos contra o texto do guia).
+- **Falhas conhecidas** listadas em Limitações (q16 e q07 no RAG; q04, q08 e q13 no agente; a pergunta sobre musculação com pressão alta aos 72 anos).
+- **Avaliação maior**, para reduzir o peso de cada pergunta (hoje 5 pontos nas 20 respondíveis) e medir sem o viés de corrigir nas mesmas perguntas.
+- **Resposta parcial** com outro gerador, como o `qwen/qwen3.8-27b`, medindo respostas parciais indevidas (etapa 6.3b, descartada nesta versão).
+- **Outras fontes**, como as diretrizes da OMS, o que exigiria a linha "Fonte:" por documento (já preparada no código) e um novo conjunto de perguntas.
 
 Autor: Ewerton Severino da Silva, profissional de Educação Física. GitHub: [ewevx](https://github.com/ewevx)

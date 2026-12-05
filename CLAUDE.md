@@ -3,7 +3,7 @@
 Responda sempre em português. Seja direto e honesto. Nunca invente número, resultado ou fonte. Este arquivo vale só para este projeto; o contexto de carreira fica em outro CLAUDE.md.
 
 ## Estado atual (atualizado em 04/12/2026)
-- **Roteiro concluído (todas as etapas marcadas; CI verde no commit 203f1d8).** Semana 1 fechada (01/12); semana 2: agente (6.2), juiz de fidelidade (6.3), 3 execuções RAG x agente (6.3c, `eval/results/avaliacao_3_runs_2026-12-03.md`: RAG 16/18 fiéis nas 3, agente 17 a 18/19; demo fica com o RAG, decisão 16), 219 testes e 97% de cobertura (6.4, 6.9), Docker (6.5), CI verde com lint, testes, gitleaks e build (6.6), demo no Streamlit Community Cloud (6.7, decisão 18; link no README).
+- **Roteiro concluído, incluindo a Fase 7 (05/12/2026).** Semana 1 fechada (01/12); semana 2: agente (6.2), juiz de fidelidade (6.3), 3 execuções RAG x agente (6.3c, `eval/results/avaliacao_3_runs_2026-12-03.md`: RAG 16/18 fiéis nas 3, agente 17 a 18/19; demo fica com o RAG, decisão 16), 219 testes e 97% de cobertura (6.4, 6.9), Docker (6.5), CI verde com lint, testes, gitleaks e build (6.6), demo no Streamlit Community Cloud (6.7, decisão 18; link no README).
 - **Post da semana 2 publicado** (04/12, link no README). 6.3b descartada sem execução (ver ROTEIRO). **6.9 feita** (04/12: textos desatualizados, padrões levados para `config.py`, nome do guia centralizado em `guide_config.py`, ruff com E501 ativo). **Falta:** a revisão humana dos rótulos de calibração do juiz.
 - **Fase 7 (04 e 05/12):** 7.1 a 7.4 feitas (demo conferida, rótulos do juiz conferidos contra o guia, busca extra por condição de saúde no RAG, nome do guia retirado das buscas do agente). 7.5: RAG 30/30 nas 3 execuções, 17 a 19 de 20 fiéis; agente 20/20, 18 a 19 de 20 fiéis (`eval/results/avaliacao_3_runs_2026-12-05.md`).
 - **Falhas conhecidas:** RAG q16 (e às vezes q07, q10) com afirmação fora do trecho; agente q04 infiel e página errada em q04, q08 e q13; pergunta nova c05 (72 anos, pressão alta, musculação) ainda recusada. O gpt-oss-20b varia entre execuções mesmo com temperatura 0. Cota grátis da Groq: 200 mil tokens/dia por modelo, compartilhada entre demo e avaliação.
@@ -23,7 +23,7 @@ pytest                               # 219 testes (6 de integração pulam sem o
 docker build -t rag-atividade-fisica . && docker run --rm -p 8000:8000 --env-file .env rag-atividade-fisica  # imagem com índice e modelo embutidos (6.5)
 pytest --cov=rag_health              # relatório de cobertura (eval/results/cobertura_testes_2026-12-02.txt)
 ```
-Variáveis opcionais no `.env`: `USE_AGENT` (true: a API usa o agente), `AGENT_MAX_STEPS`, `RAG_INDEX_DIR`, `LLM_MODEL`, `EMBEDDING_MODEL`, `RELEVANCE_THRESHOLD`, `RELATED_FLOOR`, `RATE_LIMIT_PER_MINUTE`, `RETRIEVE_K`, `CONTEXT_K` (padrões em `src/rag_health/config.py`).
+Variáveis opcionais no `.env`: `USE_AGENT` (true: a API usa o agente), `AGENT_MAX_STEPS`, `RAG_INDEX_DIR`, `LLM_MODEL`, `EMBEDDING_MODEL`, `RELEVANCE_THRESHOLD`, `RELATED_FLOOR`, `RATE_LIMIT_PER_MINUTE`, `RETRIEVE_K`, `CONTEXT_K`, `CONDITION_SLOTS` (padrões em `src/rag_health/config.py`).
 
 ## Objetivo
 Assistente que responde perguntas sobre atividade física **somente com base em diretrizes oficiais**, cita a fonte (documento e página), **recusa** o que não está nos textos e mede a própria qualidade com perguntas de teste. É apoio à informação, **não diagnóstico nem prescrição**.
