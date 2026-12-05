@@ -62,5 +62,5 @@ Itens que o README lista como limitação ou próximo passo. Mesma regra: uma et
 - [x] 7.3 Investigar e corrigir a recusa indevida da q09 no RAG ("asma, 14 anos"), validando em perguntas novas de desenvolvimento, nunca nas 30 (C)
 - [x] 7.4 Investigar e corrigir a recusa indevida da q12 no agente ("dias de exercício de força"), mesma regra (C)
 - [x] 7.5 Rodar de novo as 3 execuções (RAG e agente) e atualizar README e CLAUDE.md só com os números registrados (C)
-- [ ] 7.6 Limitações e próximos passos finais no README; o que ficar de fora é registrado como fora do escopo (C + E). Feito por C em 05/12: seção "Próximos passos (fora do escopo desta versão)"; aguarda o ok do E
+- [x] 7.6 Limitações e próximos passos finais no README; o que ficar de fora é registrado como fora do escopo (C + E). Feito em 05/12: seção "Próximos passos (fora do escopo desta versão)"
 
