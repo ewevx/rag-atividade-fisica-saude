@@ -1,0 +1,18 @@
+{
+  "run_id": "2026-12-05_rag_f3",
+  "judge_model": "qwen/qwen3.8-27b",
+  "answers_judged": 20,
+  "judge_errors": 0,
+  "faithful_answers": 19,
+  "claims_supported": 74,
+  "claims_total": 76,
+  "unfaithful": [
+    {
+      "id": "q16",
+      "unsupported": [
+        "Isso ajuda a prevenir complicações",
+        "Isso ajuda a garantir que a prática seja segura"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "run_id": "2026-12-05_agent_f1",
+  "judge_model": "qwen/qwen3.8-27b",
+  "answers_judged": 20,
+  "judge_errors": 0,
+  "faithful_answers": 18,
+  "claims_supported": 56,
+  "claims_total": 61,
+  "unfaithful": [
+    {
+      "id": "q04",
+      "unsupported": [
+        "O guia inclui adultos",
+        "O guia inclui idosos",
+        "O guia contempla gestantes",
+        "O guia contempla pessoas com mobilidade reduzida"
+      ]
+    },
+    {
+      "id": "q12",
+      "unsupported": [
+        "Para pessoas com deficiência, inclua em pelo menos 3 dias na semana"
+      ]
+    }
+  ]
+}

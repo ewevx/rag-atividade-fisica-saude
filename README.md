@@ -77,6 +77,22 @@ Um segundo modelo, de outra família (`qwen/qwen3.8-27b`), quebra cada resposta 
 
 Relatório: [`avaliacao_3_runs_2026-12-03.md`](eval/results/avaliacao_3_runs_2026-12-03.md). Antes e depois da correção do agente: [`judge_agentdev_before_summary.json`](eval/results/judge_agentdev_before_summary.json) e [`judge_agentdev_after_summary.json`](eval/results/judge_agentdev_after_summary.json).
 
+### Correções da Fase 7 e nova medição (05/12/2026)
+As duas recusas indevidas da tabela acima foram investigadas pela causa e corrigidas, com validação em perguntas novas antes de voltar às 30:
+- **RAG, q09 (asma, 14 anos):** as orientações sobre uma condição de saúde ficam no meio de seções longas, e a busca não as trazia. Quando a pergunta cita uma condição, o sistema faz uma busca extra por ela e põe até 2 desses trechos no contexto; o prompt passou a responder com as orientações gerais sem liberar nem proibir a atividade citada. Perguntas novas: 4 de 8 → 7 de 8, todas as respostas fiéis ([relatório](eval/results/dev73_2026-12-04.md)).
+- **Agente, q12 (dias de força):** o modelo punha o nome do guia nas próprias buscas, o que piorou a posição do trecho certo em 11 de 25 perguntas. O nome passou a ser retirado da consulta no código ([relatório](eval/results/dev74_2026-12-05.md)).
+
+Nova rodada, 3 execuções de cada:
+
+| Métrica | RAG (30 perguntas) | Agente (20 respondíveis) |
+|---|---|---|
+| Comportamento correto | 30 de 30 nas 3 | 20 de 20 nas 3 |
+| Página certa citada (20 respondíveis) | 20 nas 3 | 17 nas 3 |
+| Respostas fiéis ao trecho | 18, 17 e 19 de 20 (85% a 95%) | 18, 19 e 19 de 20 (90% a 95%) |
+| Tokens por pergunta | cerca de 1,1 mil | cerca de 2,7 mil |
+
+Como as correções vieram depois de ver as falhas nestas mesmas perguntas, esses números tendem a ser otimistas; a validação de cada correção foi feita antes em perguntas novas. A demo continua com o RAG. Relatório: [`avaliacao_3_runs_2026-12-05.md`](eval/results/avaliacao_3_runs_2026-12-05.md).
+
 Outras medições registradas: comparação de 4 modelos de embeddings ([`embeddings_comparison_2026-11-25.md`](eval/results/embeddings_comparison_2026-11-25.md)) e separação de notas entre perguntas respondíveis e fora do guia ([`score_separation_2026-11-30.md`](eval/results/score_separation_2026-11-30.md)).
 
 ## Como rodar
@@ -150,9 +166,9 @@ O serviço depende só de contratos; as classes concretas (ChromaDB, e5, Groq) s
 - **O modelo varia entre execuções**, mesmo com temperatura 0. A tabela RAG x agente tem 3 execuções; a tabela v1 a v3, uma execução cada.
 - **Juiz de fidelidade**: também é um LLM e pode errar. Os 10 casos de calibração foram rotulados com ajuda de IA e conferidos contra o texto do guia, com a página de cada um ([`judge_calibration.json`](eval/judge_calibration.json)); não houve revisão humana caso a caso. O juiz mede fidelidade ao trecho usado, não ao guia inteiro.
 - **Guardrail por regras**: transparente e testável, mas pode não reconhecer formas de perguntar muito diferentes das previstas.
-- **Falhas conhecidas**: o RAG recusa "Tenho 14 anos e tenho asma. Posso jogar bola?", embora o guia responda (p. 23); o agente recusa a pergunta sobre quantos dias fazer exercício de força.
+- **Falhas conhecidas** (05/12): no RAG, a resposta sobre cuidados com os pés de idosos (q16) e, às vezes, a sobre o bebê no carrinho (q07) trazem afirmações fora do trecho; no agente, a q04 traz afirmação fora do trecho e três perguntas citam a página errada (q04, q08, q13). Entre as perguntas novas, "Meu pai tem 72 anos e pressão alta. Ele pode fazer musculação?" ainda é recusada.
 - **Demo gratuita**: hiberna sem uso e divide a cota diária gratuita da Groq; por isso há limite de perguntas por minuto.
-- **Resposta parcial** ("o guia não responde a isso, mas fala sobre..."): implementada, mas o modelo atual quase nunca a usa e prefere recusar.
+- **Resposta parcial** ("o guia não responde a isso, mas fala sobre..."): implementada, mas o modelo atual a usa pouco e muitas vezes prefere recusar.
 - Não é diagnóstico, prescrição nem orientação para doenças.
 
 ## Fonte e licenças
@@ -166,7 +182,6 @@ O serviço depende só de contratos; as classes concretas (ChromaDB, e5, Groq) s
 
 ## Próximos passos
 - Revisão humana dos rótulos de calibração do juiz.
-- Corrigir as recusas indevidas (q09 no RAG, q12 no agente) e medir de novo em 3 execuções.
 - Ampliar o conjunto de avaliação para reduzir a margem de cada pergunta.
 - Resposta parcial ("o guia não responde a isso, mas fala sobre..."): testar um gerador que use esse modo, como o `qwen/qwen3.8-27b`, medindo respostas parciais indevidas.
 

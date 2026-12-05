@@ -1,0 +1,24 @@
+{
+  "run_id": "2026-12-05_rag_f1",
+  "judge_model": "qwen/qwen3.8-27b",
+  "answers_judged": 20,
+  "judge_errors": 0,
+  "faithful_answers": 18,
+  "claims_supported": 75,
+  "claims_total": 78,
+  "unfaithful": [
+    {
+      "id": "q07",
+      "unsupported": [
+        "Isso ajuda a evitar problemas de desenvolvimento e a promover movimentos mais ativos."
+      ]
+    },
+    {
+      "id": "q16",
+      "unsupported": [
+        "Isso ajuda a prevenir complicações",
+        "Isso ajuda a garantir que a prática seja segura"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "run_id": "2026-12-05_rag_f2",
+  "judge_model": "qwen/qwen3.8-27b",
+  "answers_judged": 20,
+  "judge_errors": 0,
+  "faithful_answers": 17,
+  "claims_supported": 77,
+  "claims_total": 81,
+  "unfaithful": [
+    {
+      "id": "q07",
+      "unsupported": [
+        "Isso ajuda a controlar o peso, melhorar o desenvolvimento motor e cognitivo e a promover habilidades sociais."
+      ]
+    },
+    {
+      "id": "q10",
+      "unsupported": [
+        "Se ele estiver com crise de asma, evite atividades de maior intensidade e em dias frios e secos."
+      ]
+    },
+    {
+      "id": "q16",
+      "unsupported": [
+        "Isso ajuda a prevenir complicações",
+        "Isso ajuda a garantir que a prática seja segura"
+      ]
+    }
+  ]
+}

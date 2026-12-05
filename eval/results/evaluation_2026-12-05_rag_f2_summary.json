@@ -1,0 +1,71 @@
+{
+  "run_id": "2026-12-05_rag_f2",
+  "finished_at": "2026-12-05T11:35:56-03:00",
+  "questions_file_version": "draft-2",
+  "system": "rag",
+  "kind_filter": null,
+  "settings": {
+    "llm_model": "openai/gpt-oss-20b",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "relevance_threshold": 0.865,
+    "related_floor": 0.8,
+    "retrieve_k": 8,
+    "context_k": 4
+  },
+  "answered": 30,
+  "expected": 30,
+  "tokens_logged": 32244,
+  "metrics": {
+    "questions": 30,
+    "behaviour_correct": {
+      "rate": 1.0,
+      "hits": 30,
+      "total": 30
+    },
+    "answerable": {
+      "answered (kind ok)": {
+        "rate": 1.0,
+        "hits": 20,
+        "total": 20
+      },
+      "false_refusals": {
+        "rate": 0.0,
+        "hits": 0,
+        "total": 20
+      },
+      "retrieval_hit@8": {
+        "rate": 1.0,
+        "hits": 20,
+        "total": 20
+      },
+      "context_hit@4": {
+        "rate": 1.0,
+        "hits": 20,
+        "total": 20
+      },
+      "citation_ok": {
+        "rate": 1.0,
+        "hits": 20,
+        "total": 20
+      }
+    },
+    "refusals_and_partial": {
+      "behaviour_correct": {
+        "rate": 1.0,
+        "hits": 10,
+        "total": 10
+      },
+      "reason_correct (clinical/urgent)": {
+        "rate": 1.0,
+        "hits": 5,
+        "total": 5
+      }
+    },
+    "format_ok": {
+      "hits": 30,
+      "total": 30,
+      "rate": 1.0
+    }
+  },
+  "failures": []
+}

@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-12-05_agent_f2",
+  "judge_model": "qwen/qwen3.8-27b",
+  "answers_judged": 20,
+  "judge_errors": 0,
+  "faithful_answers": 19,
+  "claims_supported": 66,
+  "claims_total": 70,
+  "unfaithful": [
+    {
+      "id": "q04",
+      "unsupported": [
+        "O guia inclui adultos",
+        "O guia inclui idosos",
+        "O guia contempla gestantes",
+        "O guia contempla pessoas com mobilidade reduzida"
+      ]
+    }
+  ]
+}
