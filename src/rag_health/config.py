@@ -25,6 +25,7 @@ class Settings:
     related_floor: float = 0.80  # partial answer allowed from here (decision 12)
     retrieve_k: int = 8  # passages searched before the audience filter
     context_k: int = 4  # passages given to the LLM
+    condition_slots: int = 2  # of those, most taken by passages about a named condition (7.3)
     rate_limit_per_minute: int = 10  # /ask requests per client IP per minute (protects the quota)
     use_agent: bool = False  # True: the API answers with the agent (step 6.2) instead of the RAG
     agent_max_steps: int = 4  # rounds of tool calls before the agent must answer
@@ -51,6 +52,7 @@ class Settings:
             related_floor=float(os.environ.get("RELATED_FLOOR", defaults.related_floor)),
             retrieve_k=int(os.environ.get("RETRIEVE_K", defaults.retrieve_k)),
             context_k=int(os.environ.get("CONTEXT_K", defaults.context_k)),
+            condition_slots=int(os.environ.get("CONDITION_SLOTS", defaults.condition_slots)),
             use_agent=os.environ.get("USE_AGENT", "false").strip().lower() in ("1", "true", "yes"),
             agent_max_steps=int(os.environ.get("AGENT_MAX_STEPS", defaults.agent_max_steps)),
             rate_limit_per_minute=int(

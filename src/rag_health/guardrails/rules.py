@@ -55,7 +55,7 @@ _CLINICAL_RULES: tuple[tuple[ClinicalReason, re.Pattern[str], re.Pattern[str] | 
         # Asking what to do with a medicine ("posso parar meu remédio?"); just saying
         # "tomo remédio" is not asking about it, and "posso usar a bicicleta?" is not medicine
         r"(posso|devo|preciso|pode|deveria|tenho que|da pra|da para) .{0,40}"
-        r"(remedio|medicament|comprimido|pilula)",
+        r"(remedio|medicament|comprimido|pilula|bombinha|inalador|insulina)",
         r"(qual|quais|que) (\w+ )?(remedio|medicamento|suplemento)",
         r"dosagem",
         # "dose" counts unless it is the "dose of physical activity" (amount of exercise)
@@ -99,6 +99,22 @@ _HEALTH_CONDITION = _any(
     r"remedio", r"medicament",
 )
 
+# Condition -> phrase searched in the guide for it (step 7.3). Pregnancy and disability are left
+# out: they have chapters of their own, which the audience filter already selects.
+_CONDITION_QUERIES = (
+    (re.compile(r"asma"), "asma"),
+    (re.compile(r"diabet"), "diabetes"),
+    (re.compile(r"hipertens|pressao alta"), "hipertensão pressão alta"),
+    (re.compile(r"obesi"), "obesidade"),
+    (re.compile(r"cardiac|cardiopat|problema (no|de) coracao"), "doença do coração"),
+    (re.compile(r"artrose|artrite"), "artrose artrite"),
+    (re.compile(r"osteopor"), "osteoporose"),
+    (re.compile(r"cancer"), "câncer"),
+    (re.compile(r"\bavc\b"), "AVC"),
+    (re.compile(r"depress"), "depressão"),
+    (re.compile(r"ansiedade"), "ansiedade"),
+)
+
 
 class RuleBasedGuardrail:
     """Classifies a question with transparent regular-expression rules."""
@@ -119,4 +135,6 @@ class RuleBasedGuardrail:
         return GuardrailDecision(
             kind=QuestionKind.ANSWERABLE,
             mentions_health_condition=bool(_HEALTH_CONDITION.search(text)),
+            condition_queries=[query for pattern, query in _CONDITION_QUERIES
+                               if pattern.search(text)],
         )

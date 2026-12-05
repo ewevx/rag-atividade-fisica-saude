@@ -35,6 +35,9 @@ class GuardrailDecision(BaseModel):
     kind: QuestionKind
     reason: ClinicalReason | None = None  # filled when the question is refused
     mentions_health_condition: bool = False  # e.g. asthma: answer, but add a health notice
+    # Search phrases for the conditions named (e.g. ["asma"]): the guide's notes on a condition
+    # sit in long "additional information" sections, so the service searches for them too
+    condition_queries: list[str] = Field(default_factory=list)
 
 
 class PageText(BaseModel):

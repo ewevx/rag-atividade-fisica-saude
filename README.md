@@ -148,7 +148,7 @@ O serviço depende só de contratos; as classes concretas (ChromaDB, e5, Groq) s
 - **Uma única fonte**: só o guia brasileiro de 2021. Diretrizes da OMS e de outros órgãos não estão no índice.
 - **Avaliação pequena**: 30 perguntas mais 8 de controle; uma pergunta muda as taxas em cerca de 3 pontos (5 pontos nas 20 respondíveis). O gabarito foi rascunhado por um agente de IA e validado por uma pessoa.
 - **O modelo varia entre execuções**, mesmo com temperatura 0. A tabela RAG x agente tem 3 execuções; a tabela v1 a v3, uma execução cada.
-- **Juiz de fidelidade**: também é um LLM e pode errar. Os rótulos dos 10 casos de calibração foram escritos com ajuda de IA e ainda aguardam revisão humana.
+- **Juiz de fidelidade**: também é um LLM e pode errar. Os 10 casos de calibração foram rotulados com ajuda de IA e conferidos contra o texto do guia, com a página de cada um ([`judge_calibration.json`](eval/judge_calibration.json)); não houve revisão humana caso a caso. O juiz mede fidelidade ao trecho usado, não ao guia inteiro.
 - **Guardrail por regras**: transparente e testável, mas pode não reconhecer formas de perguntar muito diferentes das previstas.
 - **Falhas conhecidas**: o RAG recusa "Tenho 14 anos e tenho asma. Posso jogar bola?", embora o guia responda (p. 23); o agente recusa a pergunta sobre quantos dias fazer exercício de força.
 - **Demo gratuita**: hiberna sem uso e divide a cota diária gratuita da Groq; por isso há limite de perguntas por minuto.

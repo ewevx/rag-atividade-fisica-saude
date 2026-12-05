@@ -43,10 +43,14 @@ def format_context(context: list[RetrievedChunk]) -> str:
 
 
 # Added when the question mentions a personal health condition (e.g. asthma, pregnancy)
-HEALTH_CONDITION_RULE = """8. A pessoa mencionou uma condição de saúde. Relate o que os trechos \
+HEALTH_CONDITION_RULE = f"""8. A pessoa mencionou uma condição de saúde. Relate o que os trechos \
 dizem sobre pessoas com essa condição, inclusive quando o trecho diz que elas podem participar de \
 alguma atividade. Não dê liberação individual além do que o trecho diz e não diga que ela não \
-pode se o trecho não disser isso."""
+pode se o trecho não disser isso. Se a pergunta cita uma atividade que os trechos não nomeiam \
+(por exemplo, jogar bola ou musculação), mas os trechos orientam quem tem essa condição a \
+praticar atividade física em geral, responda com essas orientações e diga que o guia fala de \
+atividade física em geral. Não diga que essa atividade pode ou não pode ser feita. Nesse caso, \
+não responda {NO_ANSWER_TOKEN}."""
 
 
 # Added when the best passage scored below the relevance threshold (weak match)

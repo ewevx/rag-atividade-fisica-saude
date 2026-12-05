@@ -59,7 +59,7 @@ def make_service(hits: list[RetrievedChunk]) -> tuple[RagService, FakeRetriever,
     service = RagService(
         guardrail=RuleBasedGuardrail(), retriever=retriever, generator=generator,
         audience_filter=AudienceFilter(GUIDE_AUDIENCES, GUIDE_GENERAL_CHAPTERS),
-        relevance_threshold=THRESHOLD, related_floor=FLOOR, context_size=2,
+        relevance_threshold=THRESHOLD, related_floor=FLOOR, context_size=2, condition_slots=1,
     )
     return service, retriever, generator
 
@@ -143,3 +143,52 @@ def test_score_above_threshold_is_a_normal_answer() -> None:
     service.ask("Quanto tempo uma criança de 4 anos precisa por dia?")
 
     assert generator.weak_match is False
+
+
+class QueryRetriever:
+    """Returns different passages per query: the question vs a condition search."""
+
+    def __init__(self, by_query: dict[str, list[RetrievedChunk]],
+                 default: list[RetrievedChunk]) -> None:
+        self.by_query, self.default = by_query, default
+        self.queries: list[str] = []
+
+    def retrieve(self, question: str) -> list[RetrievedChunk]:
+        self.queries.append(question)
+        return self.by_query.get(question, self.default)
+
+
+def test_condition_passage_is_searched_and_put_first() -> None:
+    """A passage that mentions the named condition joins the context first (step 7.3)."""
+    other = hit("Capítulo 3 - Crianças e jovens", 18, 0.87)
+    asthma = RetrievedChunk(chunk=Chunk(text="Se você tem asma, você pode participar.",
+                                        document=GUIDE_DOCUMENT,
+                                        chapter="Capítulo 3 - Crianças e jovens",
+                                        section="Informações adicionais",
+                                        page_start=23, page_end=23), score=0.84)
+    adult_asthma = RetrievedChunk(chunk=asthma.chunk.model_copy(
+        update={"chapter": "Capítulo 4 - Adultos", "page_start": 28, "page_end": 28}), score=0.86)
+    retriever = QueryRetriever({"asma": [adult_asthma, asthma]}, [other])
+    generator = FakeGenerator()
+    service = RagService(
+        guardrail=RuleBasedGuardrail(), retriever=retriever, generator=generator,
+        audience_filter=AudienceFilter(GUIDE_AUDIENCES, GUIDE_GENERAL_CHAPTERS),
+        relevance_threshold=THRESHOLD, related_floor=FLOOR, context_size=2, condition_slots=1,
+    )
+
+    result = service.ask("Tenho 14 anos e tenho asma. Posso jogar bola com meus amigos?")
+
+    assert retriever.queries == ["Tenho 14 anos e tenho asma. Posso jogar bola com meus amigos?",
+                                 "asma"]
+    # the adult passage is dropped by the audience filter; the 6-17 one comes first
+    assert [h.chunk.page_start for h in generator.context] == [23, 18]
+    assert any(h.chunk.page_start == 23 for h in result.retrieved)
+
+
+def test_without_condition_there_is_no_extra_search() -> None:
+    """An ordinary question costs one search, as before."""
+    service, retriever, _ = make_service([hit("Capítulo 4 - Adultos", 24, 0.9)])
+
+    service.ask("Quanto tempo de atividade física um adulto deve fazer?")
+
+    assert retriever.calls == 1

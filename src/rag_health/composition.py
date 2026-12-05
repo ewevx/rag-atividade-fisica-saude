@@ -86,4 +86,5 @@ def build_rag_service(settings: Settings, client: GroqChatClient | None = None) 
         relevance_threshold=settings.relevance_threshold,
         related_floor=settings.related_floor,
         context_size=settings.context_k,
+        condition_slots=settings.condition_slots,
     )

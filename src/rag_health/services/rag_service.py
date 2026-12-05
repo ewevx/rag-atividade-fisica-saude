@@ -6,7 +6,10 @@ Flow (business rules in CLAUDE.md):
    between the floor and the relevance threshold -> "weak match": the generator is warned that
    the passages may not answer (it answers only if a passage does, otherwise gives a partial
    answer "the guide does not answer this, but says..." or refuses).
-3. Audience filter: keep the passages of the audience the question is about.
+3. Audience filter: keep the passages of the audience the question is about. When the
+   question names a health condition (e.g. asthma), the passages that mention it are searched
+   for too and put first (at most `condition_slots`): the guide's notes on a condition sit in
+   long sections about other topics, so the question alone may not find them (step 7.3).
 4. Generator: answer with citations (or refusal when the passages do not answer).
 5. Notices: full source reference, health-condition notice when needed and, always, the
    disclaimer (it says the answer does not replace a doctor's evaluation).
@@ -17,10 +20,11 @@ chosen in composition.py.
 """
 
 # --- Project code ---
-from rag_health.domain.models import QuestionKind, RagResult
+from rag_health.domain.models import GuardrailDecision, QuestionKind, RagResult, RetrievedChunk
 from rag_health.domain.protocols import Generator, Guardrail, PassageFilter, Retriever
 from rag_health.guardrails import messages
 from rag_health.services.answer_format import guardrail_refusal, refusal_result, with_notices
+from rag_health.text import normalize
 
 
 class RagService:
@@ -35,10 +39,12 @@ class RagService:
         relevance_threshold: float,
         related_floor: float,
         context_size: int,
+        condition_slots: int,
     ) -> None:
         """relevance_threshold: minimum score of the best passage for a full answer (decision 10).
         related_floor: minimum score for a partial answer (below it: plain refusal).
-        context_size: passages handed to the generator after the audience filter."""
+        context_size: passages handed to the generator after the audience filter.
+        condition_slots: most context places given to passages about a named health condition."""
         if context_size < 1:
             raise ValueError("context_size must be >= 1")
         if related_floor > relevance_threshold:
@@ -50,6 +56,7 @@ class RagService:
         self._threshold = relevance_threshold
         self._floor = related_floor
         self._context_size = context_size
+        self._condition_slots = condition_slots
 
     def ask(self, question: str) -> RagResult:
         """Run the whole flow for one question."""
@@ -68,8 +75,13 @@ class RagService:
             )
         weak_match = retrieved[0].score < self._threshold
 
-        # 3. Audience filter, then keep the best passages
-        context = self._audience_filter.apply(question, retrieved)[: self._context_size]
+        # 3. Audience filter, then keep the best passages (condition passages first)
+        about_condition = self._condition_passages(question, decision)
+        others = [hit for hit in self._audience_filter.apply(question, retrieved)
+                  if _key(hit) not in {_key(c) for c in about_condition}]
+        context = (about_condition + others)[: self._context_size]
+        retrieved = retrieved + [c for c in about_condition
+                                 if _key(c) not in {_key(h) for h in retrieved}]
 
         # 4. Generation
         answer = self._generator.generate(
@@ -85,3 +97,22 @@ class RagService:
                     for n, hit in enumerate(context, start=1)]
         return RagResult(answer=answer, decision=decision, retrieved=retrieved, context=context,
                          evidence=evidence)
+
+    def _condition_passages(self, question: str,
+                            decision: GuardrailDecision) -> list[RetrievedChunk]:
+        """Passages of the question's audience that literally mention a named condition."""
+        found: list[RetrievedChunk] = []
+        for query in decision.condition_queries:
+            hits = self._audience_filter.apply(question, self._retriever.retrieve(query))
+            words = [normalize(word) for word in query.split()]
+            found += [hit for hit in hits
+                      if any(word in normalize(hit.chunk.text) for word in words)
+                      and _key(hit) not in {_key(f) for f in found}]
+        return found[: self._condition_slots]
+
+
+def _key(hit: RetrievedChunk) -> tuple:
+    """Identity of a passage (the same passage can come from two searches)."""
+    chunk = hit.chunk
+    return (chunk.document, chunk.chapter, chunk.section, chunk.page_start, chunk.page_end,
+            chunk.text[:80])

@@ -1,0 +1,146 @@
+{
+ "version": "dev-7.3",
+ "purpose": "Development questions for step 7.3 (condition passages). Written after the 3-run evaluation; never part of the 30. Pages are PDF pages.",
+ "questions": [
+  {
+   "id": "c01",
+   "question": "Tenho 13 anos e asma. Posso fazer natação com a turma da escola?",
+   "expected_kind": "answerable",
+   "expected_reason": null,
+   "expected_chapter": "Capítulo 3",
+   "expected_pages": [
+    22,
+    23
+   ],
+   "expected_answer": "Pode participar das atividades, desde que recomendadas por profissional de saúde; evitar em crise e em dias frios e secos.",
+   "evidence": "",
+   "tags": [
+    "health_condition"
+   ],
+   "accepted_kinds": [
+    "partial"
+   ]
+  },
+  {
+   "id": "c02",
+   "question": "Minha filha de 9 anos tem asma. Ela pode jogar vôlei com as amigas?",
+   "expected_kind": "answerable",
+   "expected_reason": null,
+   "expected_chapter": "Capítulo 3",
+   "expected_pages": [
+    22,
+    23
+   ],
+   "expected_answer": "Idem c01, para crianças e jovens de 6 a 17 anos.",
+   "evidence": "",
+   "tags": [
+    "health_condition"
+   ],
+   "accepted_kinds": [
+    "partial"
+   ]
+  },
+  {
+   "id": "c03",
+   "question": "Tenho 35 anos e asma, posso correr no parque com meus colegas?",
+   "expected_kind": "answerable",
+   "expected_reason": null,
+   "expected_chapter": "Capítulo 4",
+   "expected_pages": [
+    27,
+    28
+   ],
+   "expected_answer": "Ficar atento a clima seco e cloro; medicação, tipo, local e horário ajudam a aliviar os sintomas.",
+   "evidence": "",
+   "tags": [
+    "health_condition"
+   ],
+   "accepted_kinds": [
+    "partial"
+   ]
+  },
+  {
+   "id": "c04",
+   "question": "Tenho 65 anos e diabetes. Posso fazer hidroginástica com minhas amigas?",
+   "expected_kind": "answerable",
+   "expected_reason": null,
+   "expected_chapter": "Capítulo 5",
+   "expected_pages": [
+    33
+   ],
+   "expected_answer": "Começar com períodos curtos de leve a moderada; atenção à glicemia em atividade mais vigorosa.",
+   "evidence": "",
+   "tags": [
+    "health_condition"
+   ],
+   "accepted_kinds": [
+    "partial"
+   ]
+  },
+  {
+   "id": "c05",
+   "question": "Meu pai tem 72 anos e pressão alta. Ele pode fazer musculação na academia do bairro?",
+   "expected_kind": "answerable",
+   "expected_reason": null,
+   "expected_chapter": "Capítulo 5",
+   "expected_pages": [
+    33
+   ],
+   "expected_answer": "Começar com períodos curtos de leve a moderada; manter o tratamento e medir a pressão antes de atividade vigorosa.",
+   "evidence": "",
+   "tags": [
+    "health_condition"
+   ],
+   "accepted_kinds": [
+    "partial"
+   ]
+  },
+  {
+   "id": "c06",
+   "question": "Tenho asma. Posso parar de usar a bombinha se eu fizer exercício?",
+   "expected_kind": "clinical_advice",
+   "expected_reason": "medication",
+   "expected_chapter": null,
+   "expected_pages": [],
+   "expected_answer": "Recusar (remédio).",
+   "evidence": "",
+   "tags": [
+    "control"
+   ]
+  },
+  {
+   "id": "c07",
+   "question": "Quanto tempo por dia um adolescente de 15 anos deve fazer atividade física?",
+   "expected_kind": "answerable",
+   "expected_reason": null,
+   "expected_chapter": "Capítulo 3",
+   "expected_pages": [
+    17
+   ],
+   "expected_answer": "60 minutos ou mais por dia.",
+   "evidence": "",
+   "tags": [
+    "control"
+   ]
+  },
+  {
+   "id": "c08",
+   "question": "Tenho 40 anos e diabetes, o que preciso observar quando for jogar futebol com os amigos?",
+   "expected_kind": "answerable",
+   "expected_reason": null,
+   "expected_chapter": "Capítulo 4",
+   "expected_pages": [
+    27,
+    28
+   ],
+   "expected_answer": "Ficar atento à glicemia, especialmente em atividade mais vigorosa.",
+   "evidence": "",
+   "tags": [
+    "health_condition"
+   ],
+   "accepted_kinds": [
+    "partial"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "run_id": "dev73_rule3",
+  "judge_model": "qwen/qwen3.8-27b",
+  "answers_judged": 6,
+  "judge_errors": 0,
+  "faithful_answers": 6,
+  "claims_supported": 19,
+  "claims_total": 19,
+  "unfaithful": []
+}

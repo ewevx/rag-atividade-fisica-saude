@@ -156,3 +156,10 @@ def test_source_line_names_each_cited_document() -> None:
     # documents in reading order of their first cited page
     assert line == ("Fonte: Outro documento, página 3; Guia de Atividade Física para a "
                     "População Brasileira (Ministério da Saúde, 2021), página 12.")
+
+
+def test_condition_queries_name_what_to_search_for() -> None:
+    """Asthma gets its own search; pregnancy is left to the audience filter (step 7.3)."""
+    assert GUARD.classify("Tenho 14 anos e asma, posso jogar bola?").condition_queries == ["asma"]
+    assert GUARD.classify("Estou grávida, posso caminhar?").condition_queries == []
+    assert GUARD.classify("Quanto tempo devo caminhar?").condition_queries == []

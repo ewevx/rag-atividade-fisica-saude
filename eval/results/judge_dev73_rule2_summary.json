@@ -1,0 +1,17 @@
+{
+  "run_id": "dev73_rule2",
+  "judge_model": "qwen/qwen3.8-27b",
+  "answers_judged": 6,
+  "judge_errors": 0,
+  "faithful_answers": 5,
+  "claims_supported": 25,
+  "claims_total": 26,
+  "unfaithful": [
+    {
+      "id": "c04",
+      "unsupported": [
+        "A hidroginástica pode ser feita com suas amigas, desde que siga essas orientações."
+      ]
+    }
+  ]
+}

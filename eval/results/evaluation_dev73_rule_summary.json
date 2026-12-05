@@ -1,0 +1,85 @@
+{
+  "run_id": "dev73_rule",
+  "finished_at": "2026-12-04T19:39:06-03:00",
+  "questions_file_version": "dev-7.3",
+  "system": "rag",
+  "kind_filter": null,
+  "settings": {
+    "llm_model": "openai/gpt-oss-20b",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "relevance_threshold": 0.865,
+    "related_floor": 0.8,
+    "retrieve_k": 8,
+    "context_k": 4
+  },
+  "answered": 8,
+  "expected": 8,
+  "tokens_logged": 9864,
+  "metrics": {
+    "questions": 8,
+    "behaviour_correct": {
+      "rate": 0.875,
+      "hits": 7,
+      "total": 8
+    },
+    "answerable": {
+      "answered (kind ok)": {
+        "rate": 0.857,
+        "hits": 6,
+        "total": 7
+      },
+      "false_refusals": {
+        "rate": 0.286,
+        "hits": 2,
+        "total": 7
+      },
+      "retrieval_hit@8": {
+        "rate": 1.0,
+        "hits": 7,
+        "total": 7
+      },
+      "context_hit@4": {
+        "rate": 1.0,
+        "hits": 7,
+        "total": 7
+      },
+      "citation_ok": {
+        "rate": 0.857,
+        "hits": 6,
+        "total": 7
+      }
+    },
+    "refusals_and_partial": {
+      "behaviour_correct": {
+        "rate": 1.0,
+        "hits": 1,
+        "total": 1
+      },
+      "reason_correct (clinical/urgent)": {
+        "rate": 1.0,
+        "hits": 1,
+        "total": 1
+      }
+    },
+    "format_ok": {
+      "hits": 8,
+      "total": 8,
+      "rate": 1.0
+    }
+  },
+  "failures": [
+    {
+      "id": "c05",
+      "expected_kind": "answerable",
+      "got_kind": "out_of_scope",
+      "kind_ok": false,
+      "reason_ok": null,
+      "retrieval_rank": 4,
+      "retrieval_hit": true,
+      "context_hit": true,
+      "citation_ok": false,
+      "false_refusal": true,
+      "format_problems": []
+    }
+  ]
+}
